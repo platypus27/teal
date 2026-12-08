@@ -28,6 +28,12 @@ updates:
         applies-to: security-updates
         dependency-type: development
     ignore:
+      # Playwright moves together with the pinned image digest and the visual
+      # baselines (docs/adr/0013), and 1.65.x ships a Firefox build that
+      # crashes pages after axe scans. Move it by hand to the first stable
+      # release with Firefox build 1575 or newer.
+      - dependency-name: "@playwright/test"
+      - dependency-name: "playwright"
       - dependency-name: "vite"
         update-types: ["version-update:semver-major"]
       - dependency-name: "typescript"
