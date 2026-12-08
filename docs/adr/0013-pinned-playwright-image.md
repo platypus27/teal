@@ -27,9 +27,10 @@ image (home `scripts/playwright-pinned.sh`, `scripts/playwright-image.env`).
 - `apps/docs/scripts/playwright-image.env` pins `PLAYWRIGHT_VERSION` and a
   digest-locked `mcr.microsoft.com/playwright` image. The version must
   equal the locked `@playwright/test` devDependency (the image carries that
-  exact Playwright's browsers); the digest pins the image bytes. The
-  Playwright 1.65.1 image includes Node 26. CI uses the runner's Node 24
-  to stay inside Teal's engines range (`>=24.15.0 <25`).
+  exact Playwright's browsers); the digest pins the image bytes. Teal pins
+  Playwright 1.62.0, whose image ships Node 24.18.0, inside Teal's engines
+  range (`>=24.15.0 <25`); the newer 1.65.x image ships Node 26, outside it,
+  so CI mounts the runner's Node 24.
 - `apps/docs/scripts/playwright-pinned.sh` runs any command in that image:
   the repository is mounted at the same absolute path, files are written as
   the calling user, `TZ=UTC` and `LANG`/`LC_ALL=C.UTF-8` pin locale and
@@ -68,3 +69,20 @@ image (home `scripts/playwright-pinned.sh`, `scripts/playwright-image.env`).
   baseline in the image and reviewing the diffs.
 - First container run on a machine pulls the image. Docker caches those
   bytes by digest for later runs.
+
+## Playwright 1.65 is not adopted yet
+
+Playwright 1.65.0 through 1.65.2 ship a Firefox build (revision 1572) that
+crashes the page when `ariaLabelledByElements` is read from both the page
+and Playwright's isolated world (Mozilla bug 2090055; Playwright issues
+43967 and 44135). Teal's accessibility test scans a page with axe-core,
+which reads it in the page, after Playwright's role locators have read it in
+the isolated world, so the Firefox project failed with `Page crashed` on the
+modules whose markup uses `aria-labelledby` (slider, meter,
+password-strength-meter): 7 crashes in 90 runs on 1.65.1, 0 in 90 runs on
+1.62.0, with the same axe-core 4.14.1. The fix is in Firefox build 1575 and
+later, which no stable Playwright release carries yet. Stay on 1.62.0 and
+move to the first stable release whose Firefox build is 1575 or newer
+(1.66 expected), regenerating the baselines in its image. Dependabot
+ignores both Playwright packages for this reason and because a bump must
+move the version, the image digest, and the baselines together.
