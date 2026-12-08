@@ -16,7 +16,7 @@ describe('Grid', () => {
 
   it('renders a fixed column count as equal tracks', () => {
     render(<Grid data-testid="grid" columns={3} />)
-    expect(screen.getByTestId('grid').style.gridTemplateColumns).toBe('repeat(3, minmax(0, 1fr))')
+    expect(screen.getByTestId('grid')).toHaveStyle({ gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' })
   })
 
   it('enables auto-fit columns when minChildWidth is a string', () => {
@@ -39,6 +39,6 @@ describe('Grid', () => {
     const grid = screen.getByTestId('grid')
     expect(grid.tagName).toBe('UL')
     expect(grid.className).toContain('teal-u-mt-2')
-    expect(grid.style.gridTemplateColumns).toBe('repeat(2, minmax(0, 1fr))')
+    expect(grid).toHaveStyle({ gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' })
   })
 })

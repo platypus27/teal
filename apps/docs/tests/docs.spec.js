@@ -39,6 +39,16 @@ test.describe('module accessibility', () => {
         await page.waitForTimeout(250)
       }
 
+      // Wait for the related-module cards' padded hit areas before axe measures them.
+      await expect.poll(() =>
+        page.locator('#related-modules ul a').evaluateAll((links) =>
+          links.every((link) => {
+            const { width, height } = link.getBoundingClientRect()
+            return width >= 24 && height >= 24
+          }),
+        ),
+      ).toBe(true)
+
       const results = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
         .analyze()

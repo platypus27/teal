@@ -87,14 +87,17 @@ describe('SettingsShell', () => {
         <p>Risk form</p>
       </SettingsShell>,
     )
-    expect(container.firstChild).toHaveStyle({ '--teal-settings-accent': 'var(--teal-color-product-home)' })
+    const accent = () => container.firstElementChild instanceof HTMLElement
+      ? container.firstElementChild.style.getPropertyValue('--teal-settings-accent')
+      : undefined
+    expect(accent()).toBe('var(--teal-color-product-home)')
 
     rerender(
       <SettingsShell sections={sections} title="Risk" accent="--teal-color-product-trict">
         <p>Risk form</p>
       </SettingsShell>,
     )
-    expect(container.firstChild).toHaveStyle({ '--teal-settings-accent': 'var(--teal-color-product-trict)' })
+    expect(accent()).toBe('var(--teal-color-product-trict)')
   })
 
   it('omits the notice and save bar regions when the slots are not given', () => {

@@ -8,11 +8,10 @@
 #   apps/docs/scripts/playwright-pinned.sh -- npm run test:e2e -w @kryv/teal-docs
 #
 # The repository is mounted at the same absolute path it has on the host, so
-# relative paths in config and specs stay valid. The image's own Node is used,
-# except on GitHub Actions where the runner's Node (the version setup-node
-# installed, which the repository's engines field requires) is mounted
-# read-only. Files are written as the calling user. Works on a hosted runner
-# and on a developer machine with Docker. See
+# relative paths in config and specs stay valid. GitHub Actions mounts its
+# setup-node installation read-only. Local runs can mount a portable Linux
+# Node 24 install with TEAL_PLAYWRIGHT_NODE_DIR or use the image's Node.
+# Files are written as the calling user. See
 # apps/docs/scripts/playwright-image.env. TZ and LANG are pinned so date,
 # time, and locale sensitive rendering cannot drift between machines.
 
@@ -57,8 +56,11 @@ docker_args=(
   -e HOME=/tmp -e CI=1 -e TZ=UTC -e LANG=C.UTF-8 -e LC_ALL=C.UTF-8
   -v "$root:$root" -w "$PWD"
 )
+node_dir="${TEAL_PLAYWRIGHT_NODE_DIR:-}"
 if [ "${GITHUB_ACTIONS:-}" = true ]; then
   node_dir="$(dirname -- "$(dirname -- "$(command -v node)")")"
+fi
+if [ -n "$node_dir" ]; then
   docker_args+=(-v "$node_dir:$node_dir:ro" -e "PATH=$node_dir/bin:/usr/local/bin:/usr/bin:/bin")
 fi
 

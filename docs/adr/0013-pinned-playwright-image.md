@@ -27,15 +27,17 @@ image (home `scripts/playwright-pinned.sh`, `scripts/playwright-image.env`).
 - `apps/docs/scripts/playwright-image.env` pins `PLAYWRIGHT_VERSION` and a
   digest-locked `mcr.microsoft.com/playwright` image. The version must
   equal the locked `@playwright/test` devDependency (the image carries that
-  exact Playwright's browsers); the digest pins the image bytes. Teal pins
-  the same image bytes as Home (Playwright 1.62.0), whose image ships Node
-  24.18.0, inside Teal's engines range (`>=24.15.0 <25`); the newer
-  1.65.x image ships Node 26, outside it.
+  exact Playwright's browsers); the digest pins the image bytes. The
+  Playwright 1.65.1 image includes Node 26. CI uses the runner's Node 24
+  to stay inside Teal's engines range (`>=24.15.0 <25`).
 - `apps/docs/scripts/playwright-pinned.sh` runs any command in that image:
   the repository is mounted at the same absolute path, files are written as
   the calling user, `TZ=UTC` and `LANG`/`LC_ALL=C.UTF-8` pin locale and
   timezone, and on GitHub Actions the runner's Node (the engines version)
-  is mounted read-only. It refuses to run when the installed
+  is mounted read-only. For local parity with CI, set
+  `TEAL_PLAYWRIGHT_NODE_DIR` to the absolute path of a portable Linux
+  Node 24 distribution containing `bin/node` and `bin/npm`. The wrapper
+  refuses to run when the installed
   `@playwright/test` differs from the pinned version.
 - Every run of the docs browser suite, locally and in CI, goes through the
   wrapper; CI's browser job no longer installs browsers on the runner. CI
@@ -64,5 +66,5 @@ image (home `scripts/playwright-pinned.sh`, `scripts/playwright-image.env`).
 - Moving Playwright means updating the version, the image digest, and the
   `@playwright/test` devDependency together, then regenerating every
   baseline in the image and reviewing the diffs.
-- First container run on a machine pulls ~3.5 GB; the image is otherwise
-  cached between Home and Teal runs since both pin the same bytes.
+- First container run on a machine pulls the image. Docker caches those
+  bytes by digest for later runs.
