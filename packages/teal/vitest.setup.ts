@@ -1,14 +1,16 @@
-import '@testing-library/jest-dom/vitest'
+import * as domMatchers from '@testing-library/jest-dom/matchers'
+import type { TestingLibraryMatchers } from '@testing-library/jest-dom/matchers'
 import { toHaveNoViolations } from 'jest-axe'
 import { expect } from 'vitest'
 
-expect.extend(toHaveNoViolations)
+// Attach matchers to this workspace's Vitest instance in every npm layout.
+expect.extend({ ...domMatchers, ...toHaveNoViolations })
 
 declare module 'vitest' {
-  interface Assertion {
+  interface Assertion<R, T> extends TestingLibraryMatchers<T, R> {
     toHaveNoViolations(): void
   }
-  interface AsymmetricMatchersContaining {
+  interface AsymmetricMatchersContaining extends TestingLibraryMatchers<unknown, unknown> {
     toHaveNoViolations(): void
   }
 }

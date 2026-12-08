@@ -69,8 +69,7 @@ describe('VoxelMotif', () => {
   it('gives glowing cubes a drop-shadow in their own color', () => {
     const svg = renderMotif('home')
     const glow = [...svg.querySelectorAll('g')].find((g) => g.style.filter.includes('drop-shadow'))
-    expect(glow).toBeDefined()
-    expect(glow!.style.filter).toContain('#ffd66b')
+    expect(glow).toHaveStyle({ filter: 'drop-shadow(0 0 8px #ffd66b)' })
   })
 
   it('is hidden from assistive technology without a label', () => {

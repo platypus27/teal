@@ -98,6 +98,15 @@ test('on GitHub Actions the runner Node (the repository engines version) is moun
   assert.ok(r.docker.some((x) => x.startsWith('PATH=') && x.includes('/bin:')))
 })
 
+test('a local run can use a portable Node 24 installation instead of the image Node', () => {
+  const { run } = scratch()
+  const nodeDir = '/opt/node-v24-linux-x64'
+  const r = run(['--', 'node', '-v'], { GITHUB_ACTIONS: '', TEAL_PLAYWRIGHT_NODE_DIR: nodeDir })
+  assert.equal(r.status, 0, r.stderr)
+  assert.ok(r.docker.includes(`${nodeDir}:${nodeDir}:ro`))
+  assert.ok(r.docker.some((x) => x.startsWith(`PATH=${nodeDir}/bin:`)))
+})
+
 test('the wrapper refuses an installed Playwright that differs from the pinned image', () => {
   const { run } = scratch('1.0.0')
   const r = run(['--', 'true'])
