@@ -1,5 +1,11 @@
 # @kryv/teal
 
+## 1.3.2
+
+### Patch Changes
+
+- 57b3b02: Update Lucide React and Tailwind Merge to pick up upstream icon and class-merging improvements.
+
 ## 1.3.1
 
 ### Patch Changes

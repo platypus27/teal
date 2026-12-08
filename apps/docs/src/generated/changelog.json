@@ -1,6 +1,17 @@
 {
-  "version": "1.3.1",
+  "version": "1.3.2",
   "entries": [
+    {
+      "version": "1.3.2",
+      "groups": [
+        {
+          "label": "Patch Changes",
+          "items": [
+            "Update Lucide React and Tailwind Merge to pick up upstream icon and class-merging improvements."
+          ]
+        }
+      ]
+    },
     {
       "version": "1.3.1",
       "groups": [
