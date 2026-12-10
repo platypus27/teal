@@ -58,3 +58,21 @@ test('no tracked file contains a secret-shaped string', () => {
   }
   assert.deepEqual(hits, [])
 })
+
+// The runtime stage carries fixed system packages that the digest-pinned base
+// does not yet include. Each pin is exact, so a version that disappears from
+// the mirror fails the build instead of silently falling back, and nothing
+// else in the image is upgraded.
+test('runtime stage pins only the fixed busybox packages, at exact versions', () => {
+  const dockerfile = readFileSync(join(ROOT, 'apps/docs/Dockerfile'), 'utf8')
+  const serve = dockerfile.slice(dockerfile.indexOf('AS serve'))
+  assert.doesNotMatch(serve, /apk\s+(upgrade|update)\b/, 'no blanket upgrade')
+  const add = serve.match(/apk add\b[^\n]*(\\\n[^\n]*)*/)
+  assert.ok(add, 'the serve stage runs apk add')
+  const packages = add[0].replace(/\\\n/g, ' ').split(/\s+/).filter((t) => /^[a-z_-]+=/.test(t))
+  assert.deepEqual(
+    packages.sort(),
+    ['busybox-binsh=1.37.0-r32', 'busybox=1.37.0-r32', 'ssl_client=1.37.0-r32'],
+  )
+  assert.match(add[0], /--no-cache/)
+})
