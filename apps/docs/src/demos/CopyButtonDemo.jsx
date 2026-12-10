@@ -18,8 +18,8 @@ export function CopyButtonDemo({ exampleIndex = 0 }) {
   if (exampleIndex === 1) {
     return (
       <div className="flex items-center gap-3">
-        <code className="rounded-md bg-teal-surface-container-high px-2 py-1 text-sm">sk_live_4eC39HqLyjWDarj</code>
-        <CopyButton iconOnly value="sk_live_4eC39HqLyjWDarj" label="Copy API key" copiedLabel="API key copied" />
+        <code className="rounded-md bg-teal-surface-container-high px-2 py-1 text-sm">demo_api_x7Kp2mQv9Ld4Ra</code>
+        <CopyButton iconOnly value="demo_api_x7Kp2mQv9Ld4Ra" label="Copy API key" copiedLabel="API key copied" />
       </div>
     )
   }
