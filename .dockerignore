@@ -1,9 +1,13 @@
 .git
-node_modules
+**/node_modules
 **/dist
 **/test-results
+**/coverage
 **/playwright-report
 .DS_Store
+**/.env*
+.worktrees
+.superpowers
 *.log
 README.md
 docs/ROADMAP.md
