@@ -21,6 +21,8 @@ const buttonVariants = cva(
         sm: 'teal-u-h-8 teal-u-px-3 teal-u-text-xs',
         md: 'teal-u-h-10 teal-u-px-5 teal-u-text-sm',
         lg: 'teal-u-h-12 teal-u-px-6 teal-u-text-base',
+        // WCAG 2.5.5 / platform touch guidance: at least 44 CSS px (2.75rem) each way.
+        touch: 'teal-u-h-11 teal-u-min-w-11 teal-u-px-5 teal-u-text-sm',
       },
     },
     defaultVariants: {
@@ -92,6 +94,8 @@ const iconButtonVariants = cva(
         sm: 'teal-u-size-8 [&_svg]:teal-u-size-[var(--teal-icon-sm)]',
         md: 'teal-u-size-10 [&_svg]:teal-u-size-[var(--teal-icon-md)]',
         lg: 'teal-u-size-12 [&_svg]:teal-u-size-[var(--teal-icon-lg)]',
+        // At least 44 CSS px (2.75rem) square with the md icon.
+        touch: 'teal-u-size-11 [&_svg]:teal-u-size-[var(--teal-icon-md)]',
       },
     },
     defaultVariants: {
