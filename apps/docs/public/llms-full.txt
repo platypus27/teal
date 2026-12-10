@@ -209,7 +209,7 @@ The control is only communicating status or navigation.
 Loading disables the native button until the action completes.
 ### Responsive
 
-Let actions wrap in narrow toolbars instead of shrinking their labels.
+Let actions wrap in narrow toolbars instead of shrinking their labels; use size="touch" where the primary input is a finger.
 
 ## Examples
 
@@ -235,6 +235,18 @@ export function ButtonDemo({ exampleIndex = 0 }) {
           </IconButton>
         </div>
         <p className="text-sm text-teal-on-surface-variant">Publishing unlocks once an editor approves the draft.</p>
+      </div>
+    )
+  }
+
+  if (exampleIndex === 2) {
+    return (
+      <div className="flex flex-wrap items-center gap-3">
+        <Button size="touch">Add to album</Button>
+        <Button size="touch" variant="secondary">Share</Button>
+        <IconButton label="Search photos" size="touch">
+          <Search />
+        </IconButton>
       </div>
     )
   }
@@ -277,6 +289,72 @@ export function ButtonDemo({ exampleIndex = 0 }) {
           </IconButton>
         </div>
         <p className="text-sm text-teal-on-surface-variant">Publishing unlocks once an editor approves the draft.</p>
+      </div>
+    )
+  }
+
+  if (exampleIndex === 2) {
+    return (
+      <div className="flex flex-wrap items-center gap-3">
+        <Button size="touch">Add to album</Button>
+        <Button size="touch" variant="secondary">Share</Button>
+        <IconButton label="Search photos" size="touch">
+          <Search />
+        </IconButton>
+      </div>
+    )
+  }
+
+  return (
+    <>
+      <Button size="sm">Small</Button>
+      <Button>Primary</Button>
+      <Button variant="secondary">Secondary</Button>
+      <Button variant="ghost">Ghost</Button>
+      <Button variant="danger">Danger</Button>
+      <Button loading>Saving</Button>
+      <IconButton label="Search">
+        <Search />
+      </IconButton>
+    </>
+  )
+}
+```
+
+### Touch size
+
+size="touch" gives Button and IconButton a 44px minimum target for coarse pointers; the default sizes stay compact.
+
+```jsx
+import { Button, IconButton } from '@kryv/teal'
+import { Search, Share2 } from 'lucide-react'
+
+export function ButtonDemo({ exampleIndex = 0 }) {
+  if (exampleIndex === 1) {
+    return (
+      <div className="grid justify-items-start gap-2">
+        <div className="flex flex-wrap items-center gap-3">
+          <Button disabled>Publish</Button>
+          <Button variant="secondary" disabled>
+            Duplicate
+          </Button>
+          <IconButton label="Share" disabled>
+            <Share2 />
+          </IconButton>
+        </div>
+        <p className="text-sm text-teal-on-surface-variant">Publishing unlocks once an editor approves the draft.</p>
+      </div>
+    )
+  }
+
+  if (exampleIndex === 2) {
+    return (
+      <div className="flex flex-wrap items-center gap-3">
+        <Button size="touch">Add to album</Button>
+        <Button size="touch" variant="secondary">Share</Button>
+        <IconButton label="Search photos" size="touch">
+          <Search />
+        </IconButton>
       </div>
     )
   }
@@ -325,7 +403,7 @@ export function ButtonDemo({ exampleIndex = 0 }) {
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
 | `variant` | `"danger" \| "primary" \| "secondary" \| "ghost" \| null` | `"primary"` | Visual hierarchy of the action. |
-| `size` | `"sm" \| "md" \| "lg" \| null` | `"md"` | Height and horizontal padding. |
+| `size` | `"sm" \| "md" \| "lg" \| "touch" \| null` | `"md"` | Height and horizontal padding. |
 | `asChild` | `boolean` | `false` | Merges the component onto its child element instead of rendering the default element (Radix Slot). Cannot be combined with disabled or loading. |
 | `loading` | `boolean` | `false` | Disables the button, prepends a spinner, and sets aria-busy. |
 
@@ -336,7 +414,7 @@ export function ButtonDemo({ exampleIndex = 0 }) {
 | `label` (required) | `string` | - | Accessible label applied as `aria-label`; also used as the default tooltip text. |
 | `loading` | `boolean` | `false` | Replaces the icon with a spinner and disables the button while true. |
 | `variant` | `"danger" \| "secondary" \| "ghost" \| null` | `"ghost"` | Visual treatment of the icon button. |
-| `size` | `"sm" \| "md" \| "lg" \| null` | `"md"` | Hit-target size; the icon scales with it. |
+| `size` | `"sm" \| "md" \| "lg" \| "touch" \| null` | `"md"` | Hit-target size; the icon scales with it. |
 
 ## Accessibility
 
@@ -1603,7 +1681,7 @@ export function SplitButtonDemo({ exampleIndex = 0 }) {
 | `label` (required) | `ReactNode` | - | Content of the main action button. |
 | `menuLabel` | `string` | `More actions` | Accessible label for the menu trigger button and the menu itself. |
 | `onClick` (required) | `() => void` | - | Called when the main action is clicked. |
-| `size` | `"sm" \| "md" \| "lg" \| null` | - | Size of both buttons. |
+| `size` | `"sm" \| "md" \| "lg" \| "touch" \| null` | - | Size of both buttons. |
 | `variant` | `enum` | `primary` | Color treatment shared by both buttons. |
 
 ## Accessibility
@@ -11699,7 +11777,7 @@ A decision or focused task must temporarily block the page.
 The content can be inline or handled by a popover.
 ### Behavior
 
-Focus is trapped, Escape dismisses, and focus returns to the trigger, for every placement.
+Focus is trapped, Escape dismisses, and focus returns to restoreFocusRef when set, otherwise to the opener, for every placement.
 ### Responsive
 
 placement="bottom" snaps to half or full viewport height; the left and right placements size with the width prop, and placement="fullscreen" always fills the viewport.
@@ -11798,6 +11876,28 @@ export function DialogDemo({ exampleIndex = 0 }) {
               </Field>
             ))}
           </div>
+        </Dialog>
+      </>
+    )
+  }
+
+  if (exampleIndex === 8) {
+    return (
+      <>
+        <Button variant="secondary" onClick={() => setOpen(true)}>Share album</Button>
+        <Dialog
+          open={open}
+          onOpenChange={setOpen}
+          closeSize="touch"
+          title="Share album"
+          description="Choose who can see this album. Closing returns focus to the button that opened it."
+          footer={
+            <Button size="touch" onClick={() => setOpen(false)}>Done</Button>
+          }
+        >
+          <p className="text-sm text-teal-on-surface-variant">
+            The close button and the action are at least 44px, and focus lands back on Share album.
+          </p>
         </Dialog>
       </>
     )
@@ -12037,6 +12137,28 @@ export function DialogDemo({ exampleIndex = 0 }) {
     )
   }
 
+  if (exampleIndex === 8) {
+    return (
+      <>
+        <Button variant="secondary" onClick={() => setOpen(true)}>Share album</Button>
+        <Dialog
+          open={open}
+          onOpenChange={setOpen}
+          closeSize="touch"
+          title="Share album"
+          description="Choose who can see this album. Closing returns focus to the button that opened it."
+          footer={
+            <Button size="touch" onClick={() => setOpen(false)}>Done</Button>
+          }
+        >
+          <p className="text-sm text-teal-on-surface-variant">
+            The close button and the action are at least 44px, and focus lands back on Share album.
+          </p>
+        </Dialog>
+      </>
+    )
+  }
+
   if (exampleIndex === 4) {
     return (
       <>
@@ -12266,6 +12388,28 @@ export function DialogDemo({ exampleIndex = 0 }) {
               </Field>
             ))}
           </div>
+        </Dialog>
+      </>
+    )
+  }
+
+  if (exampleIndex === 8) {
+    return (
+      <>
+        <Button variant="secondary" onClick={() => setOpen(true)}>Share album</Button>
+        <Dialog
+          open={open}
+          onOpenChange={setOpen}
+          closeSize="touch"
+          title="Share album"
+          description="Choose who can see this album. Closing returns focus to the button that opened it."
+          footer={
+            <Button size="touch" onClick={() => setOpen(false)}>Done</Button>
+          }
+        >
+          <p className="text-sm text-teal-on-surface-variant">
+            The close button and the action are at least 44px, and focus lands back on Share album.
+          </p>
         </Dialog>
       </>
     )
@@ -12505,6 +12649,28 @@ export function DialogDemo({ exampleIndex = 0 }) {
     )
   }
 
+  if (exampleIndex === 8) {
+    return (
+      <>
+        <Button variant="secondary" onClick={() => setOpen(true)}>Share album</Button>
+        <Dialog
+          open={open}
+          onOpenChange={setOpen}
+          closeSize="touch"
+          title="Share album"
+          description="Choose who can see this album. Closing returns focus to the button that opened it."
+          footer={
+            <Button size="touch" onClick={() => setOpen(false)}>Done</Button>
+          }
+        >
+          <p className="text-sm text-teal-on-surface-variant">
+            The close button and the action are at least 44px, and focus lands back on Share album.
+          </p>
+        </Dialog>
+      </>
+    )
+  }
+
   if (exampleIndex === 4) {
     return (
       <>
@@ -12734,6 +12900,28 @@ export function DialogDemo({ exampleIndex = 0 }) {
               </Field>
             ))}
           </div>
+        </Dialog>
+      </>
+    )
+  }
+
+  if (exampleIndex === 8) {
+    return (
+      <>
+        <Button variant="secondary" onClick={() => setOpen(true)}>Share album</Button>
+        <Dialog
+          open={open}
+          onOpenChange={setOpen}
+          closeSize="touch"
+          title="Share album"
+          description="Choose who can see this album. Closing returns focus to the button that opened it."
+          footer={
+            <Button size="touch" onClick={() => setOpen(false)}>Done</Button>
+          }
+        >
+          <p className="text-sm text-teal-on-surface-variant">
+            The close button and the action are at least 44px, and focus lands back on Share album.
+          </p>
         </Dialog>
       </>
     )
@@ -12973,6 +13161,28 @@ export function DialogDemo({ exampleIndex = 0 }) {
     )
   }
 
+  if (exampleIndex === 8) {
+    return (
+      <>
+        <Button variant="secondary" onClick={() => setOpen(true)}>Share album</Button>
+        <Dialog
+          open={open}
+          onOpenChange={setOpen}
+          closeSize="touch"
+          title="Share album"
+          description="Choose who can see this album. Closing returns focus to the button that opened it."
+          footer={
+            <Button size="touch" onClick={() => setOpen(false)}>Done</Button>
+          }
+        >
+          <p className="text-sm text-teal-on-surface-variant">
+            The close button and the action are at least 44px, and focus lands back on Share album.
+          </p>
+        </Dialog>
+      </>
+    )
+  }
+
   if (exampleIndex === 4) {
     return (
       <>
@@ -13202,6 +13412,28 @@ export function DialogDemo({ exampleIndex = 0 }) {
               </Field>
             ))}
           </div>
+        </Dialog>
+      </>
+    )
+  }
+
+  if (exampleIndex === 8) {
+    return (
+      <>
+        <Button variant="secondary" onClick={() => setOpen(true)}>Share album</Button>
+        <Dialog
+          open={open}
+          onOpenChange={setOpen}
+          closeSize="touch"
+          title="Share album"
+          description="Choose who can see this album. Closing returns focus to the button that opened it."
+          footer={
+            <Button size="touch" onClick={() => setOpen(false)}>Done</Button>
+          }
+        >
+          <p className="text-sm text-teal-on-surface-variant">
+            The close button and the action are at least 44px, and focus lands back on Share album.
+          </p>
         </Dialog>
       </>
     )
@@ -13441,6 +13673,284 @@ export function DialogDemo({ exampleIndex = 0 }) {
     )
   }
 
+  if (exampleIndex === 8) {
+    return (
+      <>
+        <Button variant="secondary" onClick={() => setOpen(true)}>Share album</Button>
+        <Dialog
+          open={open}
+          onOpenChange={setOpen}
+          closeSize="touch"
+          title="Share album"
+          description="Choose who can see this album. Closing returns focus to the button that opened it."
+          footer={
+            <Button size="touch" onClick={() => setOpen(false)}>Done</Button>
+          }
+        >
+          <p className="text-sm text-teal-on-surface-variant">
+            The close button and the action are at least 44px, and focus lands back on Share album.
+          </p>
+        </Dialog>
+      </>
+    )
+  }
+
+  if (exampleIndex === 4) {
+    return (
+      <>
+        <Button onClick={() => setOpen(true)}>Open editor</Button>
+        <Dialog
+          placement="fullscreen"
+          open={open}
+          onOpenChange={setOpen}
+          title="Edit report"
+          description="Changes are saved when you leave this screen."
+          footer={
+            <>
+              <Button variant="secondary" onClick={() => setOpen(false)}>
+                Cancel
+              </Button>
+              <Button onClick={() => setOpen(false)}>Save changes</Button>
+            </>
+          }
+        >
+          <p className="text-sm text-teal-on-surface-variant">
+            The dialog occupies the full viewport, with a sticky header, scrollable body, and footer actions.
+          </p>
+        </Dialog>
+      </>
+    )
+  }
+
+  if (exampleIndex === 5) {
+    return (
+      <>
+        <Button variant="secondary" onClick={() => setOpen(true)}>Open drawer</Button>
+        <Dialog
+          placement="right"
+          open={open}
+          onOpenChange={setOpen}
+          title="Project details"
+          description="Orion workspace — updated 2 hours ago"
+          footer={
+            <>
+              <Button variant="secondary" onClick={() => setOpen(false)}>
+                Cancel
+              </Button>
+              <Button onClick={() => setOpen(false)}>Save changes</Button>
+            </>
+          }
+        >
+          <p className="text-sm text-teal-on-surface-variant">
+            Manage members, integrations, and archive rules for this project without leaving the current page.
+          </p>
+        </Dialog>
+      </>
+    )
+  }
+
+  if (exampleIndex === 6) {
+    return (
+      <>
+        <Button variant="secondary" onClick={() => setOpen(true)}>Open bottom sheet</Button>
+        <Dialog
+          placement="bottom"
+          open={open}
+          onOpenChange={setOpen}
+          title="Share report"
+          description="Choose how the Q3 revenue report is shared."
+          footer={
+            <>
+              <Button variant="secondary" onClick={() => setOpen(false)}>
+                Cancel
+              </Button>
+              <Button onClick={() => setOpen(false)}>Share</Button>
+            </>
+          }
+        >
+          <p className="text-sm text-teal-on-surface-variant">
+            The sheet snaps to half the viewport, keeping the page context visible above it.
+          </p>
+        </Dialog>
+      </>
+    )
+  }
+
+  if (exampleIndex === 7) {
+    return (
+      <>
+        <Button variant="secondary" onClick={() => setOpen(true)}>Open full-height sheet</Button>
+        <Dialog
+          placement="bottom"
+          snap="full"
+          open={open}
+          onOpenChange={setOpen}
+          title="Share report"
+          description="Choose how the Q3 revenue report is shared."
+          footer={
+            <>
+              <Button variant="secondary" onClick={() => setOpen(false)}>
+                Cancel
+              </Button>
+              <Button onClick={() => setOpen(false)}>Share</Button>
+            </>
+          }
+        >
+          <p className="text-sm text-teal-on-surface-variant">
+            The full snap height suits long content like member pickers and preview panes.
+          </p>
+        </Dialog>
+      </>
+    )
+  }
+
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>Open dialog</Button>
+      <Dialog
+        open={open}
+        onOpenChange={setOpen}
+        title="Archive project?"
+        description="The project can be restored later."
+        footer={
+          <>
+            <Button variant="secondary" onClick={() => setOpen(false)}>
+              Cancel
+            </Button>
+            <Button variant="danger" onClick={() => setOpen(false)}>
+              Archive
+            </Button>
+          </>
+        }
+      >
+        <p className="text-sm text-teal-on-surface-variant">
+          Project Orion and its reports will leave the active workspace.
+        </p>
+      </Dialog>
+    </>
+  )
+}
+```
+
+### Touch targets and focus return
+
+closeSize="touch" lifts the close button to 44px; focus returns to the element that opened the dialog even though a Dialog has no trigger.
+
+```jsx
+import { useState } from 'react'
+import { Button, Dialog, Field, Input } from '@kryv/teal'
+
+export function DialogDemo({ exampleIndex = 0 }) {
+  const [open, setOpen] = useState(false)
+
+  if (exampleIndex === 1) {
+    return (
+      <>
+        <Button variant="secondary" onClick={() => setOpen(true)}>Edit project profile</Button>
+        <Dialog
+          open={open}
+          onOpenChange={setOpen}
+          size="lg"
+          title="Edit project profile"
+          description="Changes apply to everyone in the Orion workspace."
+          footer={
+            <>
+              <Button variant="secondary" onClick={() => setOpen(false)}>
+                Cancel
+              </Button>
+              <Button onClick={() => setOpen(false)}>Save changes</Button>
+            </>
+          }
+        >
+          <div className="grid gap-4">
+            <Field label="Project name">
+              <Input defaultValue="Orion" />
+            </Field>
+            <Field label="Owner" description="The owner can manage members and billing.">
+              <Input defaultValue="avery@example.com" />
+            </Field>
+          </div>
+        </Dialog>
+      </>
+    )
+  }
+
+  if (exampleIndex === 2) {
+    return (
+      <>
+        <Button variant="danger" onClick={() => setOpen(true)}>Delete workspace</Button>
+        <Dialog
+          open={open}
+          onOpenChange={setOpen}
+          title="Delete workspace?"
+          description="The Orion workspace can be restored from settings for 30 days."
+          footer={
+            <>
+              <Button variant="secondary" onClick={() => setOpen(false)}>
+                Cancel
+              </Button>
+              <Button variant="danger" onClick={() => setOpen(false)}>
+                Delete workspace
+              </Button>
+            </>
+          }
+        >
+          <p className="text-sm text-teal-on-surface-variant">
+            Reports and members leave the active directory immediately; exports stay available to owners.
+          </p>
+        </Dialog>
+      </>
+    )
+  }
+
+  if (exampleIndex === 3) {
+    return (
+      <>
+        <Button variant="secondary" onClick={() => setOpen(true)}>Review launch checklist</Button>
+        <Dialog
+          open={open}
+          onOpenChange={setOpen}
+          size="lg"
+          title="Launch checklist"
+          description="Work through every item before the release goes out."
+          footer={
+            <Button onClick={() => setOpen(false)}>Mark complete</Button>
+          }
+        >
+          <div className="grid max-h-64 gap-3 overflow-y-auto pr-1">
+            {Array.from({ length: 12 }, (_, index) => (
+              <Field key={index} label={`Checklist item ${index + 1}`}>
+                <Input defaultValue={`Verify launch step ${index + 1} with the release owner`} />
+              </Field>
+            ))}
+          </div>
+        </Dialog>
+      </>
+    )
+  }
+
+  if (exampleIndex === 8) {
+    return (
+      <>
+        <Button variant="secondary" onClick={() => setOpen(true)}>Share album</Button>
+        <Dialog
+          open={open}
+          onOpenChange={setOpen}
+          closeSize="touch"
+          title="Share album"
+          description="Choose who can see this album. Closing returns focus to the button that opened it."
+          footer={
+            <Button size="touch" onClick={() => setOpen(false)}>Done</Button>
+          }
+        >
+          <p className="text-sm text-teal-on-surface-variant">
+            The close button and the action are at least 44px, and focus lands back on Share album.
+          </p>
+        </Dialog>
+      </>
+    )
+  }
+
   if (exampleIndex === 4) {
     return (
       <>
@@ -13591,7 +14101,8 @@ export function DialogDemo({ exampleIndex = 0 }) {
 
 - Use a verb-led title that states the outcome, like "Archive project?".
 - Keep the content short; move long forms into a dedicated page or placement="fullscreen".
-- Restore focus to the trigger when the dialog closes (built in).
+- Restore focus to the trigger when the dialog closes (built in): focus returns to restoreFocusRef when set, otherwise to the element that opened it.
+- Use closeSize="touch" and size="touch" actions in dialogs shown on touch screens.
 
 ### Don't
 
@@ -13608,6 +14119,7 @@ export function DialogDemo({ exampleIndex = 0 }) {
 | `children` (required) | `ReactNode` | - | Body content of the dialog. |
 | `className` | `string` | - | Additional classes merged onto the dialog panel. |
 | `closeLabel` | `string` | `Close` | Accessible label for the close button. |
+| `closeSize` | `enum` | - | Size of the close button: `'touch'` is a 44px minimum target. Defaults to `'sm'` (`'md'` for placement="fullscreen"). |
 | `defaultOpen` | `boolean` | - | Initial open state when uncontrolled. |
 | `description` | `ReactNode` | - | Supporting text rendered under the title. |
 | `footer` | `ReactNode` | - | Action area rendered at the bottom of the dialog. |
@@ -13615,7 +14127,8 @@ export function DialogDemo({ exampleIndex = 0 }) {
 | `onCloseAutoFocus` | `(event: Event) => void` | - | Event handler called when auto-focusing on close. Call `event.preventDefault()` to skip `restoreFocusRef` (and Radix's default): the caller owns the next focus move, e.g. a navigation replaced the surface. |
 | `open` | `boolean` | - | Controlled open state. |
 | `placement` | `enum` | `center` | Where the dialog surface is placed: centered modal, fullscreen, a left/right drawer edge, or a bottom sheet. |
-| `restoreFocusRef` | `RefObject<HTMLElement \| null>` | - | Element that receives focus after a controlled dialog closes. |
+| `restoreFocus` | `boolean` | - | Return focus to the element that had it when the dialog opened, even though a Dialog has no trigger (default `true`). Pass `false` to leave focus where the browser puts it. Used only when `restoreFocusRef` is unset or cannot take focus. |
+| `restoreFocusRef` | `RefObject<HTMLElement \| null>` | - | Element that receives focus after the dialog closes; takes priority over the opener. Skipped when it is gone, hidden, inert or disabled. |
 | `size` | `enum` | `md` | Width of the dialog surface (placement="center" only). |
 | `snap` | `enum` | `half` | Height the sheet snaps to (placement="bottom" only). |
 | `title` | `ReactNode` | - | Title rendered at the top; also the accessible name of the dialog. |
@@ -13625,11 +14138,12 @@ export function DialogDemo({ exampleIndex = 0 }) {
 
 | Keys | Action |
 | --- | --- |
-| `Escape` | Closes the dialog and returns focus to the trigger. |
+| `Escape` | Closes the dialog and returns focus to restoreFocusRef when set, otherwise to the element that opened it. |
 | `Tab` + `Shift+Tab` | Cycles focus through the focusable elements inside the dialog. |
 
 - Renders role="dialog" with aria-modal, labelled by the title and described by the description.
-- Focus moves into the dialog on open and is restored to the trigger on close.
+- Focus moves into the dialog on open and is restored on close to restoreFocusRef when it can take focus, otherwise to the element that had focus (or was pressed) when the dialog opened; restoreFocus={false} opts out.
+- closeSize="touch" gives the close button a 44px minimum target.
 - Background content is scroll-locked while the dialog is open.
 - Every placement (center, fullscreen, left, right, bottom) shares the same focus model and naming.
 - When neither title nor description is given, a visually hidden "Dialog" title keeps the surface named.
@@ -16350,9 +16864,42 @@ The panel caps at the viewport with its own scroll.
 Alertdialog semantics keep focus inside; tone="danger" styles the confirm action.
 
 ```jsx
+import { useRef, useState } from 'react'
 import { AlertDialog, Button } from '@kryv/teal'
 
+function RevokeShares() {
+  const [people, setPeople] = useState(['Ana', 'Bo'])
+  const headingRef = useRef(null)
+  return (
+    <div className="grid gap-3">
+      <h4 ref={headingRef} tabIndex={-1} className="text-sm font-bold text-teal-on-surface">
+        Current shares
+      </h4>
+      {people.length === 0 ? <p className="text-sm text-teal-on-surface-variant">Nobody has access.</p> : null}
+      <ul className="grid gap-2">
+        {people.map((person) => (
+          <li key={person} className="flex items-center justify-between gap-3">
+            <span className="text-sm text-teal-on-surface">{person}</span>
+            <AlertDialog
+              trigger={<Button variant="danger" size="touch">Revoke {person}</Button>}
+              title={`Revoke ${person}'s access?`}
+              description="They will no longer see this album."
+              tone="danger"
+              confirmText="Revoke access"
+              buttonSize="touch"
+              restoreFocusRef={headingRef}
+              onConfirm={() => setPeople((current) => current.filter((name) => name !== person))}
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
 export function AlertDialogDemo({ exampleIndex = 0 }) {
+  if (exampleIndex === 3) return <RevokeShares />
+
   if (exampleIndex === 2) {
     return (
       <AlertDialog
@@ -16404,9 +16951,42 @@ export function AlertDialogDemo({ exampleIndex = 0 }) {
 Without tone, the confirm action stays primary for blocking but non-destructive decisions like publishing.
 
 ```jsx
+import { useRef, useState } from 'react'
 import { AlertDialog, Button } from '@kryv/teal'
 
+function RevokeShares() {
+  const [people, setPeople] = useState(['Ana', 'Bo'])
+  const headingRef = useRef(null)
+  return (
+    <div className="grid gap-3">
+      <h4 ref={headingRef} tabIndex={-1} className="text-sm font-bold text-teal-on-surface">
+        Current shares
+      </h4>
+      {people.length === 0 ? <p className="text-sm text-teal-on-surface-variant">Nobody has access.</p> : null}
+      <ul className="grid gap-2">
+        {people.map((person) => (
+          <li key={person} className="flex items-center justify-between gap-3">
+            <span className="text-sm text-teal-on-surface">{person}</span>
+            <AlertDialog
+              trigger={<Button variant="danger" size="touch">Revoke {person}</Button>}
+              title={`Revoke ${person}'s access?`}
+              description="They will no longer see this album."
+              tone="danger"
+              confirmText="Revoke access"
+              buttonSize="touch"
+              restoreFocusRef={headingRef}
+              onConfirm={() => setPeople((current) => current.filter((name) => name !== person))}
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
 export function AlertDialogDemo({ exampleIndex = 0 }) {
+  if (exampleIndex === 3) return <RevokeShares />
+
   if (exampleIndex === 2) {
     return (
       <AlertDialog
@@ -16458,9 +17038,129 @@ export function AlertDialogDemo({ exampleIndex = 0 }) {
 Pass actions to replace the default cancel and confirm buttons entirely.
 
 ```jsx
+import { useRef, useState } from 'react'
 import { AlertDialog, Button } from '@kryv/teal'
 
+function RevokeShares() {
+  const [people, setPeople] = useState(['Ana', 'Bo'])
+  const headingRef = useRef(null)
+  return (
+    <div className="grid gap-3">
+      <h4 ref={headingRef} tabIndex={-1} className="text-sm font-bold text-teal-on-surface">
+        Current shares
+      </h4>
+      {people.length === 0 ? <p className="text-sm text-teal-on-surface-variant">Nobody has access.</p> : null}
+      <ul className="grid gap-2">
+        {people.map((person) => (
+          <li key={person} className="flex items-center justify-between gap-3">
+            <span className="text-sm text-teal-on-surface">{person}</span>
+            <AlertDialog
+              trigger={<Button variant="danger" size="touch">Revoke {person}</Button>}
+              title={`Revoke ${person}'s access?`}
+              description="They will no longer see this album."
+              tone="danger"
+              confirmText="Revoke access"
+              buttonSize="touch"
+              restoreFocusRef={headingRef}
+              onConfirm={() => setPeople((current) => current.filter((name) => name !== person))}
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
 export function AlertDialogDemo({ exampleIndex = 0 }) {
+  if (exampleIndex === 3) return <RevokeShares />
+
+  if (exampleIndex === 2) {
+    return (
+      <AlertDialog
+        trigger={<Button variant="secondary">Export analytics</Button>}
+        title="Export analytics?"
+        description="Choose a format. The export covers every workspace you can access."
+        actions={
+          <>
+            <Button variant="secondary" onClick={() => undefined}>
+              Not now
+            </Button>
+            <Button variant="secondary" onClick={() => undefined}>
+              Export CSV
+            </Button>
+            <Button onClick={() => undefined}>Export PDF</Button>
+          </>
+        }
+      />
+    )
+  }
+
+  if (exampleIndex === 1) {
+    return (
+      <AlertDialog
+        trigger={<Button variant="secondary">Publish report</Button>}
+        title="Publish report?"
+        description="The quarterly security report becomes visible to all workspace members."
+        confirmText="Publish"
+        onConfirm={() => undefined}
+      />
+    )
+  }
+
+  return (
+    <AlertDialog
+      trigger={<Button variant="danger">Delete project</Button>}
+      title="Delete project?"
+      description="This removes Orion and its reports permanently. This action cannot be undone."
+      tone="danger"
+      confirmText="Delete"
+      onConfirm={() => undefined}
+    />
+  )
+}
+```
+
+### Touch size and focus target
+
+buttonSize="touch" lifts both actions to 44px; restoreFocusRef names where focus goes when the action removes the trigger (the trigger keeps priority while it exists).
+
+```jsx
+import { useRef, useState } from 'react'
+import { AlertDialog, Button } from '@kryv/teal'
+
+function RevokeShares() {
+  const [people, setPeople] = useState(['Ana', 'Bo'])
+  const headingRef = useRef(null)
+  return (
+    <div className="grid gap-3">
+      <h4 ref={headingRef} tabIndex={-1} className="text-sm font-bold text-teal-on-surface">
+        Current shares
+      </h4>
+      {people.length === 0 ? <p className="text-sm text-teal-on-surface-variant">Nobody has access.</p> : null}
+      <ul className="grid gap-2">
+        {people.map((person) => (
+          <li key={person} className="flex items-center justify-between gap-3">
+            <span className="text-sm text-teal-on-surface">{person}</span>
+            <AlertDialog
+              trigger={<Button variant="danger" size="touch">Revoke {person}</Button>}
+              title={`Revoke ${person}'s access?`}
+              description="They will no longer see this album."
+              tone="danger"
+              confirmText="Revoke access"
+              buttonSize="touch"
+              restoreFocusRef={headingRef}
+              onConfirm={() => setPeople((current) => current.filter((name) => name !== person))}
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+export function AlertDialogDemo({ exampleIndex = 0 }) {
+  if (exampleIndex === 3) return <RevokeShares />
+
   if (exampleIndex === 2) {
     return (
       <AlertDialog
@@ -16521,6 +17221,7 @@ export function AlertDialogDemo({ exampleIndex = 0 }) {
 - State the consequence in the description, including whether it can be undone.
 - Use tone="danger" and a verb-led confirmText like "Delete" for irreversible actions.
 - Keep the default focus on the safe action so keyboard users confirm deliberately.
+- Pass restoreFocusRef when confirming removes the trigger, so focus lands somewhere meaningful instead of the page top.
 
 ### Don't
 
@@ -16535,15 +17236,18 @@ export function AlertDialogDemo({ exampleIndex = 0 }) {
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
 | `actions` | `ReactNode` | - | Custom action area rendered at the bottom; overrides the default cancel/confirm buttons. |
+| `buttonSize` | `"sm" \| "md" \| "lg" \| "touch" \| null` | - | Size of the default cancel and confirm buttons: `'touch'` is a 44px minimum target. |
 | `cancelText` | `string` | `Cancel` | Label of the cancel button. |
 | `className` | `string` | - | - |
 | `confirmText` | `string` | `Confirm` | Label of the confirm button. |
 | `defaultOpen` | `boolean` | - | Initial open state when uncontrolled. |
 | `description` | `ReactNode` | - | Supporting text rendered under the title; also the accessible description of the dialog. |
+| `onCloseAutoFocus` | `(event: Event) => void` | - | Called when focus is about to move on close. Call `event.preventDefault()` to skip `restoreFocusRef` and the trigger: the caller owns the next focus move. |
 | `onCancel` | `() => void` | - | Called when the cancel button is pressed. |
 | `onConfirm` | `() => void` | - | Called when the confirm button is pressed. |
 | `onOpenChange` | `(open: boolean) => void` | - | Called when the dialog opens or closes. |
 | `open` | `boolean` | - | Controlled open state. |
+| `restoreFocusRef` | `RefObject<HTMLElement \| null>` | - | Where focus goes on close when the trigger can no longer take focus (removed, hidden or disabled), for example because confirming removed its row. Unlike Dialog's `restoreFocusRef`, the trigger keeps priority while it is usable. |
 | `tone` | `enum` | `default` | 'danger' styles the confirm button as destructive. |
 | `title` (required) | `ReactNode` | - | Title rendered at the top; also the accessible name of the dialog. |
 | `trigger` (required) | `ReactElement<unknown, string \| JSXElementConstructor<any>>` | - | Element that opens the dialog; receives trigger props automatically. |
@@ -16558,6 +17262,8 @@ export function AlertDialogDemo({ exampleIndex = 0 }) {
 - Renders the alertdialog pattern: focus stays trapped until an explicit choice is made.
 - The title names the dialog and the description states the consequence.
 - tone="danger" styles the confirm action but the semantics stay identical.
+- Focus returns to the trigger on close; restoreFocusRef names where it goes when the action has removed or hidden the trigger.
+- buttonSize="touch" gives both actions a 44px minimum target.
 
 ## Related modules
 

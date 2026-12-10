@@ -87,8 +87,8 @@
     "@radix-ui/react-visually-hidden": "^1.2.13",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "lucide-react": "^1.84.0",
-    "tailwind-merge": "^3.7.1"
+    "lucide-react": "^1.85.0",
+    "tailwind-merge": "^3.7.2"
   },
   "peerDependencies": {
     "react": ">=18 <20",
@@ -108,7 +108,7 @@
     "fast-check": "^4.11.0",
     "globals": "^17.14.0",
     "jest-axe": "^11.0.0",
-    "jsdom": "^31.0.0",
+    "jsdom": "^31.0.1",
     "playwright": "1.62.0",
     "publint": "^0.3.25",
     "react": "^19.3.1",

@@ -19,6 +19,18 @@ export function ButtonDemo({ exampleIndex = 0 }) {
     )
   }
 
+  if (exampleIndex === 2) {
+    return (
+      <div className="flex flex-wrap items-center gap-3">
+        <Button size="touch">Add to album</Button>
+        <Button size="touch" variant="secondary">Share</Button>
+        <IconButton label="Search photos" size="touch">
+          <Search />
+        </IconButton>
+      </div>
+    )
+  }
+
   return (
     <>
       <Button size="sm">Small</Button>

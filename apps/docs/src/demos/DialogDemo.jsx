@@ -90,6 +90,28 @@ export function DialogDemo({ exampleIndex = 0 }) {
     )
   }
 
+  if (exampleIndex === 8) {
+    return (
+      <>
+        <Button variant="secondary" onClick={() => setOpen(true)}>Share album</Button>
+        <Dialog
+          open={open}
+          onOpenChange={setOpen}
+          closeSize="touch"
+          title="Share album"
+          description="Choose who can see this album. Closing returns focus to the button that opened it."
+          footer={
+            <Button size="touch" onClick={() => setOpen(false)}>Done</Button>
+          }
+        >
+          <p className="text-sm text-teal-on-surface-variant">
+            The close button and the action are at least 44px, and focus lands back on Share album.
+          </p>
+        </Dialog>
+      </>
+    )
+  }
+
   if (exampleIndex === 4) {
     return (
       <>

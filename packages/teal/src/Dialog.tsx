@@ -1,9 +1,10 @@
 import { forwardRef, type ReactNode, type RefObject } from 'react'
 import * as DialogPrimitive from '@radix-ui/react-dialog'
 import { X } from 'lucide-react'
-import { IconButton } from './Button'
+import { IconButton, type IconButtonProps } from './Button'
 import { VisuallyHidden } from './VisuallyHidden'
 import { cn } from './cn'
+import { RestoreFocusCapture, useRestoreFocus } from './use-restore-focus'
 
 const snapClasses = {
   half: 'teal-u-max-h-[50dvh]',
@@ -16,6 +17,8 @@ export interface DialogProps {
   className?: string
   /** Accessible label for the close button. */
   closeLabel?: string
+  /** Size of the close button: `'touch'` is a 44px minimum target. Defaults to `'sm'` (`'md'` for placement="fullscreen"). */
+  closeSize?: NonNullable<IconButtonProps['size']>
   /** Initial open state when uncontrolled. */
   defaultOpen?: boolean
   /** Supporting text rendered under the title. */
@@ -30,7 +33,9 @@ export interface DialogProps {
   open?: boolean
   /** Where the dialog surface is placed: centered modal, fullscreen, a left/right drawer edge, or a bottom sheet. */
   placement?: 'center' | 'fullscreen' | 'left' | 'right' | 'bottom'
-  /** Element that receives focus after a controlled dialog closes. */
+  /** Return focus to the element that had it when the dialog opened, even though a Dialog has no trigger (default `true`). Pass `false` to leave focus where the browser puts it. Used only when `restoreFocusRef` is unset or cannot take focus. */
+  restoreFocus?: boolean
+  /** Element that receives focus after the dialog closes; takes priority over the opener. Skipped when it is gone, hidden, inert or disabled. */
   restoreFocusRef?: RefObject<HTMLElement | null>
   /** Width of the dialog surface (placement="center" only). */
   size?: 'sm' | 'md' | 'lg'
@@ -47,6 +52,7 @@ export const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
     children,
     className,
     closeLabel = 'Close',
+    closeSize,
     defaultOpen,
     description,
     footer,
@@ -54,6 +60,7 @@ export const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
     onCloseAutoFocus,
     open,
     placement = 'center',
+    restoreFocus,
     restoreFocusRef,
     size = 'md',
     snap = 'half',
@@ -62,6 +69,7 @@ export const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
   },
   ref,
 ) {
+  const focusHandlers = useRestoreFocus({ onCloseAutoFocus, restoreFocus, restoreFocusRef })
   const isCenter = placement === 'center'
   const isFullscreen = placement === 'fullscreen'
   const isDrawer = placement === 'left' || placement === 'right'
@@ -80,21 +88,11 @@ export const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
       {...(onOpenChange ? { onOpenChange } : {})}
     >
       <DialogPrimitive.Portal>
+        <RestoreFocusCapture capture={focusHandlers.captureOpener} />
         <DialogPrimitive.Overlay className="teal-dialog-overlay teal-u-fixed teal-u-inset-0 teal-u-z-[var(--teal-z-overlay)] teal-u-bg-black/50 teal-u-backdrop-blur-sm" />
         <DialogPrimitive.Content
           ref={ref}
-          {...(restoreFocusRef || onCloseAutoFocus
-            ? {
-              onCloseAutoFocus: (event: Event) => {
-                onCloseAutoFocus?.(event)
-                if (event.defaultPrevented) return
-                if (restoreFocusRef) {
-                  event.preventDefault()
-                  restoreFocusRef.current?.focus()
-                }
-              },
-            }
-            : {})}
+          onCloseAutoFocus={focusHandlers.onCloseAutoFocus}
           {...(isDrawer ? { 'data-side': placement } : {})}
           {...(isBottom ? { 'data-snap': snap } : {})}
           {...(isDrawer ? { style: { width } } : {})}
@@ -133,7 +131,7 @@ export const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
                   ) : null}
                 </div>
                 <DialogPrimitive.Close asChild>
-                  <IconButton label={closeLabel}>
+                  <IconButton label={closeLabel} size={closeSize}>
                     <X />
                   </IconButton>
                 </DialogPrimitive.Close>
@@ -177,7 +175,7 @@ export const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
                 </div>
               )}
               <DialogPrimitive.Close asChild>
-                <IconButton label={closeLabel} size="sm" className="teal-u-absolute teal-u-end-4 teal-u-top-4">
+                <IconButton label={closeLabel} size={closeSize ?? 'sm'} className="teal-u-absolute teal-u-end-4 teal-u-top-4">
                   <X />
                 </IconButton>
               </DialogPrimitive.Close>
