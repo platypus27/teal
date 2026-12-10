@@ -320,6 +320,13 @@
         "type": "ReactNode"
       },
       {
+        "defaultValue": "",
+        "description": "Size of the default cancel and confirm buttons: `'touch'` is a 44px minimum target.",
+        "name": "buttonSize",
+        "required": false,
+        "type": "\"sm\" | \"md\" | \"lg\" | \"touch\" | null"
+      },
+      {
         "defaultValue": "Cancel",
         "description": "Label of the cancel button.",
         "name": "cancelText",
@@ -356,6 +363,13 @@
       },
       {
         "defaultValue": "",
+        "description": "Called when focus is about to move on close. Call `event.preventDefault()` to skip `restoreFocusRef` and the trigger: the caller owns the next focus move.",
+        "name": "onCloseAutoFocus",
+        "required": false,
+        "type": "(event: Event) => void"
+      },
+      {
+        "defaultValue": "",
         "description": "Called when the cancel button is pressed.",
         "name": "onCancel",
         "required": false,
@@ -381,6 +395,13 @@
         "name": "open",
         "required": false,
         "type": "boolean"
+      },
+      {
+        "defaultValue": "",
+        "description": "Where focus goes on close when the trigger can no longer take focus (removed, hidden or disabled), for example because confirming removed its row. Unlike Dialog's `restoreFocusRef`, the trigger keeps priority while it is usable.",
+        "name": "restoreFocusRef",
+        "required": false,
+        "type": "RefObject<HTMLElement | null>"
       },
       {
         "defaultValue": "default",
@@ -964,7 +985,7 @@
         "description": "",
         "name": "size",
         "required": false,
-        "type": "\"sm\" | \"md\" | \"lg\" | null"
+        "type": "\"sm\" | \"md\" | \"lg\" | \"touch\" | null"
       },
       {
         "defaultValue": "false",
@@ -1012,7 +1033,7 @@
         "description": "",
         "name": "size",
         "required": false,
-        "type": "\"sm\" | \"md\" | \"lg\" | null"
+        "type": "\"sm\" | \"md\" | \"lg\" | \"touch\" | null"
       }
     ]
   },
@@ -2400,6 +2421,13 @@
       },
       {
         "defaultValue": "",
+        "description": "Size of the close button: `'touch'` is a 44px minimum target. Defaults to `'sm'` (`'md'` for placement=\"fullscreen\").",
+        "name": "closeSize",
+        "required": false,
+        "type": "enum"
+      },
+      {
+        "defaultValue": "",
         "description": "Initial open state when uncontrolled.",
         "name": "defaultOpen",
         "required": false,
@@ -2449,7 +2477,14 @@
       },
       {
         "defaultValue": "",
-        "description": "Element that receives focus after a controlled dialog closes.",
+        "description": "Return focus to the element that had it when the dialog opened, even though a Dialog has no trigger (default `true`). Pass `false` to leave focus where the browser puts it. Used only when `restoreFocusRef` is unset or cannot take focus.",
+        "name": "restoreFocus",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "defaultValue": "",
+        "description": "Element that receives focus after the dialog closes; takes priority over the opener. Skipped when it is gone, hidden, inert or disabled.",
         "name": "restoreFocusRef",
         "required": false,
         "type": "RefObject<HTMLElement | null>"
@@ -7256,7 +7291,7 @@
         "description": "Size of both buttons.",
         "name": "size",
         "required": false,
-        "type": "\"sm\" | \"md\" | \"lg\" | null"
+        "type": "\"sm\" | \"md\" | \"lg\" | \"touch\" | null"
       },
       {
         "defaultValue": "primary",
@@ -8744,6 +8779,19 @@
         "name": "Separator",
         "required": true,
         "type": "ComponentType<{ className?: string; }>"
+      }
+    ]
+  },
+  {
+    "description": "Renders nothing; records the opener in its layout effect. Place it inside the\nRadix Portal before the content: layout effects run in tree order, so it runs\nbefore an `autoFocus` child takes focus during commit (Radix's own\n`onOpenAutoFocus` is skipped in that case) and on every open, since the\nportal content mounts and unmounts with each one.",
+    "displayName": "RestoreFocusCapture",
+    "props": [
+      {
+        "defaultValue": "",
+        "description": "",
+        "name": "capture",
+        "required": true,
+        "type": "() => void"
       }
     ]
   }

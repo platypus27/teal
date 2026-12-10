@@ -51,12 +51,16 @@ export default {
     {
       "title": "Disabled actions",
       "description": "Use disabled state when the action cannot be completed yet, and explain why nearby."
+    },
+    {
+      "title": "Touch size",
+      "description": "size=\"touch\" gives Button and IconButton a 44px minimum target for coarse pointers; the default sizes stay compact."
     }
   ],
   "guidance": {
     "useWhen": "A user needs to take an explicit action.",
     "avoidWhen": "The control is only communicating status or navigation.",
     "behavior": "Loading disables the native button until the action completes.",
-    "responsive": "Let actions wrap in narrow toolbars instead of shrinking their labels."
+    "responsive": "Let actions wrap in narrow toolbars instead of shrinking their labels; use size=\"touch\" where the primary input is a finger."
   }
 }

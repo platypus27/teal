@@ -28,7 +28,8 @@ export default {
     "dos": [
       "Use a verb-led title that states the outcome, like \"Archive project?\".",
       "Keep the content short; move long forms into a dedicated page or placement=\"fullscreen\".",
-      "Restore focus to the trigger when the dialog closes (built in)."
+      "Restore focus to the trigger when the dialog closes (built in): focus returns to restoreFocusRef when set, otherwise to the element that opened it.",
+      "Use closeSize=\"touch\" and size=\"touch\" actions in dialogs shown on touch screens."
     ],
     "donts": [
       "Don't stack a second dialog on top of an open one.",
@@ -73,12 +74,16 @@ export default {
     {
       "title": "Full-height sheet",
       "description": "snap=\"full\" gives long content like pickers the full viewport height."
+    },
+    {
+      "title": "Touch targets and focus return",
+      "description": "closeSize=\"touch\" lifts the close button to 44px; focus returns to the element that opened the dialog even though a Dialog has no trigger."
     }
   ],
   "guidance": {
     "useWhen": "A decision or focused task must temporarily block the page.",
     "avoidWhen": "The content can be inline or handled by a popover.",
-    "behavior": "Focus is trapped, Escape dismisses, and focus returns to the trigger, for every placement.",
+    "behavior": "Focus is trapped, Escape dismisses, and focus returns to restoreFocusRef when set, otherwise to the opener, for every placement.",
     "responsive": "placement=\"bottom\" snaps to half or full viewport height; the left and right placements size with the width prop, and placement=\"fullscreen\" always fills the viewport."
   }
 }

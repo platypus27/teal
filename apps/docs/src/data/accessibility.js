@@ -365,12 +365,13 @@ export const accessibility = {
   },
   dialog: {
     keyboard: [
-      { keys: ['Escape'], action: 'Closes the dialog and returns focus to the trigger.' },
+      { keys: ['Escape'], action: 'Closes the dialog and returns focus to restoreFocusRef when set, otherwise to the element that opened it.' },
       { keys: ['Tab', 'Shift+Tab'], action: 'Cycles focus through the focusable elements inside the dialog.' },
     ],
     notes: [
       'Renders role="dialog" with aria-modal, labelled by the title and described by the description.',
-      'Focus moves into the dialog on open and is restored to the trigger on close.',
+      'Focus moves into the dialog on open and is restored on close to restoreFocusRef when it can take focus, otherwise to the element that had focus (or was pressed) when the dialog opened; restoreFocus={false} opts out.',
+      'closeSize="touch" gives the close button a 44px minimum target.',
       'Background content is scroll-locked while the dialog is open.',
       'Every placement (center, fullscreen, left, right, bottom) shares the same focus model and naming.',
       'When neither title nor description is given, a visually hidden "Dialog" title keeps the surface named.',
@@ -437,6 +438,8 @@ export const accessibility = {
       'Renders the alertdialog pattern: focus stays trapped until an explicit choice is made.',
       'The title names the dialog and the description states the consequence.',
       'tone="danger" styles the confirm action but the semantics stay identical.',
+      'Focus returns to the trigger on close; restoreFocusRef names where it goes when the action has removed or hidden the trigger.',
+      'buttonSize="touch" gives both actions a 44px minimum target.',
     ],
   },
   popconfirm: {
