@@ -38,13 +38,14 @@ import {
   VoxelMotif,
   toast,
 } from '@kryv/teal'
+import { layers } from './SurfaceLayers'
 
 /**
  * Whole-screen scenes that put real components in the situations the surface
  * rules are about: solid content on a page, and glass over content or art.
  * The browser tests measure rendered contrast here. All data is made up.
- * Pick one with ?scene=dashboard|form|dialog|art, and add &wash=1 for the page
- * wash.
+ * Pick one with ?scene=dashboard|form|dialog|art, or one floating component with
+ * ?scene=layer&layer=menu, and add &wash=1 for the page wash.
  */
 
 /** @type {{ name: string, status: string, tone: 'success' | 'danger' | 'neutral' | 'info' | 'warning', uptime: string, response: string }[]} */
@@ -292,14 +293,25 @@ function ArtScene() {
   )
 }
 
-const scenes = { dashboard: DashboardScene, form: FormScene, dialog: DialogScene, art: ArtScene }
+/** One floating layer over the art, picked with &layer=. */
+function LayerScene({ layer }) {
+  return (
+    <div className="relative isolate min-h-dvh p-4 text-teal-on-surface sm:p-6">
+      <VoxelField />
+      <h1 className="sr-only">Layer</h1>
+      <div id="layer" className="w-fit min-w-72 max-w-full">{layers[layer]}</div>
+    </div>
+  )
+}
+
+const scenes = { dashboard: DashboardScene, form: FormScene, dialog: DialogScene, art: ArtScene, layer: LayerScene }
 
 export function SurfaceScenesPage() {
   const [params] = useSearchParams()
   const Scene = scenes[params.get('scene')] ?? DashboardScene
   return (
     <TooltipProvider delayDuration={0}>
-      <Scene wash={params.get('wash') === '1'} />
+      <Scene wash={params.get('wash') === '1'} layer={params.get('layer')} />
       {params.get('toast') === '1' ? (
         <button type="button" className="sr-only" onClick={() => toast({ title: 'Backup started', description: 'We will tell you when it finishes.', duration: Infinity, variant: 'success' })}>
           Show toast

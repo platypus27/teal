@@ -3,6 +3,7 @@ import { useControllableState } from './use-controllable-state'
 import * as PopoverPrimitive from '@radix-ui/react-popover'
 import { Check, ChevronDown, ChevronRight } from 'lucide-react'
 import { cn } from './cn'
+import { popupClasses, popupPlacement, rowClasses, rowDisabledClasses } from './layer-classes'
 import { fieldVariants } from './Input'
 import { hasFormContent, isAriaTrue, mergeDescriptionIds, useFormSemantics } from './form-semantics'
 
@@ -444,9 +445,10 @@ export const TreeSelect = forwardRef<HTMLDivElement, TreeSelectProps>(function T
           <PopoverPrimitive.Content
             align="start"
             side="bottom"
-            sideOffset={6}
+            {...popupPlacement}
             className={cn(
-              'teal-popper-content teal-overlay-surface teal-u-z-[var(--teal-z-popover)] teal-u-border teal-u-bg-surface teal-u-p-1 teal-u-text-on-surface teal-u-outline-none',
+              popupClasses,
+              'teal-u-p-[5px]',
               display === 'tree' && 'teal-u-w-[var(--radix-popover-trigger-width)]',
             )}
           >
@@ -460,7 +462,7 @@ export const TreeSelect = forwardRef<HTMLDivElement, TreeSelectProps>(function T
                     aria-label={`Level ${depth + 1}`}
                     className={cn(
                       'teal-u-flex teal-u-max-h-60 teal-u-w-44 teal-u-flex-col teal-u-overflow-y-auto teal-u-p-0.5',
-                      depth > 0 && 'teal-u-border-0 teal-u-border-s teal-u-border-solid teal-u-border-outline-variant/30',
+                      depth > 0 && 'teal-u-border-0 teal-u-border-s teal-u-border-solid teal-u-border-on-surface/10',
                     )}
                   >
                     {column.map((node) => {
@@ -478,9 +480,12 @@ export const TreeSelect = forwardRef<HTMLDivElement, TreeSelectProps>(function T
                           aria-disabled={node.disabled || undefined}
                           tabIndex={tabbableColumnValues[depth] === node.value ? 0 : -1}
                           className={cn(
-                            'teal-focus-ring teal-u-relative teal-u-flex teal-u-min-h-9 teal-u-cursor-default teal-u-select-none teal-u-items-center teal-u-rounded-lg teal-u-py-2 teal-u-ps-3 teal-u-pe-8 teal-u-text-sm teal-u-text-on-surface hover:teal-u-bg-surface-container-high aria-[disabled=true]:teal-u-pointer-events-none aria-[disabled=true]:teal-u-opacity-45',
-                            isActive && 'teal-u-bg-surface-container-high',
-                            isSelected && 'teal-u-font-semibold teal-u-text-primary',
+                            'teal-focus-ring teal-focus-inset',
+                            rowClasses,
+                            rowDisabledClasses,
+                            'teal-u-relative teal-u-pe-8 hover:teal-u-bg-primary/10',
+                            isActive && 'teal-u-bg-primary/10',
+                            isSelected && 'teal-u-font-semibold',
                           )}
                           onClick={() => {
                             if (node.disabled) return
@@ -497,7 +502,7 @@ export const TreeSelect = forwardRef<HTMLDivElement, TreeSelectProps>(function T
                             />
                           ) : null}
                           {!isBranch(node) && isSelected ? (
-                            <Check aria-hidden="true" className="teal-u-absolute teal-u-end-2 teal-u-size-[var(--teal-icon-sm)]" />
+                            <Check aria-hidden="true" strokeWidth={2.5} className="teal-u-absolute teal-u-end-2 teal-u-text-primary teal-u-size-[var(--teal-icon-sm)]" />
                           ) : null}
                         </div>
                       )
@@ -545,8 +550,8 @@ export const TreeSelect = forwardRef<HTMLDivElement, TreeSelectProps>(function T
           disabled={node.disabled}
           style={{ paddingInlineStart: `${0.5 + depth * 1.25}rem` }}
           className={cn(
-            'teal-focus-ring teal-u-flex teal-u-w-full teal-u-items-center teal-u-gap-1 teal-u-rounded-lg teal-u-px-2 teal-u-py-1.5 teal-u-text-start teal-u-text-sm teal-u-text-on-surface hover:teal-u-bg-surface-container-high disabled:teal-u-pointer-events-none disabled:teal-u-opacity-45',
-            isSelected && 'teal-u-bg-primary/10 teal-u-font-semibold teal-u-text-primary hover:teal-u-bg-primary/10',
+            'teal-focus-ring teal-focus-inset teal-u-flex teal-u-min-h-9 teal-u-w-full teal-u-items-center teal-u-gap-1 teal-u-rounded-xl teal-u-px-2 teal-u-py-1.5 teal-u-text-start teal-u-text-sm teal-u-text-on-surface hover:teal-u-bg-primary/10 disabled:teal-u-pointer-events-none disabled:teal-u-opacity-45',
+            isSelected && 'teal-u-bg-primary/10 teal-u-font-semibold',
           )}
           onClick={() => choose(entry)}
           onKeyDown={(event) => handleNodeKeyDown(event, entry)}
@@ -563,7 +568,7 @@ export const TreeSelect = forwardRef<HTMLDivElement, TreeSelectProps>(function T
             <span aria-hidden="true" className="teal-u-size-[var(--teal-icon-sm)] teal-u-shrink-0" />
           )}
           <span className="teal-u-truncate">{node.label}</span>
-          {isSelected ? <Check aria-hidden="true" className="teal-u-ms-auto teal-u-size-[var(--teal-icon-sm)] teal-u-shrink-0" /> : null}
+          {isSelected ? <Check aria-hidden="true" strokeWidth={2.5} className="teal-u-ms-auto teal-u-text-primary teal-u-size-[var(--teal-icon-sm)] teal-u-shrink-0" /> : null}
         </button>
         {isExpanded ? <ul role="group">{node.children?.map((child) => renderNode(child, depth + 1, node.value))}</ul> : null}
       </li>

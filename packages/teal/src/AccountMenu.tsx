@@ -2,7 +2,8 @@ import { forwardRef, useRef, type ReactNode } from 'react'
 import * as MenuPrimitive from '@radix-ui/react-dropdown-menu'
 import { Avatar } from './Avatar'
 import { cn } from './cn'
-import { type MenuItem } from './Menu'
+import { popupClasses, popupPlacement, rowSeparatorClasses } from './layer-classes'
+import { MenuItems, type MenuItem } from './menu-items'
 
 export interface AccountMenuAction {
   /** Visible label. The product words it to say exactly which session ends. */
@@ -40,9 +41,6 @@ export interface AccountMenuProps {
   user: AccountMenuUser
 }
 
-const itemClass =
-  'teal-focus-ring teal-u-flex teal-u-min-h-9 teal-u-cursor-default teal-u-select-none teal-u-items-center teal-u-gap-2 teal-u-rounded-lg teal-u-px-3 teal-u-py-2 teal-u-text-sm teal-u-text-on-surface data-[highlighted]:teal-u-bg-surface-container-high'
-
 export const AccountMenu = forwardRef<HTMLDivElement, AccountMenuProps>(function AccountMenu(
   { align = 'end', appSignOut, className, items = [], label, ssoSignOut, user },
   ref,
@@ -55,6 +53,10 @@ export const AccountMenu = forwardRef<HTMLDivElement, AccountMenuProps>(function
     actionReplacedSurfaceRef.current = true
     onSelect()
   }
+  const signOuts: MenuItem[] = [
+    ...(appSignOut ? [{ id: 'teal-app-sign-out', label: appSignOut.label, onSelect: runSurfaceReplacing(appSignOut.onSelect) }] : []),
+    ...(ssoSignOut ? [{ id: 'teal-sso-sign-out', label: ssoSignOut.label, onSelect: runSurfaceReplacing(ssoSignOut.onSelect), variant: 'danger' as const }] : []),
+  ].map((item, index) => ({ ...item, separatorBefore: index === 0 && items.length > 0 }))
   return (
     <MenuPrimitive.Root modal={false}>
       <MenuPrimitive.Trigger
@@ -67,7 +69,7 @@ export const AccountMenu = forwardRef<HTMLDivElement, AccountMenuProps>(function
         <MenuPrimitive.Content
           ref={ref}
           align={align}
-          sideOffset={6}
+          {...popupPlacement}
           aria-label={label}
           onCloseAutoFocus={(event) => {
             if (!actionReplacedSurfaceRef.current) return
@@ -75,54 +77,19 @@ export const AccountMenu = forwardRef<HTMLDivElement, AccountMenuProps>(function
             event.preventDefault()
           }}
           className={cn(
-            'teal-overlay-surface teal-u-z-[var(--teal-z-popover)] teal-u-min-w-44 teal-u-border teal-u-bg-surface teal-u-p-1 teal-u-text-on-surface',
+            popupClasses,
+            'teal-u-min-w-48 teal-u-max-w-[calc(100vw-1rem)] teal-u-p-[5px]',
             className,
           )}
         >
           <MenuPrimitive.Label className="teal-u-px-3 teal-u-py-2">
-            <span className="teal-u-block teal-u-text-sm teal-u-font-semibold">{user.name}</span>
+            <span className="teal-u-block teal-u-truncate teal-u-text-sm teal-u-font-semibold">{user.name}</span>
             {user.email ? (
-              <span className="teal-u-block teal-u-text-xs teal-u-text-on-surface-variant">{user.email}</span>
+              <span className="teal-u-block teal-u-truncate teal-u-text-xs teal-u-text-on-surface-variant">{user.email}</span>
             ) : null}
           </MenuPrimitive.Label>
-          <MenuPrimitive.Separator className="teal-u-my-1 teal-u-h-px teal-u-bg-outline-variant/30" />
-          {items.map((item) => (
-            <div key={item.id}>
-              {item.separatorBefore ? (
-                <MenuPrimitive.Separator className="teal-u-my-1 teal-u-h-px teal-u-bg-outline-variant/30" />
-              ) : null}
-              <MenuPrimitive.Item
-                onSelect={item.onSelect}
-                {...(item.disabled !== undefined ? { disabled: item.disabled } : {})}
-                className={cn(
-                  itemClass,
-                  item.disabled ? 'data-[disabled]:teal-u-pointer-events-none data-[disabled]:teal-u-opacity-45' : null,
-                  item.variant === 'danger' ? 'teal-u-text-error data-[highlighted]:teal-u-bg-error/10' : null,
-                )}
-              >
-                {item.icon ? (
-                  <span className="teal-u-shrink-0 [&_svg]:teal-u-size-[var(--teal-icon-sm)]">{item.icon}</span>
-                ) : null}
-                {item.label}
-              </MenuPrimitive.Item>
-            </div>
-          ))}
-          {appSignOut || ssoSignOut ? (
-            <MenuPrimitive.Separator className="teal-u-my-1 teal-u-h-px teal-u-bg-outline-variant/30" />
-          ) : null}
-          {appSignOut ? (
-            <MenuPrimitive.Item onSelect={runSurfaceReplacing(appSignOut.onSelect)} className={itemClass}>
-              {appSignOut.label}
-            </MenuPrimitive.Item>
-          ) : null}
-          {ssoSignOut ? (
-            <MenuPrimitive.Item
-              onSelect={runSurfaceReplacing(ssoSignOut.onSelect)}
-              className={cn(itemClass, 'teal-u-text-error data-[highlighted]:teal-u-bg-error/10')}
-            >
-              {ssoSignOut.label}
-            </MenuPrimitive.Item>
-          ) : null}
+          <MenuPrimitive.Separator className={rowSeparatorClasses} />
+          <MenuItems items={[...items, ...signOuts]} Item={MenuPrimitive.Item} Separator={MenuPrimitive.Separator} />
         </MenuPrimitive.Content>
       </MenuPrimitive.Portal>
     </MenuPrimitive.Root>

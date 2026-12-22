@@ -82,7 +82,7 @@ export const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(function T
     event.currentTarget.select()
   }
 
-  const fieldClasses = cn(fieldVariants(), 'teal-u-w-14 teal-u-min-h-10 teal-u-px-2 teal-u-text-center teal-u-tabular-nums')
+  const fieldClasses = cn(fieldVariants(), 'teal-u-max-w-14 teal-u-min-h-10 teal-u-px-2 teal-u-text-center teal-u-tabular-nums')
 
   return (
     <div
@@ -130,7 +130,7 @@ export const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(function T
                 'teal-focus-ring teal-u-rounded-xl teal-u-px-3 teal-u-py-1.5 teal-u-text-xs teal-u-font-semibold disabled:teal-u-cursor-not-allowed disabled:teal-u-opacity-55',
                 period === option
                   ? 'teal-u-bg-primary teal-u-text-on-primary'
-                  : 'teal-u-text-on-surface-variant hover:teal-u-bg-surface-container-high',
+                  : 'teal-u-text-on-surface-variant hover:teal-u-bg-on-surface/[0.06] hover:teal-u-text-on-surface',
               )}
             >
               {option}

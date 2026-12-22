@@ -1,7 +1,8 @@
 import { forwardRef, useState } from 'react'
+import { Check } from 'lucide-react'
 import { useControllableState } from './use-controllable-state'
 import { cn } from './cn'
-import { Input } from './Input'
+import { fieldVariants, Input } from './Input'
 import { Popover } from './Popover'
 
 interface ColorPreset {
@@ -35,6 +36,15 @@ function normalizeHex(input: string): string | null {
       .join('')}`
   }
   return `#${hex}`
+}
+
+/** Black or white, whichever reads better on the colour. The luminance where both tie is 0.179. */
+function markColor(hex: string) {
+  const [red = 0, green = 0, blue = 0] = [1, 3, 5].map((start) => {
+    const channel = parseInt(hex.slice(start, start + 2), 16) / 255
+    return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4
+  })
+  return 0.2126 * red + 0.7152 * green + 0.0722 * blue > 0.179 ? '#000000' : '#ffffff'
 }
 
 export interface ColorPickerProps {
@@ -90,6 +100,7 @@ export const ColorPicker = forwardRef<HTMLButtonElement, ColorPickerProps>(funct
       open={open}
       onOpenChange={handleOpenChange}
       align="start"
+      className="teal-u-max-w-72"
       trigger={
         <button
           ref={ref}
@@ -97,13 +108,14 @@ export const ColorPicker = forwardRef<HTMLButtonElement, ColorPickerProps>(funct
           aria-label={label}
           disabled={disabled}
           className={cn(
-            'teal-focus-ring teal-u-inline-flex teal-u-h-10 teal-u-items-center teal-u-gap-2 teal-u-rounded-xl teal-u-border teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)] teal-u-bg-surface teal-u-px-3 teal-u-text-sm teal-u-text-on-surface hover:teal-u-border-outline disabled:teal-u-cursor-not-allowed disabled:teal-u-opacity-55',
+            fieldVariants(),
+            'teal-u-inline-flex teal-u-max-w-fit teal-u-items-center teal-u-gap-2',
             className,
           )}
         >
           <span
             aria-hidden="true"
-            className="teal-u-size-5 teal-u-rounded-md teal-u-border teal-u-border-solid teal-u-border-outline-variant"
+            className="teal-u-size-5 teal-u-rounded-sm teal-u-border teal-u-border-solid teal-u-border-outline-variant"
             style={{ backgroundColor: current }}
           />
           <span className="teal-u-font-medium teal-u-tabular-nums">{current}</span>
@@ -124,12 +136,11 @@ export const ColorPicker = forwardRef<HTMLButtonElement, ColorPickerProps>(funct
                   commit(preset.value)
                   setOpen(false)
                 }}
-                className={cn(
-                  'teal-focus-ring teal-u-size-8 teal-u-rounded-lg teal-u-border teal-u-border-solid teal-u-border-outline-variant',
-                  isSelected && 'teal-u-shadow-ring',
-                )}
-                style={{ backgroundColor: preset.value }}
-              />
+                className="teal-focus-ring teal-u-inline-flex teal-u-size-8 teal-u-items-center teal-u-justify-center teal-u-rounded-lg teal-u-border teal-u-border-solid teal-u-border-outline-variant teal-u-p-0"
+                style={{ backgroundColor: preset.value, color: markColor(preset.value) }}
+              >
+                {isSelected ? <Check aria-hidden="true" strokeWidth={3} className="teal-u-size-[var(--teal-icon-sm)]" /> : null}
+              </button>
             )
           })}
         </div>

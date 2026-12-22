@@ -75,10 +75,14 @@
     box-sizing: border-box;
   }
 
-  /* Bare red text fails AA over art. Thick glass mixes it towards ink, and clear
-     glass uses plain ink. Icons sit in a span and stay red. */
-  .teal-glass .teal-u-text-error:not(.teal-tint, span) {
-    color: color-mix(in srgb, var(--teal-color-error) var(--teal-glass-red, 60%), var(--teal-color-on-surface));
+  /* Bare red fails AA over art. Thick glass mixes text towards ink, clear glass
+     uses plain ink. Icons are an svg or sit in a span and need 3:1, so they stay redder. */
+  .teal-glass .teal-u-text-error:not(.teal-tint) {
+    color: color-mix(in srgb, var(--teal-color-error) var(--teal-glass-red, 45%), var(--teal-color-on-surface));
+  }
+
+  .teal-glass :is(span, svg).teal-u-text-error {
+    --teal-glass-red: 85%;
   }
 
   /* Fields are solid, so a placeholder stays quieter than a typed value. */
@@ -176,10 +180,13 @@
   box-shadow: var(--teal-focus-ring-inset);
 }
 
-/* No glass on glass: a layer inside glass, or a popup over an open dialog, is
-   solid; a bar inside glass lets its parent show. */
+/* No glass on glass. Solid: a layer inside glass, a popup over an open dialog,
+   a popup opened from a panel, and a popup opened from another popup. A bar
+   inside glass lets its parent show. */
 .teal-glass .teal-glass,
-:root:has([role='dialog'][data-state='open']:not(.teal-popper-content)) .teal-popper-content.teal-glass,
+:root:has(:is([role='dialog'], [role='alertdialog'])[data-state='open']:not(.teal-popper-content)) .teal-popper-content.teal-glass,
+:root:has(.teal-glass:not(.teal-glass-bar, .teal-popper-content) :is([aria-haspopup], [role='combobox'])[aria-expanded='true']) .teal-popper-content.teal-glass,
+[data-radix-popper-content-wrapper] ~ [data-radix-popper-content-wrapper] .teal-glass,
 :root[data-teal-glass='off'] .teal-glass {
   --teal-glass-filter: none;
   background: var(--teal-glass-solid);
@@ -206,11 +213,6 @@
 @keyframes teal-overlay-in {
   from { opacity: 0; }
   to { opacity: 1; }
-}
-
-@keyframes teal-dialog-in {
-  from { opacity: 0; transform: translate(-50%, -48%) scale(0.98); }
-  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 }
 
 @keyframes teal-popper-in {
@@ -282,10 +284,7 @@
   animation: teal-overlay-in var(--teal-motion-fast) ease-out;
 }
 
-.teal-dialog-content[data-state='open'] {
-  animation: teal-dialog-in var(--teal-motion-fast) ease-out;
-}
-
+.teal-dialog-content,
 .teal-popper-content {
   animation: teal-popper-in var(--teal-motion-fast) ease-out;
 }

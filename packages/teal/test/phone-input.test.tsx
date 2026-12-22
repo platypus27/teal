@@ -66,7 +66,7 @@ describe('PhoneInput', () => {
     await user.click(screen.getByRole('combobox', { name: 'Country calling code' }))
 
     await screen.findByRole('listbox')
-    expect(document.querySelector('.teal-popper-content.teal-overlay-surface')).not.toBeNull()
+    expect(document.querySelector('.teal-popper-content.teal-glass')).not.toBeNull()
     expect(screen.getByRole('option', { name: 'Germany (+49)' })).toBeInTheDocument()
   })
 })

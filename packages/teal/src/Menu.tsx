@@ -2,6 +2,7 @@ import { forwardRef, type ReactElement } from 'react'
 import * as MenuPrimitive from '@radix-ui/react-dropdown-menu'
 import * as ContextMenuPrimitive from '@radix-ui/react-context-menu'
 import { cn } from './cn'
+import { popupClasses, popupPlacement } from './layer-classes'
 import { MenuItems, type MenuItem } from './menu-items'
 
 export type { MenuItem } from './menu-items'
@@ -37,7 +38,8 @@ export type MenuProps = MenuSharedProps &
 export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu(props, ref) {
   const { className, items, label } = props
   const contentClassName = cn(
-    'teal-popper-content teal-glass teal-glass-thick teal-u-rounded-overlay teal-u-z-[var(--teal-z-popover)] teal-u-min-w-48 teal-u-p-[5px] teal-u-text-on-surface',
+    popupClasses,
+    'teal-u-min-w-48 teal-u-p-[5px]',
     className,
   )
 
@@ -59,7 +61,7 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu(props, r
     <MenuPrimitive.Root modal={modal}>
       <MenuPrimitive.Trigger asChild>{trigger}</MenuPrimitive.Trigger>
       <MenuPrimitive.Portal>
-        <MenuPrimitive.Content ref={ref} align={align} sideOffset={6} aria-label={label} className={contentClassName}>
+        <MenuPrimitive.Content ref={ref} align={align} {...popupPlacement} aria-label={label} className={contentClassName}>
           <MenuItems items={items} Item={MenuPrimitive.Item} Separator={MenuPrimitive.Separator} />
         </MenuPrimitive.Content>
       </MenuPrimitive.Portal>

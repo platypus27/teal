@@ -6,7 +6,7 @@ import { expect, test } from '@playwright/test'
 
 const STILL = '*, *::before, *::after { transition: none !important; animation: none !important; }'
 // Hides glyphs but not the surfaces under them, so a screenshot holds backdrops only.
-const BACKDROP_ONLY = '.teal-glass, .teal-glass * { -webkit-text-fill-color: transparent !important; } .teal-glass svg, .teal-glass span[aria-hidden="true"]:empty { visibility: hidden !important; }'
+const BACKDROP_ONLY = '.teal-glass, .teal-glass * { -webkit-text-fill-color: transparent !important; text-decoration: none !important; } .teal-glass svg, .teal-glass span[aria-hidden="true"]:empty { visibility: hidden !important; }'
 
 async function openScene(page, query) {
   await page.goto(`/surface-scenes?${query}`)
@@ -53,10 +53,20 @@ function glassInk(page, scope) {
       const range = document.createRange()
       range.selectNodeContents(element)
       const box = (icon ? element : range).getBoundingClientRect()
-      const left = Math.max(0, Math.ceil(box.left))
-      const top = Math.max(0, Math.ceil(box.top))
-      const width = Math.min(innerWidth, Math.floor(box.right)) - left
-      const height = Math.min(innerHeight, Math.floor(box.bottom)) - top
+      // Only what shows: inside the window and inside every box that scrolls or clips.
+      const clip = { left: Math.max(0, box.left), top: Math.max(0, box.top), right: Math.min(innerWidth, box.right), bottom: Math.min(innerHeight, box.bottom) }
+      for (let node = icon ? element.parentElement : element; node; node = node.parentElement) {
+        if (getComputedStyle(node).overflow === 'visible') continue
+        const edge = node.getBoundingClientRect()
+        clip.left = Math.max(clip.left, edge.left)
+        clip.top = Math.max(clip.top, edge.top)
+        clip.right = Math.min(clip.right, edge.right)
+        clip.bottom = Math.min(clip.bottom, edge.bottom)
+      }
+      const left = Math.ceil(clip.left)
+      const top = Math.ceil(clip.top)
+      const width = Math.floor(clip.right) - left
+      const height = Math.floor(clip.bottom) - top
       if (width < 2 || height < 2 || getComputedStyle(element).visibility === 'hidden') return []
       const colour = rgb(getComputedStyle(element).color)
       const own = element.closest('.teal-tint, button:not([role="menuitem"])')
@@ -132,9 +142,9 @@ function expectNeutral(colour, where) {
   expect(Math.abs(a), `a* ${where}`).toBeLessThan(2)
 }
 
-async function expectReadable(page, scope, { where, limits = floor }) {
+async function expectReadable(page, scope, { where, least = 3, limits = floor }) {
   const inks = await glassInk(page, scope)
-  expect(inks.length, `labels on glass, ${where}`).toBeGreaterThan(2)
+  expect(inks.length, `labels on glass, ${where}`).toBeGreaterThanOrEqual(least)
   const style = await page.addStyleTag({ content: BACKDROP_ONLY })
   const failures = (await worstContrast(page, inks)).filter(({ kind, contrast }) => contrast < limits[kind])
   await style.evaluate((node) => node.remove())
@@ -159,7 +169,64 @@ async function expectSolid(locator) {
   expect(await alphaOf(locator)).toBe(255)
 }
 
+/** Opens the control of a layer scene the way a person would. */
+const press = (role) => (page) => page.locator('#layer').getByRole(role).last().click()
+const opened = async () => {}
+
+/** Every popup, with how to open it. The scenes live in src/pages/SurfaceLayers.jsx. */
+const popups = {
+  menu: press('button'),
+  'split-button': press('button'),
+  menubar: press('menuitem'),
+  'account-menu': press('button'),
+  'app-switcher': press('button'),
+  'navigation-menu': press('button'),
+  popover: press('button'),
+  'hover-card': (page) => page.locator('#layer').getByRole('button').focus(),
+  popconfirm: press('button'),
+  'share-button': press('button'),
+  'color-picker': press('button'),
+  select: press('combobox'),
+  combobox: press('combobox'),
+  'combobox-empty': press('combobox'),
+  'combobox-multiple': (page) => page.locator('#layer').getByRole('combobox').press('Enter'),
+  'timezone-select': press('combobox'),
+  'tree-select': press('combobox'),
+  'tree-select-columns': press('combobox'),
+  'date-picker': press('textbox'),
+  'date-range': press('textbox'),
+  'date-month': press('textbox'),
+  'phone-input': press('combobox'),
+  'mention-input': async (page) => {
+    await page.getByRole('textbox').pressSequentially('@')
+    await expect(page.getByRole('listbox')).toBeVisible()
+  },
+  command: opened,
+  tour: opened,
+}
+
 for (const theme of ['light', 'dark']) {
+  test.describe(`${theme} layers`, () => {
+    test.use({ colorScheme: theme, reducedMotion: 'reduce' })
+    for (const [layer, open] of Object.entries(popups)) {
+      test(`${layer} is glass and readable over art`, async ({ page, browserName }) => {
+        await openGlassScene(page, `scene=layer&layer=${layer}`, browserName)
+        await open(page)
+        // The colour picker holds swatches and a solid field, so it has no text on glass.
+        const least = layer === 'color-picker' ? 0 : 1
+        const glass = page.locator('.teal-glass:visible')
+        await expect(glass).toHaveCount(1)
+        if (browserName === 'chromium') expect(await filterOf(glass)).toContain('blur')
+        await expectReadable(page, '.teal-glass', { where: 'voxel art', least })
+        const art = page.locator('[data-scene-art]')
+        for (const paint of ['#000', '#fff']) {
+          await art.evaluate((element, paint) => { element.replaceChildren(); element.style.background = paint }, paint)
+          await expectReadable(page, '.teal-glass', { where: paint, least, limits: { ...floor, text: 3 } })
+        }
+      })
+    }
+  })
+
   test.describe(`${theme} glass`, () => {
     test.use({ colorScheme: theme, reducedMotion: 'reduce' })
 

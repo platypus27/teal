@@ -1,6 +1,7 @@
 import { forwardRef, type ReactNode } from 'react'
 import * as MenubarPrimitive from '@radix-ui/react-menubar'
 import { cn } from './cn'
+import { popupClasses, popupPlacement } from './layer-classes'
 import { MenuItems, type MenuItem } from './menu-items'
 
 export type { MenuItem as MenubarItem } from './menu-items'
@@ -29,14 +30,14 @@ export const Menubar = forwardRef<HTMLDivElement, MenubarProps>(function Menubar
     >
       {menus.map((menu, index) => (
         <MenubarPrimitive.Menu key={index} value={`menu-${index}`}>
-          <MenubarPrimitive.Trigger className="teal-focus-ring teal-u-flex teal-u-h-9 teal-u-cursor-default teal-u-select-none teal-u-items-center teal-u-rounded-lg teal-u-px-3 teal-u-text-sm teal-u-font-semibold teal-u-text-on-surface-variant teal-u-outline-none hover:teal-u-bg-surface-container-high hover:teal-u-text-on-surface data-[state=open]:teal-u-bg-surface-container-high data-[state=open]:teal-u-text-on-surface data-[highlighted]:teal-u-bg-surface-container-high data-[highlighted]:teal-u-text-on-surface">
+          <MenubarPrimitive.Trigger className="teal-focus-ring teal-u-flex teal-u-h-9 teal-u-cursor-default teal-u-select-none teal-u-items-center teal-u-rounded-xl teal-u-px-3 teal-u-text-sm teal-u-font-semibold teal-u-text-on-surface-variant teal-u-outline-none hover:teal-u-bg-on-surface/[0.06] hover:teal-u-text-on-surface data-[state=open]:teal-u-bg-on-surface/[0.06] data-[state=open]:teal-u-text-on-surface data-[highlighted]:teal-u-bg-on-surface/[0.06] data-[highlighted]:teal-u-text-on-surface">
             {menu.label}
           </MenubarPrimitive.Trigger>
           <MenubarPrimitive.Portal>
             <MenubarPrimitive.Content
               align="start"
-              sideOffset={6}
-              className="teal-popper-content teal-overlay-surface teal-u-z-[var(--teal-z-popover)] teal-u-min-w-44 teal-u-border teal-u-bg-surface teal-u-p-1 teal-u-text-on-surface"
+              {...popupPlacement}
+              className={cn(popupClasses, 'teal-u-min-w-48 teal-u-p-[5px]')}
             >
               <MenuItems items={menu.items} Item={MenubarPrimitive.Item} Separator={MenubarPrimitive.Separator} />
             </MenubarPrimitive.Content>

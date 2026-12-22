@@ -1,6 +1,7 @@
 import { forwardRef, type ReactElement, type ReactNode } from 'react'
 import * as MenuPrimitive from '@radix-ui/react-dropdown-menu'
 import { cn } from './cn'
+import { popupClasses, popupPlacement, rowClasses, rowHighlightClasses, rowSeparatorClasses } from './layer-classes'
 
 export interface AppSwitcherItem {
   /** Marks the application the person is currently using. */
@@ -35,8 +36,14 @@ export interface AppSwitcherProps {
   trigger: ReactElement
 }
 
-const itemClass =
-  'teal-focus-ring teal-u-flex teal-u-min-h-9 teal-u-cursor-default teal-u-select-none teal-u-items-center teal-u-gap-2 teal-u-rounded-lg teal-u-px-3 teal-u-py-2 teal-u-text-sm teal-u-text-on-surface teal-u-no-underline data-[highlighted]:teal-u-bg-surface-container-high'
+const itemClasses = (current: boolean | undefined) =>
+  cn(
+    'teal-focus-ring teal-focus-inset',
+    rowClasses,
+    rowHighlightClasses,
+    // The current application keeps a solid base, like the active item of a rail.
+    current && 'teal-u-bg-primary-container teal-u-font-semibold teal-u-text-primary',
+  )
 
 export const AppSwitcher = forwardRef<HTMLDivElement, AppSwitcherProps>(function AppSwitcher(
   { align = 'end', apps, className, homeCurrent = false, homeHref, homeLabel, label, onNavigate, trigger },
@@ -49,25 +56,26 @@ export const AppSwitcher = forwardRef<HTMLDivElement, AppSwitcherProps>(function
         <MenuPrimitive.Content
           ref={ref}
           align={align}
-          sideOffset={6}
+          {...popupPlacement}
           aria-label={label}
           className={cn(
-            'teal-popper-content teal-overlay-surface teal-u-z-[var(--teal-z-popover)] teal-u-min-w-44 teal-u-border teal-u-bg-surface teal-u-p-1 teal-u-text-on-surface',
+            popupClasses,
+            'teal-u-min-w-48 teal-u-p-[5px]',
             className,
           )}
         >
           <MenuPrimitive.Item asChild onSelect={() => onNavigate?.('home')}>
-            <a className={itemClass} href={homeHref} {...(homeCurrent ? { 'aria-current': 'page' as const } : {})}>
+            <a className={itemClasses(homeCurrent)} href={homeHref} {...(homeCurrent ? { 'aria-current': 'page' as const } : {})}>
               {homeLabel}
             </a>
           </MenuPrimitive.Item>
           {apps.length > 0 ? (
-            <MenuPrimitive.Separator className="teal-u-my-1 teal-u-h-px teal-u-bg-outline-variant/30" />
+            <MenuPrimitive.Separator className={rowSeparatorClasses} />
           ) : null}
           {apps.map((app) => (
             <MenuPrimitive.Item key={app.id} asChild onSelect={() => onNavigate?.(app.id)}>
               <a
-                className={itemClass}
+                className={itemClasses(app.current)}
                 href={app.href}
                 {...(app.current ? { 'aria-current': 'page' as const } : {})}
               >

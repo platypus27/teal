@@ -3,6 +3,7 @@ import { useControllableState } from './use-controllable-state'
 import * as PopoverPrimitive from '@radix-ui/react-popover'
 import { Check, ChevronDown, X } from 'lucide-react'
 import { cn } from './cn'
+import { checkRowClasses, popupClasses, popupPlacement, rowClasses, rowDisabledClasses, rowHighlightClasses, rowMarkClasses } from './layer-classes'
 import { Input, fieldVariants } from './Input'
 import { hasFormContent, isAriaTrue, mergeDescriptionIds, useFormSemantics } from './form-semantics'
 
@@ -244,14 +245,14 @@ const ComboboxSingle = forwardRef<HTMLInputElement, ComboboxSingleProps>(functio
           <PopoverPrimitive.Content
             align="start"
             side="bottom"
-            sideOffset={6}
+            {...popupPlacement}
             onOpenAutoFocus={(event) => event.preventDefault()}
             onCloseAutoFocus={(event) => event.preventDefault()}
             onInteractOutside={(event) => {
               // The click that focuses the input must not dismiss the list it just opened.
               if (anchorRef.current?.contains(event.target as Node)) event.preventDefault()
             }}
-            className="teal-popper-content teal-overlay-surface teal-u-z-[var(--teal-z-popover)] teal-u-max-h-64 teal-u-w-[var(--radix-popover-trigger-width)] teal-u-overflow-y-auto teal-u-border teal-u-bg-surface teal-u-p-1 teal-u-text-on-surface teal-u-outline-none"
+            className={cn(popupClasses, 'teal-u-max-h-64 teal-u-w-[var(--radix-popover-trigger-width)] teal-u-overflow-y-auto teal-u-p-[5px]')}
           >
             <div ref={listRef} role="listbox" id={listboxId} aria-label={ariaLabel}>
               {filtered.length === 0 ? (
@@ -268,15 +269,15 @@ const ComboboxSingle = forwardRef<HTMLInputElement, ComboboxSingleProps>(functio
                       aria-selected={isSelected}
                       aria-disabled={option.disabled || undefined}
                       data-highlighted={isHighlighted || undefined}
-                      className="teal-u-relative teal-u-flex teal-u-min-h-9 teal-u-cursor-default teal-u-select-none teal-u-items-center teal-u-rounded-lg teal-u-py-2 teal-u-ps-8 teal-u-pe-3 teal-u-text-sm teal-u-text-on-surface aria-[disabled=true]:teal-u-pointer-events-none aria-[disabled=true]:teal-u-opacity-45 data-[highlighted]:teal-u-bg-primary/10 data-[highlighted]:teal-u-text-primary"
+                      className={cn(rowClasses, checkRowClasses, rowHighlightClasses, rowDisabledClasses)}
                       onMouseDown={(event) => event.preventDefault()}
                       onMouseEnter={() => {
                         if (!option.disabled) setHighlightIndex(index)
                       }}
                       onClick={() => selectOption(option)}
                     >
-                      <span className="teal-u-absolute teal-u-start-2 teal-u-flex teal-u-size-[var(--teal-icon-sm)] teal-u-items-center teal-u-justify-center">
-                        {isSelected ? <Check aria-hidden="true" className="teal-u-size-[var(--teal-icon-sm)]" /> : null}
+                      <span className={rowMarkClasses}>
+                        {isSelected ? <Check aria-hidden="true" strokeWidth={2.5} className="teal-u-size-[var(--teal-icon-sm)]" /> : null}
                       </span>
                       {option.label}
                     </div>
@@ -444,10 +445,10 @@ const ComboboxMultiple = forwardRef<HTMLDivElement, ComboboxMultipleProps>(funct
           <PopoverPrimitive.Content
             align="start"
             side="bottom"
-            sideOffset={6}
-            className="teal-popper-content teal-overlay-surface teal-u-z-[var(--teal-z-popover)] teal-u-w-[var(--radix-popover-trigger-width)] teal-u-border teal-u-bg-surface teal-u-p-1 teal-u-text-on-surface teal-u-outline-none"
+            {...popupPlacement}
+            className={cn(popupClasses, 'teal-u-w-[var(--radix-popover-trigger-width)] teal-u-p-[5px]')}
           >
-            <div className="teal-u-p-1">
+            <div className="teal-u-p-1 teal-u-pb-2">
               <input
                 value={query}
                 placeholder="Filter…"
@@ -455,7 +456,7 @@ const ComboboxMultiple = forwardRef<HTMLDivElement, ComboboxMultipleProps>(funct
                 autoComplete="off"
                 spellCheck={false}
                 onChange={(event) => setQuery(event.target.value)}
-                className="teal-focus-ring teal-u-h-8 teal-u-w-full teal-u-rounded-lg teal-u-border teal-u-border-solid teal-u-border-strong teal-u-bg-surface teal-u-px-2.5 teal-u-text-sm teal-u-text-on-surface placeholder:teal-u-text-on-surface-variant focus-visible:teal-u-border-primary teal-u-outline-none"
+                className={fieldVariants({ size: 'sm' })}
               />
             </div>
             <div
@@ -478,11 +479,11 @@ const ComboboxMultiple = forwardRef<HTMLDivElement, ComboboxMultipleProps>(funct
                       role="option"
                       aria-selected={isSelected}
                       aria-disabled={option.disabled || undefined}
-                      className="teal-u-relative teal-u-flex teal-u-min-h-9 teal-u-cursor-default teal-u-select-none teal-u-items-center teal-u-rounded-lg teal-u-py-2 teal-u-ps-8 teal-u-pe-3 teal-u-text-sm teal-u-text-on-surface hover:teal-u-bg-surface-container-high aria-[disabled=true]:teal-u-pointer-events-none aria-[disabled=true]:teal-u-opacity-45 aria-[selected=true]:teal-u-text-primary"
+                      className={cn(rowClasses, checkRowClasses, 'hover:teal-u-bg-primary/10', rowDisabledClasses)}
                       onClick={() => toggleOption(option)}
                     >
-                      <span className="teal-u-absolute teal-u-start-2 teal-u-flex teal-u-size-[var(--teal-icon-sm)] teal-u-items-center teal-u-justify-center">
-                        {isSelected ? <Check aria-hidden="true" className="teal-u-size-[var(--teal-icon-sm)]" /> : null}
+                      <span className={rowMarkClasses}>
+                        {isSelected ? <Check aria-hidden="true" strokeWidth={2.5} className="teal-u-size-[var(--teal-icon-sm)]" /> : null}
                       </span>
                       {option.label}
                     </div>

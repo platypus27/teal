@@ -8756,7 +8756,7 @@
     ]
   },
   {
-    "description": "Shared item list for Menu (dropdown and context modes) and Menubar.",
+    "description": "Shared item list for Menu (dropdown and context modes), Menubar and AccountMenu.",
     "displayName": "MenuItems",
     "props": [
       {

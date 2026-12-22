@@ -106,9 +106,8 @@ export function MonthGrid({
                   aria-current={isToday ? 'date' : undefined}
                   onClick={() => onSelect(day)}
                   className={cn(
-                    'teal-focus-ring teal-u-box-border teal-u-inline-flex teal-u-size-9 teal-u-items-center teal-u-justify-center teal-u-rounded-full teal-u-text-sm hover:teal-u-bg-surface-container-high disabled:teal-u-pointer-events-none disabled:teal-u-opacity-40',
-                    !isStart && !isEnd && 'teal-u-text-on-surface',
-                    isOutsideMonth && 'teal-u-text-on-surface-variant/50',
+                    'teal-focus-ring teal-u-box-border teal-u-inline-flex teal-u-size-9 teal-u-items-center teal-u-justify-center teal-u-rounded-full teal-u-text-sm hover:teal-u-bg-primary/10 disabled:teal-u-pointer-events-none disabled:teal-u-opacity-40',
+                    !isStart && !isEnd && (isOutsideMonth ? 'teal-u-text-on-surface-variant/75' : 'teal-u-text-on-surface'),
                     isToday && 'teal-u-border teal-u-border-solid teal-u-border-primary',
                     (isStart || isEnd) &&
                       'teal-u-bg-primary teal-u-font-semibold teal-u-text-on-primary hover:teal-u-bg-primary/90',
@@ -135,9 +134,8 @@ export function MonthGrid({
               aria-current={isToday ? 'date' : undefined}
               onClick={() => onSelect(day)}
               className={cn(
-                'teal-focus-ring teal-u-box-border teal-u-inline-flex teal-u-size-9 teal-u-items-center teal-u-justify-center teal-u-rounded-full teal-u-text-sm hover:teal-u-bg-surface-container-high disabled:teal-u-pointer-events-none disabled:teal-u-opacity-40',
-                !isSelected && !isStart && !isEnd && 'teal-u-text-on-surface',
-                isOutsideMonth && 'teal-u-text-on-surface-variant/50',
+                'teal-focus-ring teal-u-box-border teal-u-inline-flex teal-u-size-9 teal-u-items-center teal-u-justify-center teal-u-rounded-full teal-u-text-sm hover:teal-u-bg-primary/10 disabled:teal-u-pointer-events-none disabled:teal-u-opacity-40',
+                !isSelected && !isStart && !isEnd && (isOutsideMonth ? 'teal-u-text-on-surface-variant/75' : 'teal-u-text-on-surface'),
                 isToday && 'teal-u-border teal-u-border-solid teal-u-border-primary',
                 (isSelected || isStart || isEnd) &&
                   'teal-u-bg-primary teal-u-font-semibold teal-u-text-on-primary hover:teal-u-bg-primary/90',

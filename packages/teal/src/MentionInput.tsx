@@ -11,6 +11,7 @@ import {
 } from 'react'
 import { useControllableState } from './use-controllable-state'
 import { cn } from './cn'
+import { popupClasses, rowClasses } from './layer-classes'
 import { fieldVariants } from './Input'
 import { hasFormContent } from './form-semantics'
 
@@ -191,7 +192,7 @@ export const MentionInput = forwardRef<HTMLTextAreaElement, MentionInputProps>(f
             role="listbox"
             id={listboxId}
             aria-label="Mentions"
-            className="teal-overlay-surface teal-u-absolute teal-u-start-0 teal-u-top-full teal-u-z-[var(--teal-z-popover)] teal-u-mt-1 teal-u-max-h-48 teal-u-w-56 teal-u-overflow-y-auto teal-u-border teal-u-bg-surface teal-u-p-1 teal-u-text-on-surface"
+            className={cn(popupClasses, 'teal-u-absolute teal-u-start-0 teal-u-top-full teal-u-mt-1 teal-u-max-h-48 teal-u-w-56 teal-u-overflow-y-auto teal-u-p-[5px]')}
           >
             {filtered.map((option, index) => (
               <div
@@ -200,8 +201,9 @@ export const MentionInput = forwardRef<HTMLTextAreaElement, MentionInputProps>(f
                 id={`${listboxId}-${index}`}
                 aria-selected={index === clampedActiveIndex}
                 className={cn(
-                  'teal-u-flex teal-u-min-h-9 teal-u-cursor-default teal-u-select-none teal-u-items-center teal-u-rounded-lg teal-u-px-3 teal-u-py-2 teal-u-text-sm teal-u-text-on-surface hover:teal-u-bg-surface-container-high',
-                  index === clampedActiveIndex && 'teal-u-bg-surface-container-high',
+                  rowClasses,
+                  'hover:teal-u-bg-primary/10',
+                  index === clampedActiveIndex && 'teal-u-bg-primary/10',
                 )}
                 onMouseDown={(event) => event.preventDefault()}
                 onClick={() => insertMention(option)}
