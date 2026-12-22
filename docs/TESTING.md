@@ -9,10 +9,9 @@ operations, see [OPERATIONS.md](OPERATIONS.md).
 npm run verify
 ```
 
-Runs, in order: lint, typecheck, unit tests, generated-output checks,
-registry validation, both workspace builds, and packed React consumer
-verification. This is the same quality gate CI runs, minus the browser
-matrix and Lighthouse.
+The gate runs lint, typecheck, unit tests, generated-output checks, registry
+validation, both workspace builds, simulated colour-vision checks, and packed
+React consumer verification. CI also runs the browser matrix and Lighthouse.
 
 ## Lint and typecheck
 
@@ -30,6 +29,18 @@ npm run test:unit
 vitest + Testing Library + jest-axe interface tests in `packages/teal/test`.
 They cover component behavior, form composition, SSR, and accessibility
 rules for every module.
+
+## Colour vision
+
+```bash
+npm run build --workspace @kryv/teal
+npm run check:vision
+```
+
+The check reads the default chart palette from the built package. It enforces
+minimum simulated distances for adjacent chart colours and for all status
+pairs in both themes. See the [palette notes](../explorations/colour-schemes/README.md)
+for the measured minima and regression floors.
 
 ## Browser tests
 

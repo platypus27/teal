@@ -86,9 +86,10 @@ npm install
 npm run verify
 ```
 
-`npm run verify` runs lint, typecheck, unit tests, generated-output checks, both
-workspace builds, and packed React consumer verification. Pull requests also
-run the four Playwright projects and Lighthouse in CI.
+`npm run verify` runs lint, typecheck, unit tests, generated-output checks,
+both workspace builds, colour-vision checks, and packed React consumer
+verification. Pull requests also run the four Playwright projects and
+Lighthouse in CI.
 
 Run the documentation site locally:
 

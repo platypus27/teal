@@ -22,7 +22,7 @@ export const colorTokens = {
   'teal-color-secondary-fixed': { light: [218, 235, 244], dark: [31, 64, 59] },
   /* Status: secondary for info, tertiary for success, warning, error and stale. */
   'teal-color-tertiary': { light: [2, 118, 36], dark: [106, 216, 149] },
-  'teal-color-error-dim': { light: [160, 24, 25], dark: [231, 103, 97] },
+  'teal-color-error-dim': { light: [133, 6, 13], dark: [231, 103, 97] },
   'teal-color-surface-bright': { light: [255, 255, 255], dark: [46, 70, 60] },
   'teal-color-tertiary-container': { light: [214, 246, 224], dark: [17, 68, 42] },
   'teal-color-primary': { light: [2, 92, 63], dark: [70, 216, 196] },
@@ -33,7 +33,7 @@ export const colorTokens = {
   'teal-color-secondary': { light: [34, 88, 122], dark: [140, 199, 230] },
   'teal-color-surface-variant': { light: [230, 236, 237], dark: [28, 50, 42] },
   'teal-color-on-primary': { light: [255, 255, 255], dark: [0, 20, 12] },
-  'teal-color-error': { light: [194, 33, 34], dark: [249, 127, 122] },
+  'teal-color-error': { light: [162, 7, 17], dark: [249, 127, 122] },
   'teal-color-warning': { light: [162, 78, 16], dark: [240, 186, 95] },
   'teal-color-stale': { light: [106, 114, 116], dark: [128, 153, 142] },
   'teal-color-on-primary-fixed': { light: [255, 255, 255], dark: [0, 20, 12] },
@@ -63,7 +63,7 @@ export const colorTokens = {
   'teal-color-on-error': { light: [255, 255, 255], dark: [0, 20, 12] },
   /* Per-product accents for identities and categorical charts. */
   'teal-color-product-home': { light: [2, 92, 63], dark: [70, 216, 196] },
-  'teal-color-product-photos': { light: [180, 64, 137], dark: [244, 150, 187] },
+  'teal-color-product-photos': { light: [180, 64, 137], dark: [224, 98, 160] },
   'teal-color-product-yang': { light: [184, 98, 27], dark: [248, 191, 108] },
   'teal-color-product-trict': { light: [191, 59, 53], dark: [246, 130, 95] },
   'teal-color-product-twinkle': { light: [101, 74, 187], dark: [164, 148, 246] },

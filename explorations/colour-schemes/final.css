@@ -31,8 +31,8 @@
   --teal-color-on-tertiary-container: rgb(5 62 33);
   --teal-color-tertiary-fixed: rgb(180 238 199);
   --teal-color-tertiary-fixed-dim: rgb(92 203 137);
-  --teal-color-error: rgb(194 33 34);
-  --teal-color-error-dim: rgb(160 24 25);
+  --teal-color-error: rgb(162 7 17);
+  --teal-color-error-dim: rgb(133 6 13);
   --teal-color-on-error: rgb(255 255 255);
   --teal-color-error-container: rgb(254 230 230);
   --teal-color-on-error-container: rgb(118 22 21);
@@ -115,7 +115,7 @@ html.dark {
   --teal-color-on-background: rgb(227 241 235);
   --teal-color-surface-tint: rgb(70 216 196);
   --teal-color-product-home: rgb(70 216 196);
-  --teal-color-product-photos: rgb(244 150 187);
+  --teal-color-product-photos: rgb(224 98 160);
   --teal-color-product-yang: rgb(248 191 108);
   --teal-color-product-trict: rgb(246 130 95);
   --teal-color-product-twinkle: rgb(164 148 246);

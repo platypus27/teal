@@ -17,10 +17,17 @@ The owner selected Mist and forest for light mode and Deeper green for dark mode
 After building the package, run the colour-vision check.
 
 ```bash
-node explorations/colour-schemes/check-vision.mjs
+npm run check:vision
 ```
 
-The script applies the full-severity Machado, Oliveira and Fernandes matrices in linear sRGB and reports minima in OKLab units multiplied by 100. Light mode's closest simulated status pair is Warning/Danger at 1.13 under deuteranopia. Light mode's closest adjacent categorical pair is Photos/Yang at 4.67 under tritanopia, and dark mode's is Home/Photos at 1.84 under deuteranopia. There are no exact matches in the simulated pairs. Labels, alert icon shapes, and the chart table carry the meaning where distances are small. [Machado et al.](https://lume.ufrgs.br/handle/10183/27630)
+The script applies the full-severity Machado, Oliveira and Fernandes matrices in linear sRGB and reports minima in OKLab units multiplied by 100. It checks adjacent chart pairs in palette order, including the last and first colours where the cycle repeats. Labels, alert icons, and the chart table carry meaning even when colours appear close. [Machado et al.](https://lume.ufrgs.br/handle/10183/27630)
+
+| Theme | Closest simulated statuses | Floor | Closest simulated adjacent chart series | Floor |
+| --- | --- | ---: | --- | ---: |
+| Light | 3.51, Success and Danger (deuteranopia) | 3.4 | 4.67, Photos and Yang (tritanopia) | 4.5 |
+| Dark | 2.79, Danger and Stale (protanopia) | 2.7 | 10.86, Yang and Trict (deuteranopia) | 10.5 |
+
+The darker red raises light Warning and Danger from 1.13 to 6.65 under deuteranopia. The deeper magenta raises dark Home and Photos from 1.84 to 12.16 under deuteranopia.
 
 The pinned browser tests in [colour-contrast.spec.js](../../apps/docs/tests/colour-contrast.spec.js) check the rendered form, invalid focus, button text, chart marks and labels, error summary, and foundations swatches in both themes. The existing forced-colours browser test also checks the invalid field's system focus outline. Text uses 4.5:1, large text uses 3:1, and required UI graphics, control boundaries, and focus use 3:1. Disabled controls and decorative dividers are exempt. [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
 

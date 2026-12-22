@@ -17,6 +17,12 @@ const matrices = {
   ],
 }
 const status = { Info: 'secondary', Success: 'tertiary', Warning: 'warning', Danger: 'error', Stale: 'stale' }
+// Floors in 100 × OKLab distance; leave a small margin under each theme's
+// measured minimum. These are regression limits for this palette.
+const floors = {
+  light: { status: 3.4, adjacentChart: 4.5 },
+  dark: { status: 2.7, adjacentChart: 10.5 },
+}
 const chart = Object.fromEntries(chartColors.map((css, i) => [
   ['Home', 'Photos', 'Yang', 'Trict', 'Twinkle'][i], css.match(/--teal-color-([a-z-]+)/)[1],
 ]))
@@ -41,12 +47,27 @@ function nearest(group, theme, matrix, neighboursOnly = false) {
 }
 
 const display = ({ difference, pair }) => `${difference.toFixed(2)} (${pair})`
+const regressions = []
 console.log('| Theme | Simulation | Closest statuses | Closest chart series | Closest neighbouring chart series |')
 console.log('| --- | --- | --- | --- | --- |')
-for (const theme of ['light', 'dark']) {
+for (const [theme, limits] of Object.entries(floors)) {
   for (const [vision, matrix] of Object.entries(matrices)) {
-    const minima = [nearest(status, theme, matrix), nearest(chart, theme, matrix), nearest(chart, theme, matrix, true)]
-    assert.ok(minima.every(({ difference }) => difference > 0), `${theme} ${vision}: exact colour collision`)
-    console.log(`| ${theme} | ${vision} | ${minima.map(display).join(' | ')} |`)
+    const closestStatus = nearest(status, theme, matrix)
+    const closestChart = nearest(chart, theme, matrix)
+    const closestAdjacentChart = nearest(chart, theme, matrix, true)
+    console.log(`| ${theme} | ${vision} | ${[closestStatus, closestChart, closestAdjacentChart].map(display).join(' | ')} |`)
+    for (const [minimum, role, limit] of [
+      [closestStatus, 'status', limits.status],
+      [closestAdjacentChart, 'adjacent chart', limits.adjacentChart],
+    ]) {
+      if (minimum.difference < limit) {
+        regressions.push(`${theme} ${vision} ${role}: ${display(minimum)} < ${limit}`)
+      }
+    }
+    if (closestChart.difference === 0) regressions.push(`${theme} ${vision}: exact chart colour collision (${closestChart.pair})`)
   }
+}
+if (regressions.length > 0) {
+  console.error(regressions.join('\n'))
+  process.exitCode = 1
 }
