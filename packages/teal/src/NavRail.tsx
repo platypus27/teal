@@ -16,7 +16,7 @@ export const NavRail = forwardRef<HTMLElement, NavRailProps>(function NavRail(
       ref={ref}
       aria-label={ariaLabel}
       className={cn(
-        'teal-u-inline-flex teal-u-flex-col teal-u-items-center teal-u-gap-1 teal-u-rounded-full teal-u-border teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)] teal-u-bg-surface teal-u-p-1.5 teal-u-shadow-raised',
+        'teal-u-inline-flex teal-u-flex-col teal-u-items-center teal-u-gap-1 teal-glass teal-u-rounded-full teal-u-p-1.5',
         className,
       )}
       {...props}
@@ -44,8 +44,8 @@ export const NavRailItem = forwardRef<HTMLElement, NavRailItemProps>(function Na
   const classes = cn(
     'teal-focus-ring teal-u-relative teal-u-inline-flex teal-u-size-11 teal-u-items-center teal-u-justify-center teal-u-rounded-full teal-u-transition-colors',
     active
-      ? 'teal-u-bg-primary/10 teal-u-text-primary'
-      : 'teal-u-text-on-surface-variant hover:teal-u-bg-surface-container-high hover:teal-u-text-on-surface',
+      ? 'teal-u-bg-primary-container teal-u-text-primary'
+      : 'teal-u-text-on-surface-variant hover:teal-u-bg-on-surface/[0.06] hover:teal-u-text-on-surface',
     className,
   )
   const content = (

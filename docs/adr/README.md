@@ -21,6 +21,7 @@ engineering it.
 | [0012](0012-docs-per-run-ports.md) | 2026-11-20 | Docs browser suite and dev server reserve ports per run |
 | [0013](0013-pinned-playwright-image.md) | 2026-11-23 | Docs visual baselines are produced and verified in one pinned Playwright image |
 | [0014](0014-mist-and-forest-palette.md) | 2026-12-22 | Mist and forest palette |
+| [0015](0015-soft-depth-and-glass.md) | 2026-12-22 | Soft depth and glass |
 
 ## Adding a new ADR
 

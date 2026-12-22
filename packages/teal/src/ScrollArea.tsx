@@ -21,7 +21,7 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(
 			>
 				<ScrollAreaPrimitive.Viewport
 					tabIndex={0}
-					className="teal-focus-ring teal-u-size-full teal-u-max-h-[inherit]"
+					className="teal-focus-ring teal-focus-inset teal-u-size-full teal-u-max-h-[inherit]"
 				>
 					{children}
 				</ScrollAreaPrimitive.Viewport>
@@ -29,13 +29,13 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(
 					orientation="vertical"
 					className="teal-u-flex teal-u-w-2 teal-u-p-0.5"
 				>
-					<ScrollAreaPrimitive.Thumb className="teal-u-flex-1 teal-u-rounded-full teal-u-bg-outline-variant/70 hover:teal-u-bg-outline" />
+					<ScrollAreaPrimitive.Thumb className="teal-u-flex-1 teal-u-rounded-full teal-fill teal-u-bg-on-surface/30 hover:teal-u-bg-on-surface/50" />
 				</ScrollAreaPrimitive.Scrollbar>
 				<ScrollAreaPrimitive.Scrollbar
 					orientation="horizontal"
 					className="teal-u-flex teal-u-h-2 teal-u-flex-col teal-u-p-0.5"
 				>
-					<ScrollAreaPrimitive.Thumb className="teal-u-flex-1 teal-u-rounded-full teal-u-bg-outline-variant/70 hover:teal-u-bg-outline" />
+					<ScrollAreaPrimitive.Thumb className="teal-u-flex-1 teal-u-rounded-full teal-fill teal-u-bg-on-surface/30 hover:teal-u-bg-on-surface/50" />
 				</ScrollAreaPrimitive.Scrollbar>
 				<ScrollAreaPrimitive.Corner />
 			</ScrollAreaPrimitive.Root>

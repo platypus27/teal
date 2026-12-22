@@ -63,7 +63,7 @@ describe("Calendar", () => {
 		const julyFirst = screen
 			.getAllByRole("button", { name: "1" })
 			.find((day) =>
-				day.className.includes("teal-u-text-on-surface-variant/50"),
+				day.className.includes("teal-u-text-on-surface-variant/75"),
 			);
 		expect(julyFirst).toBeDefined();
 	});

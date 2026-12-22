@@ -1,4 +1,5 @@
 import { forwardRef, type SVGAttributes } from 'react'
+import { chartText, textWidth } from './chart-marks'
 import { cn } from './cn'
 
 export interface FunnelStage {
@@ -23,7 +24,6 @@ export interface FunnelChartProps extends Omit<SVGAttributes<SVGSVGElement>, 'ar
 
 const FILL = 'var(--teal-color-primary)'
 const LABEL_COLOR = 'var(--teal-color-on-primary)'
-const TEXT_COLOR = 'var(--teal-color-on-surface-variant)'
 
 const STAGE_GAP = 6
 const MIN_WIDTH_RATIO = 0.08
@@ -32,6 +32,7 @@ const LABEL_FONT_SIZE = 12
 const LABEL_CHAR_WIDTH = 6.6
 const LABEL_PADDING = 16
 const OUTSIDE_LABEL_OFFSET = 8
+const LINE_HEIGHT = 15
 
 export const FunnelChart = forwardRef<SVGSVGElement, FunnelChartProps>(function FunnelChart(
   { 'aria-label': ariaLabel, className, stages, width = 320, height = 240, showPercentages = true, ...props },
@@ -69,7 +70,8 @@ export const FunnelChart = forwardRef<SVGSVGElement, FunnelChartProps>(function 
         width={width}
         height={height}
         viewBox={`0 0 ${width} ${height}`}
-        className={cn('teal-u-block', className)}
+        direction="ltr"
+        className={cn('teal-chart teal-u-block teal-u-h-auto teal-u-max-w-full teal-u-overflow-visible', className)}
         {...props}
       >
         {stages.map((stage, index) => {
@@ -86,37 +88,53 @@ export const FunnelChart = forwardRef<SVGSVGElement, FunnelChartProps>(function 
           const conversion =
             next && stage.value > 0 ? Math.round((next.value / stage.value) * 100) : undefined
           const fullLabel = `${stage.name} · ${stage.value}`
-          const maxChars = Math.floor((topWidth - LABEL_PADDING) / LABEL_CHAR_WIDTH)
-          const labelOutside = maxChars < 4
-          const labelText = labelOutside || maxChars >= fullLabel.length ? fullLabel : `${fullLabel.slice(0, maxChars - 1)}…`
+          // A label has to fit halfway down, where the band has already narrowed.
+          const middleWidth = (topWidth + bottomWidth) / 2
+          const maxChars = Math.floor((middleWidth - LABEL_PADDING) / LABEL_CHAR_WIDTH)
+          const outsideX = centerX + middleWidth / 2 + OUTSIDE_LABEL_OFFSET
+          const fitsOutside = outsideX + textWidth(fullLabel) <= width
+          // Inside the band when it fits there, else beside it, else in the band on two lines. Only the name may lose its end.
+          const value = String(stage.value)
+          const labelOutside = maxChars < Math.max(4, value.length) || (maxChars < fullLabel.length && fitsOutside)
+          const shorten = (text: string, room: number) =>
+            text.length <= room ? text : `${text.slice(0, Math.max(1, room - 1)).trimEnd()}…`
+          const lines =
+            labelOutside || maxChars >= fullLabel.length
+              ? [fullLabel]
+              : bandHeight >= LINE_HEIGHT * 2
+                ? [shorten(stage.name, maxChars), value]
+                : [`${shorten(stage.name, maxChars - value.length - 3)} · ${value}`]
 
           return (
             <g key={index}>
-              <polygon points={points} fill={FILL} fillOpacity={1 - index * (0.6 / Math.max(stages.length, 1))}>
+              <polygon points={points} fill={FILL} fillOpacity={1 - index * (0.2 / Math.max(stages.length, 1))}>
                 <title>{`${stage.name}: ${stage.value}`}</title>
               </polygon>
               {labelOutside ? (
                 <text
-                  x={centerX + topWidth / 2 + OUTSIDE_LABEL_OFFSET}
+                  x={outsideX}
                   y={top + bandHeight / 2}
                   textAnchor="start"
                   dominantBaseline="middle"
-                  fontSize={LABEL_FONT_SIZE}
-                  fill={TEXT_COLOR}
+                  {...chartText}
                 >
                   {fullLabel}
                 </text>
               ) : (
-                <text
-                  x={centerX}
-                  y={top + bandHeight / 2}
-                  textAnchor="middle"
-                  dominantBaseline="middle"
-                  fontSize={LABEL_FONT_SIZE}
-                  fill={LABEL_COLOR}
-                >
-                  {labelText}
-                </text>
+                lines.map((line, row) => (
+                  <text
+                    key={row}
+                    x={centerX}
+                    y={top + bandHeight / 2 + (row - (lines.length - 1) / 2) * LINE_HEIGHT}
+                    textAnchor="middle"
+                    dominantBaseline="middle"
+                    fontSize={LABEL_FONT_SIZE}
+                    fontWeight={600}
+                    fill={LABEL_COLOR}
+                  >
+                    {line}
+                  </text>
+                ))
               )}
               {showPercentages && conversion !== undefined ? (
                 <text
@@ -124,8 +142,7 @@ export const FunnelChart = forwardRef<SVGSVGElement, FunnelChartProps>(function 
                   y={top + bandHeight + STAGE_GAP / 2}
                   textAnchor="end"
                   dominantBaseline="middle"
-                  fontSize={10}
-                  fill={TEXT_COLOR}
+                  {...chartText}
                 >
                   {`${conversion}%`}
                 </text>

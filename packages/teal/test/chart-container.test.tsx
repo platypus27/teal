@@ -22,7 +22,7 @@ describe('ChartContainer', () => {
     render(<ChartContainer label="Revenue trend" columns={columns} data={data} />)
 
     const table = screen.getByRole('table', { name: 'Revenue trend' })
-    expect(table).toHaveClass('teal-u-sr-only')
+    expect(table.closest('.teal-u-sr-only')).not.toBeNull()
     expect(screen.getByRole('columnheader', { name: 'Revenue' })).toBeInTheDocument()
     expect(screen.getByRole('cell', { name: '14' })).toBeInTheDocument()
   })
@@ -37,7 +37,7 @@ describe('ChartContainer', () => {
     await user.click(toggle)
 
     expect(screen.getByRole('button', { name: 'Hide data table' })).toHaveAttribute('aria-expanded', 'true')
-    expect(screen.getByRole('table', { name: 'Revenue trend' })).not.toHaveClass('teal-u-sr-only')
+    expect(screen.getByRole('table', { name: 'Revenue trend' }).closest('.teal-u-sr-only')).toBeNull()
   })
 
   it('supports controlled data table visibility', () => {
@@ -52,7 +52,7 @@ describe('ChartContainer', () => {
       />,
     )
 
-    expect(screen.getByRole('table', { name: 'Revenue trend' })).not.toHaveClass('teal-u-sr-only')
+    expect(screen.getByRole('table', { name: 'Revenue trend' }).closest('.teal-u-sr-only')).toBeNull()
 
     fireEvent.click(screen.getByRole('button', { name: 'Hide data table' }))
     expect(onShowDataTableChange).toHaveBeenCalledWith(false)

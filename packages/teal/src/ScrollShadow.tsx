@@ -73,7 +73,7 @@ export const ScrollShadow = forwardRef<HTMLDivElement, ScrollShadowProps>(functi
         )}
         style={{
           height: shadowSize,
-          background: 'linear-gradient(to bottom, var(--teal-color-surface), transparent)',
+          background: 'linear-gradient(to bottom, var(--teal-ground, var(--teal-color-surface)), transparent)',
         }}
       />
       <div
@@ -86,7 +86,7 @@ export const ScrollShadow = forwardRef<HTMLDivElement, ScrollShadowProps>(functi
         )}
         style={{
           height: shadowSize,
-          background: 'linear-gradient(to top, var(--teal-color-surface), transparent)',
+          background: 'linear-gradient(to top, var(--teal-ground, var(--teal-color-surface)), transparent)',
         }}
       />
     </div>

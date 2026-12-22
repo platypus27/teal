@@ -80,15 +80,16 @@ export const Toaster = forwardRef<ElementRef<typeof ToastPrimitive.Viewport>>(fu
               if (!open) dismissToast(item.id)
             }}
             className={cn(
-              'teal-toast-root teal-overlay-surface teal-u-grid teal-u-w-[min(22rem,calc(100vw-2rem))] teal-u-grid-cols-[auto_1fr_auto] teal-u-items-start teal-u-gap-x-3 teal-u-border teal-u-p-4 teal-u-text-on-surface',
-              'teal-u-bg-surface',
+              'teal-toast-root teal-glass teal-u-rounded-2xl teal-u-grid teal-u-w-[min(22rem,calc(100vw-2rem))] teal-u-grid-cols-[auto_1fr_auto] teal-u-items-start teal-u-gap-x-3 teal-u-p-3.5 teal-u-text-on-surface',
             )}
           >
-            <VariantIcon aria-hidden="true" className={cn('teal-u-mt-0.5 teal-u-size-[var(--teal-icon-md)]', variant.className)} />
-            <div className="teal-u-min-w-0">
+            <span aria-hidden="true" className={cn('teal-tint teal-icon-tile', variant.className)}>
+              <VariantIcon className="teal-u-size-[1.125rem]" />
+            </span>
+            <div className="teal-u-min-w-0 teal-u-self-center">
               <ToastPrimitive.Title className="teal-u-text-sm teal-u-font-semibold">{item.title}</ToastPrimitive.Title>
               {item.description ? (
-                <ToastPrimitive.Description className="teal-u-mt-1 teal-u-text-xs teal-u-leading-relaxed teal-u-text-on-surface-variant">
+                <ToastPrimitive.Description className="teal-u-mt-0.5 teal-u-text-[0.8125rem] teal-u-leading-relaxed teal-u-text-on-surface-variant">
                   {item.description}
                 </ToastPrimitive.Description>
               ) : null}
@@ -97,7 +98,7 @@ export const Toaster = forwardRef<ElementRef<typeof ToastPrimitive.Viewport>>(fu
                   <button
                     type="button"
                     onClick={item.action.onClick}
-                    className="teal-focus-ring teal-u-mt-2 teal-u-rounded teal-u-text-xs teal-u-font-bold teal-u-text-primary hover:teal-u-underline"
+                    className="teal-focus-ring teal-u-mt-2 teal-u-rounded teal-u-text-xs teal-u-font-bold teal-u-text-on-surface teal-u-underline"
                   >
                     {item.action.label}
                   </button>
@@ -105,7 +106,7 @@ export const Toaster = forwardRef<ElementRef<typeof ToastPrimitive.Viewport>>(fu
               ) : null}
             </div>
             <ToastPrimitive.Close asChild>
-              <IconButton label="Dismiss notification" size="sm" className="-teal-u-me-2 -teal-u-mt-2">
+              <IconButton label="Dismiss notification" size="sm" className="-teal-u-me-1">
                 <X />
               </IconButton>
             </ToastPrimitive.Close>

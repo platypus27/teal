@@ -4,6 +4,7 @@ import { CheckCheck } from 'lucide-react'
 import { Button } from './Button'
 import { NotificationItem } from './NotificationItem'
 import { cn } from './cn'
+import { layerRuleClasses, popupClasses, popupPlacement } from './layer-classes'
 
 export interface NotificationCenterItem {
   /** Label of the source application, supplied sanitized by the caller. */
@@ -84,13 +85,14 @@ export const NotificationCenter = forwardRef<HTMLDivElement, NotificationCenterP
           aria-label={label}
           align={align}
           side={side}
-          sideOffset={6}
+          {...popupPlacement}
           className={cn(
-            'teal-popper-content teal-overlay-surface teal-u-z-[var(--teal-z-popover)] teal-u-flex teal-u-w-[min(24rem,calc(100vw-2rem))] teal-u-flex-col teal-u-overflow-hidden teal-u-border teal-u-bg-surface teal-u-p-0 teal-u-text-on-surface teal-u-outline-none',
+            popupClasses,
+            'teal-u-flex teal-u-w-[min(24rem,calc(100vw-2rem))] teal-u-flex-col teal-u-overflow-hidden',
             className,
           )}
         >
-          <div className="teal-u-flex teal-u-items-center teal-u-justify-between teal-u-gap-2 teal-u-border-0 teal-u-border-b teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)] teal-u-px-4 teal-u-py-3">
+          <div className={cn(layerRuleClasses, 'teal-u-flex teal-u-items-center teal-u-justify-between teal-u-gap-2 teal-u-border-b teal-u-px-4 teal-u-py-3')}>
             <span className="teal-u-font-headline teal-u-text-sm teal-u-font-bold">{label}</span>
             {onMarkAllRead && hasUnread ? (
               <Button variant="ghost" size="sm" onClick={onMarkAllRead}>

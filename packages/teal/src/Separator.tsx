@@ -12,7 +12,7 @@ export const Separator = forwardRef<React.ElementRef<typeof SeparatorPrimitive.R
         decorative={decorative}
         orientation={orientation}
         className={cn(
-          'teal-u-shrink-0 teal-u-bg-outline-variant/30',
+          'teal-fill teal-u-shrink-0 teal-u-bg-on-surface/10',
           orientation === 'horizontal' ? 'teal-u-h-px teal-u-w-full' : 'teal-u-h-full teal-u-w-px',
           className,
         )}

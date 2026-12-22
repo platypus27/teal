@@ -1,5 +1,7 @@
-import { forwardRef, useState, type HTMLAttributes, type ReactNode, type SVGAttributes } from 'react'
+import { forwardRef, useContext, useState, type HTMLAttributes, type ReactNode, type SVGAttributes } from 'react'
 import { cn } from './cn'
+import { chartRule, chartText, NaturalWidthContext } from './chart-marks'
+import { hoverClasses, tableHeadClasses } from './content-classes'
 
 /** Default categorical palette follows the five product accents in ecosystem order. */
 export const chartColors = [
@@ -74,11 +76,13 @@ export const ChartContainer = forwardRef<HTMLDivElement, ChartContainerProps>(fu
     legend,
     onShowDataTableChange,
     showDataTable,
+    style,
     width = 560,
     ...props
   },
   ref,
 ) {
+  const naturalWidth = useContext(NaturalWidthContext)
   const [internalShow, setInternalShow] = useState(defaultShowDataTable)
   const show = showDataTable !== undefined ? showDataTable : internalShow
   const hasTable = columns !== undefined && data !== undefined && columns.length > 0
@@ -89,14 +93,20 @@ export const ChartContainer = forwardRef<HTMLDivElement, ChartContainerProps>(fu
   }
 
   return (
-    <div ref={ref} className={cn('teal-u-relative teal-u-inline-block', className)} {...props}>
+    <div
+      ref={ref}
+      className={cn('teal-u-relative teal-u-inline-block', naturalWidth ? 'teal-u-w-full' : 'teal-u-max-w-full', className)}
+      style={{ maxWidth: naturalWidth, ...style }}
+      {...props}
+    >
       <svg
         role="img"
         aria-label={label}
-        width={width}
+        width={naturalWidth ?? width}
         height={height}
         viewBox={`0 0 ${width} ${height}`}
-        className="teal-u-block teal-u-h-auto teal-u-max-w-full"
+        direction="ltr"
+        className={cn('teal-chart teal-u-block teal-u-max-w-full teal-u-overflow-visible', !naturalWidth && 'teal-u-h-auto')}
       >
         {children}
       </svg>
@@ -107,37 +117,34 @@ export const ChartContainer = forwardRef<HTMLDivElement, ChartContainerProps>(fu
             type="button"
             aria-expanded={show}
             onClick={toggle}
-            className="teal-focus-ring teal-u-mt-2 teal-u-inline-flex teal-u-items-center teal-u-rounded-lg teal-u-px-2 teal-u-py-1 teal-u-text-sm teal-u-text-primary hover:teal-u-bg-surface-container-high"
+            className={cn('teal-focus-ring teal-u-mt-2 -teal-u-ms-2 teal-u-inline-flex teal-u-items-center teal-u-rounded-lg teal-u-px-2 teal-u-py-1 teal-u-text-sm teal-u-font-semibold teal-u-text-primary', hoverClasses)}
           >
             {show ? 'Hide data table' : 'Show data table'}
           </button>
-          <table
-            className={cn(
-              'teal-u-mt-2 teal-u-w-full teal-u-border-collapse teal-u-text-start teal-u-text-sm',
-              !show && 'teal-u-sr-only',
-            )}
-          >
+          {/* The box hides or scrolls the table: a table itself never gets narrower than its content. */}
+          <div className={show ? 'teal-u-mt-2 teal-u-overflow-x-auto' : 'teal-u-sr-only'}>
+          <table className="teal-u-w-full teal-u-border-collapse teal-u-text-start teal-u-text-sm">
             <caption className="teal-u-sr-only">{label}</caption>
-            <thead>
+            <thead className={tableHeadClasses}>
               <tr>
                 {columns.map((column) => (
                   <th
                     key={column.key}
                     scope="col"
-                    className="teal-u-border-b teal-u-border-outline-variant/30 teal-u-py-1 teal-u-pe-4 teal-u-font-medium teal-u-text-on-surface"
+                    className="teal-u-py-2 teal-u-pe-4 teal-u-font-semibold"
                   >
                     {column.label}
                   </th>
                 ))}
               </tr>
             </thead>
-            <tbody>
+            <tbody className="teal-table-body">
               {data.map((row, rowIndex) => (
                 <tr key={rowIndex}>
                   {columns.map((column) => (
                     <td
                       key={column.key}
-                      className="teal-u-border-b teal-u-border-outline-variant/30 teal-u-py-1 teal-u-pe-4 teal-u-text-on-surface-variant"
+                      className="teal-u-py-2 teal-u-pe-4 teal-u-tabular-nums teal-u-text-on-surface"
                     >
                       {row[column.key]}
                     </td>
@@ -146,6 +153,7 @@ export const ChartContainer = forwardRef<HTMLDivElement, ChartContainerProps>(fu
               ))}
             </tbody>
           </table>
+          </div>
         </>
       ) : null}
     </div>
@@ -178,39 +186,16 @@ export const ChartAxis = forwardRef<SVGGElement, ChartAxisProps>(function ChartA
 ) {
   return (
     <g ref={ref} aria-hidden="true" className={className} {...props}>
-      {orientation === 'x' ? (
-        <line x1={start} y1={offset} x2={end} y2={offset} stroke="var(--teal-color-outline-variant)" />
-      ) : (
-        <line x1={offset} y1={start} x2={offset} y2={end} stroke="var(--teal-color-outline-variant)" />
-      )}
+      {orientation === 'x' ? <line x1={start} y1={offset} x2={end} y2={offset} stroke={chartRule} /> : null}
       {ticks.map((tick, index) =>
         orientation === 'x' ? (
-          <g key={index}>
-            <line x1={tick.position} y1={offset} x2={tick.position} y2={offset + 4} stroke="var(--teal-color-outline-variant)" />
-            <text
-              x={tick.position}
-              y={offset + 16}
-              textAnchor="middle"
-              fontSize={11}
-              fill="var(--teal-color-on-surface-variant)"
-            >
-              {tick.label}
-            </text>
-          </g>
+          <text key={index} x={tick.position} y={offset + 18} textAnchor="middle" {...chartText}>
+            {tick.label}
+          </text>
         ) : (
-          <g key={index}>
-            <line x1={offset - 4} y1={tick.position} x2={offset} y2={tick.position} stroke="var(--teal-color-outline-variant)" />
-            <text
-              x={offset - 8}
-              y={tick.position}
-              textAnchor="end"
-              dominantBaseline="central"
-              fontSize={11}
-              fill="var(--teal-color-on-surface-variant)"
-            >
-              {tick.label}
-            </text>
-          </g>
+          <text key={index} x={offset - 10} y={tick.position} textAnchor="end" dominantBaseline="central" {...chartText}>
+            {tick.label}
+          </text>
         ),
       )}
     </g>
@@ -242,9 +227,7 @@ export const ChartGrid = forwardRef<SVGGElement, ChartGridProps>(function ChartG
             y1={position}
             x2={end}
             y2={position}
-            stroke="var(--teal-color-outline-variant)"
-            strokeOpacity={0.4}
-            strokeDasharray="4 4"
+            stroke={chartRule}
           />
         ) : (
           <line
@@ -253,9 +236,7 @@ export const ChartGrid = forwardRef<SVGGElement, ChartGridProps>(function ChartG
             y1={start}
             x2={position}
             y2={end}
-            stroke="var(--teal-color-outline-variant)"
-            strokeOpacity={0.4}
-            strokeDasharray="4 4"
+            stroke={chartRule}
           />
         ),
       )}
@@ -266,6 +247,8 @@ export const ChartGrid = forwardRef<SVGGElement, ChartGridProps>(function ChartG
 export interface ChartLegendItem {
   /** Swatch color. */
   color: string
+  /** Drawn in place of the round swatch. Use it to show a marker, dash or texture, so the entry does not depend on colour. */
+  mark?: ReactNode
   /** Series or segment name. */
   name: string
 }
@@ -282,16 +265,18 @@ export const ChartLegend = forwardRef<HTMLUListElement, ChartLegendProps>(functi
   return (
     <ul
       ref={ref}
-      className={cn('teal-u-mt-2 teal-u-flex teal-u-flex-wrap teal-u-items-center teal-u-gap-x-4 teal-u-gap-y-1', className)}
+      className={cn('teal-u-m-0 teal-u-mt-3 teal-u-flex teal-u-list-none teal-u-flex-wrap teal-u-items-center teal-u-p-0 teal-u-gap-x-4 teal-u-gap-y-1', className)}
       {...props}
     >
       {items.map((item) => (
         <li key={item.name} className="teal-u-inline-flex teal-u-items-center teal-u-gap-1.5 teal-u-text-sm teal-u-text-on-surface-variant">
-          <span
-            aria-hidden="true"
-            className="teal-u-inline-block teal-u-size-2.5 teal-u-rounded-full"
-            style={{ backgroundColor: item.color }}
-          />
+          {item.mark ?? (
+            <span
+              aria-hidden="true"
+              className="teal-fill teal-u-inline-block teal-u-size-2.5 teal-u-shrink-0 teal-u-rounded-full"
+              style={{ backgroundColor: item.color }}
+            />
+          )}
           {item.name}
         </li>
       ))}

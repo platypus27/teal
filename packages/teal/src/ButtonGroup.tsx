@@ -9,7 +9,7 @@ export interface ButtonGroupProps extends HTMLAttributes<HTMLDivElement> {
 // Selected children (aria-pressed / data-state="on", e.g. a pressed Toggle) reuse
 // Toggle's on-state accent and are raised above the collapsed hairline seams.
 const selectedClasses =
-  '[&_button[aria-pressed=true]]:teal-u-relative [&_button[aria-pressed=true]]:teal-u-z-10 [&_button[aria-pressed=true]]:teal-u-border-primary/30 [&_button[aria-pressed=true]]:teal-u-bg-primary/10 [&_button[aria-pressed=true]]:teal-u-text-primary [&_button[data-state=on]]:teal-u-relative [&_button[data-state=on]]:teal-u-z-10 [&_button[data-state=on]]:teal-u-border-primary/30 [&_button[data-state=on]]:teal-u-bg-primary/10 [&_button[data-state=on]]:teal-u-text-primary'
+  '[&_button[aria-pressed=true]]:teal-u-relative [&_button[aria-pressed=true]]:teal-u-z-10 [&_button[aria-pressed=true]]:teal-u-border-primary [&_button[aria-pressed=true]]:teal-u-bg-primary/10 [&_button[aria-pressed=true]]:teal-u-text-primary [&_button[data-state=on]]:teal-u-relative [&_button[data-state=on]]:teal-u-z-10 [&_button[data-state=on]]:teal-u-border-primary [&_button[data-state=on]]:teal-u-bg-primary/10 [&_button[data-state=on]]:teal-u-text-primary'
 
 /**
  * Attaches sibling buttons into a single cluster: inner corners are squared

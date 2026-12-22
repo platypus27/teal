@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import { modules } from '../src/data/module-meta.js'
+import { expectLayerSettled } from './settled-layer.js'
 
 const moduleIds = modules.map((module) => module.id)
 const moduleNames = new Map(modules.map((module) => [module.id, module.name]))
@@ -36,7 +37,9 @@ test.describe('module accessibility', () => {
         if (moduleId === 'menu') await page.getByRole('button', { name: 'Project actions' }).click()
         if (moduleId === 'popover') await page.locator('#examples').getByRole('button', { name: 'Filters' }).first().click()
         if (moduleId === 'toast') await page.getByRole('button', { name: 'Show toast' }).click()
-        await page.waitForTimeout(250)
+        const layer = { tooltip: '[data-radix-popper-content-wrapper]', menu: '[role="menu"]', popover: '.teal-popper-content[role="dialog"]', toast: 'li[data-state="open"]' }[moduleId]
+        if (layer) await expectLayerSettled(page.locator(layer).first())
+        else await page.waitForTimeout(250)
       }
 
       // Wait for the related-module cards' padded hit areas before axe measures them.
@@ -127,6 +130,22 @@ test('visual QA typography is locally served and ready before capture', async ({
   expect(typography.externalStylesheet).toBe(false)
   expect(typography.manrope).toBe(true)
   expect(typography.jakarta).toBe(true)
+})
+
+test('the foundations example switches glass off for the page, and back on', async ({ page }) => {
+  await page.goto('/foundations')
+  const panel = page.locator('.teal-glass-thick', { hasText: 'Thick' })
+  const filter = () => panel.evaluate((element) => {
+    const style = getComputedStyle(element)
+    return style.backdropFilter || style.webkitBackdropFilter || 'none'
+  })
+  await expect.poll(filter).toContain('blur')
+  const glass = page.getByRole('switch', { name: 'Glass' })
+  await glass.click()
+  await expect(page.locator('html')).toHaveAttribute('data-teal-glass', 'off')
+  await expect.poll(filter).toBe('none')
+  await glass.click()
+  await expect(page.locator('html')).not.toHaveAttribute('data-teal-glass', 'off')
 })
 
 test('module pages match the approved desktop visual baseline', async ({ page, browserName, isMobile }) => {
@@ -461,9 +480,12 @@ test('rendered demos contain no placeholder external links', async ({ page }) =>
 
 test('toasts dismiss with a pointer swipe', async ({ page, browserName, isMobile }) => {
   test.skip(browserName !== 'webkit', 'Swipe behavior is browser-level; exercise it outside the chromium visual project')
-  await page.goto('/modules/toast')
-  await page.getByRole('button', { name: 'Show toast' }).click()
-  const toast = page.getByRole('status').filter({ hasText: 'Changes saved' })
+  // This toast never expires, so only the swipe can dismiss it. Match the toast
+  // itself: role=status is Radix's hidden announcement, which removes itself
+  // after a second whether or not anyone swipes.
+  await page.goto('/surface-scenes?scene=dashboard&toast=1')
+  await page.getByRole('button', { name: 'Show toast' }).press('Enter')
+  const toast = page.locator('.teal-toast-root').filter({ hasText: 'Backup started' })
   await expect(toast).toBeVisible()
 
   // Drag the toast right past the swipe threshold; Radix dismisses on release.

@@ -66,7 +66,7 @@ describe('GaugeChart', () => {
     )
 
     const paths = Array.from(container.querySelectorAll('path'))
-    expect(paths[0]).toHaveAttribute('stroke', 'var(--teal-color-surface-container-high)')
+    expect(paths[0]?.getAttribute('stroke')).toContain('var(--teal-color-on-surface) 10%')
     expect(paths[1]).toHaveAttribute('stroke', 'var(--teal-color-tertiary)')
     expect(paths[2]).toHaveAttribute('stroke', 'var(--teal-color-warning)')
     expect(paths[3]).toHaveAttribute('stroke', 'var(--teal-color-error)')

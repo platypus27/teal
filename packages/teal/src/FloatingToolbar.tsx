@@ -1,5 +1,6 @@
 import { forwardRef, useRef, type HTMLAttributes, type KeyboardEvent, type Ref } from 'react'
 import { cn } from './cn'
+import { panelClasses } from './layer-classes'
 
 function assignRef<T>(ref: Ref<T> | undefined, value: T | null) {
   if (typeof ref === 'function') ref(value)
@@ -74,7 +75,8 @@ export const FloatingToolbar = forwardRef<HTMLDivElement, FloatingToolbarProps>(
       onFocusCapture={handleFocusCapture}
       onKeyDown={handleKeyDown}
       className={cn(
-        'teal-u-absolute teal-u-z-[var(--teal-z-tooltip)] teal-u-flex teal-u-items-center teal-u-gap-1 teal-u-rounded-full teal-u-border teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)] teal-u-bg-surface-container-lowest teal-u-p-1 teal-u-shadow-overlay',
+        panelClasses,
+        'teal-u-absolute teal-u-z-[var(--teal-z-tooltip)] teal-u-flex teal-u-items-center teal-u-gap-1 teal-u-rounded-full teal-u-p-1',
         className,
       )}
       {...props}

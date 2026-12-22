@@ -1,6 +1,7 @@
 import { forwardRef, useId, useState, type HTMLAttributes, type ReactNode } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { cn } from './cn'
+import { cardClasses } from './content-classes'
 import { Collapse } from './Collapse'
 
 export interface ExpandableCardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title' | 'onChange' | 'defaultValue'> {
@@ -49,12 +50,12 @@ export const ExpandableCard = forwardRef<HTMLDivElement, ExpandableCardProps>(fu
   return (
     <div
       ref={ref}
-      className={cn('teal-raised-surface teal-u-border teal-u-bg-surface-container teal-u-p-6', className)}
+      className={cn(cardClasses, 'teal-u-p-5 sm:teal-u-p-6', className)}
       {...props}
     >
       <div className="teal-u-flex teal-u-items-center teal-u-justify-between teal-u-gap-3">
         {title !== undefined && title !== null ? (
-          <TitleTag className="teal-u-font-headline teal-u-text-lg teal-u-font-bold teal-u-text-on-surface">
+          <TitleTag className="teal-u-m-0 teal-u-font-headline teal-u-text-lg teal-u-font-bold teal-u-text-on-surface">
             {title}
           </TitleTag>
         ) : null}
@@ -63,7 +64,7 @@ export const ExpandableCard = forwardRef<HTMLDivElement, ExpandableCardProps>(fu
           aria-expanded={isExpanded}
           aria-controls={regionId}
           onClick={toggle}
-          className="teal-focus-ring teal-u-ms-auto teal-u-inline-flex teal-u-items-center teal-u-gap-1 teal-u-rounded-full teal-u-px-3 teal-u-py-1.5 teal-u-text-sm teal-u-font-semibold teal-u-text-primary hover:teal-u-bg-primary/10"
+          className="teal-focus-ring -teal-u-my-1 -teal-u-me-3 teal-u-ms-auto teal-u-inline-flex teal-u-shrink-0 teal-u-items-center teal-u-gap-1 teal-u-rounded-full teal-u-px-3 teal-u-py-1.5 teal-u-text-sm teal-u-font-semibold teal-u-text-primary hover:teal-u-bg-primary/10"
         >
           {isExpanded ? collapseLabel : expandLabel}
           <ChevronDown

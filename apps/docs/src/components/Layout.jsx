@@ -189,7 +189,7 @@ export function Layout() {
   return (
     <CommandPaletteProvider>
       <TooltipProvider>
-        <div className="min-h-screen bg-teal-background text-teal-on-surface">
+        <div className="min-h-screen bg-[var(--teal-surface-page)] text-teal-on-surface">
           <a
             href="#main-content"
             className="fixed left-3 top-3 z-[100] -translate-y-20 rounded-lg bg-teal-primary px-4 py-2 font-semibold text-teal-on-primary focus:translate-y-0"

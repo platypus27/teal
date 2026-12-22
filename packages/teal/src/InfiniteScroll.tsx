@@ -1,5 +1,6 @@
 import { forwardRef, useEffect, useRef, useState, type HTMLAttributes, type ReactNode } from 'react'
 import { LoaderCircle } from 'lucide-react'
+import { Button } from './Button'
 import { cn } from './cn'
 import { VisuallyHidden } from './VisuallyHidden'
 
@@ -76,14 +77,13 @@ export const InfiniteScroll = forwardRef<HTMLDivElement, InfiniteScrollProps>(fu
             <div ref={sentinelRef} aria-hidden="true" className="teal-u-h-px" />
           ) : (
             <div className="teal-u-flex teal-u-justify-center teal-u-py-4">
-              <button
-                type="button"
+              <Button
+                variant="secondary"
                 disabled={loading}
                 onClick={() => onLoadMore?.()}
-                className="teal-focus-ring teal-u-rounded-full teal-u-bg-surface-container-high teal-u-px-4 teal-u-py-2 teal-u-text-sm teal-u-font-medium teal-u-text-on-surface hover:teal-u-bg-surface-container-highest disabled:teal-u-opacity-50"
               >
                 Load more
-              </button>
+              </Button>
             </div>
           )}
         </>

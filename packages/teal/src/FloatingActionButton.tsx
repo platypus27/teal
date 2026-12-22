@@ -150,6 +150,7 @@ export const FloatingActionButton = forwardRef<HTMLButtonElement, FloatingAction
       }
     }
 
+    const atStart = position.endsWith('left')
     const tooltipText = tooltip ?? (extendedLabel && !actions ? undefined : label)
 
     if (actions) {
@@ -165,7 +166,7 @@ export const FloatingActionButton = forwardRef<HTMLButtonElement, FloatingAction
           onKeyDown={(event) => {
             if (event.key === 'Escape' && isOpen) setOpen(false)
           }}
-          className="teal-focus-ring teal-u-inline-flex teal-u-size-14 teal-u-shrink-0 teal-u-items-center teal-u-justify-center teal-u-rounded-full teal-u-bg-primary teal-u-text-on-primary teal-u-shadow-overlay hover:teal-u-bg-primary/90 active:teal-u-scale-95 motion-reduce:teal-u-transform-none"
+          className="teal-focus-ring teal-u-inline-flex teal-u-size-14 teal-u-shrink-0 teal-u-items-center teal-u-justify-center teal-u-rounded-full teal-action teal-u-bg-primary teal-u-text-on-primary hover:teal-u-bg-primary-hover active:teal-u-scale-95 motion-reduce:teal-u-transform-none"
         >
           {isOpen
             ? (openIcon ?? <X aria-hidden="true" className="teal-u-size-[var(--teal-icon-lg)]" />)
@@ -192,7 +193,7 @@ export const FloatingActionButton = forwardRef<HTMLButtonElement, FloatingAction
               className={cn(
                 'teal-u-flex teal-u-gap-3',
                 direction === 'up' || direction === 'down'
-                  ? 'teal-u-flex-col teal-u-items-end'
+                  ? cn('teal-u-flex-col teal-u-px-2', atStart ? 'teal-u-items-start' : 'teal-u-items-end')
                   : 'teal-u-flex-row teal-u-items-center',
               )}
             >
@@ -207,12 +208,16 @@ export const FloatingActionButton = forwardRef<HTMLButtonElement, FloatingAction
                     action.onClick?.()
                     closeAndFocusTrigger()
                   }}
-                  className="teal-focus-ring teal-u-group teal-u-inline-flex teal-u-items-center teal-u-gap-2 teal-u-rounded-full"
+                  className={cn(
+                    'teal-focus-ring teal-u-group teal-u-inline-flex teal-u-items-center teal-u-gap-2 teal-u-rounded-full',
+                    // The icons line up under the button, so the label goes on the side with room.
+                    atStart && 'teal-u-flex-row-reverse',
+                  )}
                 >
-                  <span className="teal-u-rounded-full teal-u-border teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)] teal-u-bg-surface teal-u-px-2.5 teal-u-py-1 teal-u-text-xs teal-u-font-semibold teal-u-text-on-surface teal-u-shadow-sm">
+                  <span className="teal-raised-control teal-u-rounded-full teal-u-bg-control teal-u-px-2.5 teal-u-py-1 teal-u-text-xs teal-u-font-semibold teal-u-text-on-surface">
                     {action.label}
                   </span>
-                  <span className="teal-u-inline-flex teal-u-size-10 teal-u-items-center teal-u-justify-center teal-u-rounded-full teal-u-bg-surface-container-high teal-u-text-on-surface teal-u-shadow-sm group-hover:teal-u-bg-surface-container-highest">
+                  <span className="teal-u-inline-flex teal-u-size-10 teal-u-items-center teal-u-justify-center teal-raised-control teal-u-rounded-full teal-u-bg-control teal-u-text-on-surface group-hover:teal-u-bg-control-hover">
                     {action.icon ?? <Plus aria-hidden="true" className="teal-u-size-[var(--teal-icon-sm)]" />}
                   </span>
                 </button>
@@ -230,7 +235,7 @@ export const FloatingActionButton = forwardRef<HTMLButtonElement, FloatingAction
         type={type}
         aria-label={label}
         className={cn(
-          'teal-focus-ring teal-u-fixed teal-u-z-[var(--teal-z-fab,var(--teal-z-overlay))] teal-u-inline-flex teal-u-items-center teal-u-justify-center teal-u-gap-2 teal-u-bg-primary teal-u-text-on-primary teal-u-shadow-overlay teal-u-transition-shadow hover:teal-u-bg-primary/90 active:teal-u-scale-95 motion-reduce:teal-u-transform-none motion-reduce:teal-u-transition-none',
+          'teal-focus-ring teal-u-fixed teal-u-z-[var(--teal-z-fab,var(--teal-z-overlay))] teal-u-inline-flex teal-u-items-center teal-u-justify-center teal-u-gap-2 teal-action teal-u-bg-primary teal-u-text-on-primary hover:teal-u-bg-primary-hover active:teal-u-scale-95 motion-reduce:teal-u-transform-none',
           extendedLabel ? 'teal-u-h-14 teal-u-rounded-2xl teal-u-px-5 teal-u-text-sm teal-u-font-bold' : 'teal-u-size-14 teal-u-rounded-full',
           positionClasses[position],
           className,

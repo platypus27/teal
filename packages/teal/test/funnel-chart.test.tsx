@@ -62,7 +62,7 @@ describe('FunnelChart', () => {
     expect(screen.getByRole('img', { name: 'funnel' })).toBeInTheDocument()
   })
 
-  it('truncates labels that overflow and moves labels outside bands that are too narrow', () => {
+  it('shortens a label only when it fits neither in nor beside its band, and moves labels outside bands that are too narrow', () => {
     render(
       <FunnelChart
         aria-label="funnel"
@@ -75,8 +75,9 @@ describe('FunnelChart', () => {
       />,
     )
 
-    // 124px band fits ~16 chars; the 21-char label is truncated with an ellipsis.
-    expect(screen.getByText('Qualified leads…')).toBeInTheDocument()
+    // Halfway down, the band has room for 8 characters, and there is no room beside it. The number stays whole.
+    expect(screen.getByText('Qualifi…')).toBeInTheDocument()
+    expect(screen.getByText('620')).toBeInTheDocument()
 
     // 16px band (min-width floor) is too narrow; the label moves outside the band.
     const outside = screen.getByText('Paid · 40')

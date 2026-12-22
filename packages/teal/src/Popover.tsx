@@ -2,6 +2,7 @@ import { forwardRef, type ReactElement, type ReactNode } from 'react'
 import * as HoverCardPrimitive from '@radix-ui/react-hover-card'
 import * as PopoverPrimitive from '@radix-ui/react-popover'
 import { cn } from './cn'
+import { popupClasses, popupPlacement } from './layer-classes'
 
 export interface PopoverProps {
   /** Horizontal alignment of the content relative to the trigger. */
@@ -62,9 +63,10 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>(function Popover
             aria-label={label}
             align={align}
             side={side}
-            sideOffset={6}
+            {...popupPlacement}
             className={cn(
-              'teal-popper-content teal-overlay-surface teal-u-z-[var(--teal-z-popover)] teal-u-max-w-xs teal-u-border teal-u-bg-surface teal-u-p-4 teal-u-text-on-surface teal-u-outline-none',
+              popupClasses,
+              'teal-u-max-w-xs teal-u-p-4',
               className,
             )}
           >
@@ -88,10 +90,10 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>(function Popover
           aria-label={label}
           align={align}
           side={side}
-          sideOffset={6}
+          {...popupPlacement}
           className={cn(
-            'teal-popper-content teal-overlay-surface teal-u-z-[var(--teal-z-popover)] teal-u-w-[min(24rem,calc(100vw-2rem))] teal-u-border teal-u-p-4 teal-u-text-on-surface teal-u-outline-none',
-            'teal-u-bg-surface',
+            popupClasses,
+            'teal-u-w-[min(24rem,calc(100vw-2rem))] teal-u-p-4',
             className,
           )}
         >

@@ -29,7 +29,7 @@ describe('ScatterChart', () => {
   it('renders one dot per point across all series', () => {
     const { container } = render(<ScatterChart aria-label="chart" series={series} />)
 
-    const dots = container.querySelectorAll('circle')
+    const dots = Array.from(container.querySelectorAll('title'), (title) => title.parentElement)
     expect(dots).toHaveLength(5)
     expect(dots[0]).toHaveAttribute('fill', 'var(--teal-color-product-home)')
     expect(dots[3]).toHaveAttribute('fill', 'var(--teal-color-product-photos)')
@@ -53,7 +53,7 @@ describe('ScatterChart', () => {
     expect(screen.getByText('Outlier')).toBeInTheDocument()
   })
 
-  it('renders axis captions and min/max tick labels', () => {
+  it('renders axis captions and round tick labels', () => {
     render(
       <ScatterChart aria-label="chart" series={series} xAxisLabel="Payload" yAxisLabel="Latency" />,
     )
@@ -61,7 +61,7 @@ describe('ScatterChart', () => {
     expect(screen.getByText('Payload')).toBeInTheDocument()
     expect(screen.getByText('Latency')).toBeInTheDocument()
     expect(screen.getAllByText('1').length).toBeGreaterThan(0)
-    expect(screen.getByText('4')).toBeInTheDocument()
+    expect(screen.getAllByText('4').length).toBeGreaterThan(0)
     expect(screen.getByText('5')).toBeInTheDocument()
   })
 

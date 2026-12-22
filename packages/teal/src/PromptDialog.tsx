@@ -4,6 +4,7 @@ import * as DialogPrimitive from '@radix-ui/react-dialog'
 import { Button } from './Button'
 import { Input } from './Input'
 import { cn } from './cn'
+import { centredClasses, modalClasses, scrimClasses } from './layer-classes'
 
 export interface PromptDialogProps {
   /** Text of the cancel button. */
@@ -78,11 +79,13 @@ export const PromptDialog = forwardRef<HTMLDivElement, PromptDialogProps>(functi
   return (
     <DialogPrimitive.Root open={isOpen} onOpenChange={setOpen}>
       <DialogPrimitive.Portal>
-        <DialogPrimitive.Overlay className="teal-dialog-overlay teal-u-fixed teal-u-inset-0 teal-u-z-[var(--teal-z-overlay)] teal-u-bg-black/50 teal-u-backdrop-blur-sm" />
+        <DialogPrimitive.Overlay className={scrimClasses} />
         <DialogPrimitive.Content
           ref={ref}
           className={cn(
-            'teal-dialog-content teal-overlay-surface teal-u-fixed teal-u-start-1/2 teal-u-top-1/2 teal-u-z-[var(--teal-z-dialog)] teal-u-max-h-[calc(100vh-2rem)] teal-u-w-[calc(100%-2rem)] teal-u-max-w-md -teal-u-translate-x-1/2 -teal-u-translate-y-1/2 teal-u-overflow-y-auto teal-u-border teal-u-bg-surface teal-u-p-6 teal-u-text-on-surface teal-u-outline-none',
+            modalClasses,
+            centredClasses,
+            'teal-u-max-w-md',
             className,
           )}
         >
@@ -95,7 +98,7 @@ export const PromptDialog = forwardRef<HTMLDivElement, PromptDialogProps>(functi
             </DialogPrimitive.Description>
           ) : null}
           <form onSubmit={handleSubmit} className="teal-u-mt-5">
-            <label htmlFor={inputId} className="teal-u-mb-2 teal-u-block teal-u-text-sm teal-u-font-bold teal-u-text-on-surface">
+            <label htmlFor={inputId} className="teal-u-mb-2 teal-u-block teal-u-text-sm teal-u-font-semibold teal-u-text-on-surface">
               {label}
             </label>
             <Input

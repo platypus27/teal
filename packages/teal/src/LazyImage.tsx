@@ -83,7 +83,7 @@ export const LazyImage = forwardRef<HTMLDivElement, LazyImageProps>(function Laz
         ? (placeholder ?? (
             <span
               aria-hidden="true"
-              className="teal-u-absolute teal-u-inset-0 teal-u-animate-pulse teal-u-bg-surface-container-high motion-reduce:teal-u-animate-none"
+              className="teal-u-absolute teal-u-inset-0 teal-u-animate-pulse teal-u-bg-on-surface/10 motion-reduce:teal-u-animate-none"
             />
           ))
         : null}

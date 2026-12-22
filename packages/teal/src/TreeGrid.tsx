@@ -1,6 +1,7 @@
 import { forwardRef, useRef, useState, type HTMLAttributes, type KeyboardEvent, type ReactNode } from 'react'
 import { ChevronRight } from 'lucide-react'
 import { cn } from './cn'
+import { cardClasses, hoverClasses, tableHeadClasses } from './content-classes'
 
 export interface TreeGridColumn {
   /** Key read from each row object to render the cell. */
@@ -108,23 +109,20 @@ export const TreeGrid = forwardRef<HTMLDivElement, TreeGridProps>(function TreeG
   return (
     <div
       ref={ref}
-      className={cn(
-        'teal-raised-surface teal-u-overflow-x-auto teal-u-border teal-u-border-outline-variant/30 teal-u-bg-surface-container',
-        className,
-      )}
+      className={cn(cardClasses, 'teal-u-overflow-x-auto', className)}
       {...props}
     >
       <table role="treegrid" aria-label={ariaLabel} className="teal-u-w-full teal-u-border-collapse teal-u-text-start teal-u-text-sm">
-        <thead className="teal-u-bg-surface-container-highest teal-u-text-xs teal-u-font-semibold teal-u-uppercase teal-u-tracking-wide teal-u-text-on-surface-variant">
+        <thead className={tableHeadClasses}>
           <tr role="row">
             {columns.map((column) => (
-              <th key={column.key} role="columnheader" scope="col" className="teal-u-px-4 teal-u-py-3">
+              <th key={column.key} role="columnheader" scope="col" className="teal-u-px-5 teal-u-py-3 teal-u-font-semibold">
                 {column.label}
               </th>
             ))}
           </tr>
         </thead>
-        <tbody className="teal-u-divide-y teal-u-divide-outline-variant/40 teal-u-bg-surface">
+        <tbody className="teal-table-body">
           {visible.map((entry) => {
             const isExpanded = entry.hasChildren && expandedSet.has(entry.id)
             return (
@@ -140,10 +138,10 @@ export const TreeGrid = forwardRef<HTMLDivElement, TreeGridProps>(function TreeG
                 tabIndex={entry.id === tabbableId ? 0 : -1}
                 onKeyDown={(event) => handleKeyDown(event, entry)}
                 onFocus={() => setActiveId(entry.id)}
-                className="teal-focus-ring teal-u-transition-colors teal-u-duration-[var(--teal-motion-fast)] hover:teal-u-bg-surface-container-high/70"
+                className={cn('teal-focus-ring teal-focus-inset', hoverClasses)}
               >
                 {columns.map((column, columnIndex) => (
-                  <td key={column.key} role="gridcell" className="teal-u-px-4 teal-u-py-3 teal-u-text-on-surface">
+                  <td key={column.key} role="gridcell" className="teal-u-px-5 teal-u-py-3 teal-u-text-on-surface">
                     {columnIndex === 0 ? (
                       <span
                         className="teal-u-flex teal-u-items-center teal-u-gap-1"
@@ -158,7 +156,7 @@ export const TreeGrid = forwardRef<HTMLDivElement, TreeGridProps>(function TreeG
                               typeof entry.row[column.key] === 'string' ? (entry.row[column.key] as string) : 'row'
                             }`}
                             onClick={() => toggleExpanded(entry.id)}
-                            className="teal-focus-ring teal-u-inline-flex teal-u-rounded-full teal-u-p-0.5 teal-u-text-on-surface-variant hover:teal-u-bg-surface-container-high hover:teal-u-text-on-surface"
+                            className={cn('teal-focus-ring teal-flip teal-u-inline-flex teal-u-rounded-full teal-u-p-1 teal-u-text-on-surface-variant hover:teal-u-text-on-surface', hoverClasses)}
                           >
                             <ChevronRight
                               aria-hidden="true"
@@ -169,7 +167,7 @@ export const TreeGrid = forwardRef<HTMLDivElement, TreeGridProps>(function TreeG
                             />
                           </button>
                         ) : (
-                          <span aria-hidden="true" className="teal-u-inline-block teal-u-size-[calc(var(--teal-icon-sm)+0.25rem)]" />
+                          <span aria-hidden="true" className="teal-u-inline-block teal-u-size-6" />
                         )}
                         {entry.row[column.key] as ReactNode}
                       </span>

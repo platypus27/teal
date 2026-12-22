@@ -14,7 +14,7 @@ import { cn } from './cn'
 import type { PolymorphicComponent, PolymorphicProps } from './polymorphic'
 
 const sidebarVariants = cva(
-  'teal-u-box-border teal-u-group teal-u-flex teal-u-h-full teal-u-flex-col teal-u-overflow-hidden teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)] teal-u-bg-surface teal-u-transition-[width] teal-u-duration-[var(--teal-motion-standard)] teal-u-ease-out motion-reduce:teal-u-transition-none',
+  'teal-glass teal-u-group teal-u-flex teal-u-h-full teal-u-flex-col teal-u-overflow-hidden teal-u-transition-[width] teal-u-duration-[var(--teal-motion-standard)] teal-u-ease-out motion-reduce:teal-u-transition-none',
   {
     variants: {
       mode: {
@@ -103,8 +103,8 @@ const SidebarImpl = forwardRef<HTMLElement, SidebarProps>(function Sidebar(
           sidebarVariants({ mode, side }),
           resolvedMode === 'full' ? (isCollapsed ? 'teal-u-w-16' : 'teal-u-w-64') : undefined,
           floating
-            ? 'teal-u-rounded-[2rem] teal-u-border teal-u-bg-surface/70 teal-u-backdrop-blur-xl teal-u-shadow-overlay'
-            : undefined,
+            ? 'teal-u-rounded-2xl'
+            : 'teal-glass-bar teal-u-border-[color:var(--teal-border-subtle)]',
           className,
         )}
         {...props}
@@ -155,7 +155,7 @@ export const SidebarFooter = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivEl
 })
 
 export interface SidebarSectionProps extends HTMLAttributes<HTMLDivElement> {
-  /** Uppercase heading shown above the items. Hidden while the sidebar is collapsed or, in rail mode, until the rail expands. */
+  /** Heading shown above the items. Hidden while the sidebar is collapsed or, in rail mode, until the rail expands. */
   label?: string
 }
 
@@ -176,7 +176,7 @@ export const SidebarSection = forwardRef<HTMLDivElement, SidebarSectionProps>(fu
       {label ? (
         <div
           className={cn(
-            'teal-u-px-3 teal-u-pb-2 teal-u-text-xs teal-u-font-bold teal-u-uppercase teal-u-tracking-wider teal-u-text-on-surface-variant teal-u-transition-opacity teal-u-duration-[var(--teal-motion-fast)] motion-reduce:teal-u-transition-none',
+            'teal-u-px-3 teal-u-pb-2 teal-u-text-xs teal-u-font-semibold teal-u-text-on-surface-variant teal-u-transition-opacity teal-u-duration-[var(--teal-motion-fast)] motion-reduce:teal-u-transition-none',
             collapsed
               ? 'teal-u-opacity-0'
               : mode === 'rail'
@@ -210,14 +210,14 @@ const SidebarItemImpl = forwardRef<HTMLElement, SidebarItemProps>(function Sideb
 
   const rowColorClass = active
     ? rail
-      ? 'teal-u-font-semibold teal-u-text-primary'
-      : 'teal-u-bg-primary/15 teal-u-ring-1 teal-u-ring-inset teal-u-ring-primary/20 teal-u-font-semibold teal-u-text-primary'
+      ? 'teal-u-font-semibold teal-u-text-on-surface'
+      : 'teal-u-bg-primary-container teal-u-ring-1 teal-u-ring-inset teal-u-ring-primary/20 teal-u-font-semibold teal-u-text-primary'
     : rail
       ? 'teal-u-text-on-surface-variant hover:teal-u-text-on-surface'
-      : 'teal-u-text-on-surface-variant hover:teal-u-bg-surface-container-high hover:teal-u-text-on-surface'
+      : 'teal-u-text-on-surface-variant hover:teal-u-bg-on-surface/[0.06] hover:teal-u-text-on-surface'
 
   const labelClass = cn(
-    'teal-u-overflow-hidden teal-u-whitespace-nowrap teal-u-transition-[width,opacity] teal-u-duration-[var(--teal-motion-standard)] motion-reduce:teal-u-transition-none',
+    'teal-u-overflow-hidden teal-u-whitespace-nowrap teal-u-text-start teal-u-transition-[width,opacity] teal-u-duration-[var(--teal-motion-standard)] motion-reduce:teal-u-transition-none',
     collapsed
       ? 'teal-u-w-0 teal-u-opacity-0'
       : rail
@@ -231,7 +231,7 @@ const SidebarItemImpl = forwardRef<HTMLElement, SidebarItemProps>(function Sideb
       aria-current={active ? 'page' : undefined}
       title={collapsed && typeof children === 'string' ? children : undefined}
       className={cn(
-        'teal-focus-ring teal-u-group/item teal-u-flex teal-u-items-center teal-u-rounded-xl teal-u-py-2 teal-u-text-sm teal-u-transition-colors teal-u-duration-[var(--teal-motion-fast)] motion-reduce:teal-u-transition-none',
+        'teal-focus-ring teal-focus-inset teal-u-group/item teal-u-flex teal-u-w-full teal-u-items-center teal-u-rounded-xl teal-u-py-2 teal-u-text-sm teal-u-transition-colors teal-u-duration-[var(--teal-motion-fast)] motion-reduce:teal-u-transition-none',
         rowColorClass,
         className,
       )}
@@ -248,7 +248,7 @@ const SidebarItemImpl = forwardRef<HTMLElement, SidebarItemProps>(function Sideb
             <span
               className={cn(
                 'teal-u-flex teal-u-size-11 teal-u-items-center teal-u-justify-center teal-u-rounded-full teal-u-transition-colors teal-u-duration-[var(--teal-motion-fast)] motion-reduce:teal-u-transition-none',
-                active ? 'teal-u-bg-primary/10' : 'group-hover/item:teal-u-bg-surface-container-high',
+                active ? 'teal-u-bg-primary-container teal-u-text-primary' : 'group-hover/item:teal-u-bg-on-surface/[0.06]',
               )}
             >
               {icon}
@@ -280,7 +280,7 @@ export const SidebarCollapseButton = forwardRef<HTMLButtonElement, ButtonHTMLAtt
           onClick?.(event)
         }}
         className={cn(
-          'teal-focus-ring teal-u-flex teal-u-w-full teal-u-items-center teal-u-rounded-xl teal-u-py-2 teal-u-text-sm teal-u-text-on-surface-variant hover:teal-u-bg-surface-container-high hover:teal-u-text-on-surface',
+          'teal-focus-ring teal-focus-inset teal-u-flex teal-u-w-full teal-u-items-center teal-u-rounded-xl teal-u-py-2 teal-u-text-sm teal-u-text-on-surface-variant hover:teal-u-bg-on-surface/[0.06] hover:teal-u-text-on-surface',
           className,
         )}
         {...props}

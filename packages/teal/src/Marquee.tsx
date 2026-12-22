@@ -4,23 +4,30 @@ import { cn } from './cn'
 const marqueeStyles = `
 @keyframes teal-marquee-scroll {
   from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  to { transform: translateX(var(--teal-marquee-shift, -50%)); }
 }
 .teal-marquee-track {
   animation: teal-marquee-scroll var(--teal-marquee-duration, 20s) linear infinite;
   will-change: transform;
 }
-.teal-marquee[data-direction="right"] .teal-marquee-track {
+.teal-marquee[data-direction="right"] .teal-marquee-track,
+[dir="rtl"] .teal-marquee[data-direction="left"] .teal-marquee-track {
   animation-direction: reverse;
 }
+[dir="rtl"] .teal-marquee { --teal-marquee-shift: 50%; }
+[dir="rtl"] .teal-marquee[data-direction="right"] .teal-marquee-track { animation-direction: normal; }
+.teal-marquee:focus-within .teal-marquee-track,
 .teal-marquee[data-pause-on-hover="true"]:hover .teal-marquee-track {
   animation-play-state: paused;
 }
 @media (prefers-reduced-motion: reduce) {
   .teal-marquee-track {
     animation: none;
+    width: auto;
     will-change: auto;
   }
+  .teal-marquee-track > * { flex-shrink: 1; flex-wrap: wrap; }
+  .teal-marquee-track > [aria-hidden] { display: none; }
 }
 `
 

@@ -1,5 +1,6 @@
 import { forwardRef, useRef, useState, type HTMLAttributes, type KeyboardEvent } from 'react'
 import { ChartContainer, ChartLegend, chartColorAt } from './ChartContainer'
+import { FillKey, textWidth, useSeriesTextures } from './chart-marks'
 
 export interface PieChartDatum {
   /** Segment color; defaults to the chart palette. */
@@ -33,6 +34,8 @@ export const PieChart = forwardRef<HTMLDivElement, PieChartProps>(function PieCh
 ) {
   const segmentRefs = useRef<Array<SVGPathElement | null>>([])
   const [focusedIndex, setFocusedIndex] = useState<number | null>(null)
+
+  const { patterns, textureAt } = useSeriesTextures(data.length)
 
   const center = size / 2
   const outerRadius = size / 2 - 8
@@ -105,29 +108,34 @@ export const PieChart = forwardRef<HTMLDivElement, PieChartProps>(function PieCh
       height={size}
       columns={columns}
       data={rows}
-      legend={showLegend ? <ChartLegend items={data.map((datum, index) => ({ name: datum.name, color: colorAt(index) }))} /> : undefined}
+      legend={showLegend ? <ChartLegend items={data.map((datum, index) => ({ name: datum.name, color: colorAt(index), mark: <FillKey color={colorAt(index)} texture={textureAt(index)} /> }))} /> : undefined}
       className={className}
       {...props}
     >
+      {patterns}
       {segments.map((segment, segmentIndex) => {
         const percent = Math.round((Math.max(0, segment.datum.value) / total) * 100)
         const midAngle = (segment.startAngle + segment.endAngle) / 2
         const labelRadius = holeRadius > 0 ? (holeRadius + outerRadius) / 2 : outerRadius * 0.65
         const labelX = center + labelRadius * Math.cos(midAngle)
         const labelY = center + labelRadius * Math.sin(midAngle)
+        const labelWidth = textWidth(`${percent}%`) + 10
+        const path = segmentPath(segment.startAngle, segment.endAngle)
+        const focused = focusedIndex === segmentIndex
         return (
           <g key={segment.datum.name}>
             <path
               ref={(node) => {
                 segmentRefs.current[segmentIndex] = node
               }}
-              d={segmentPath(segment.startAngle, segment.endAngle)}
+              d={path}
               fill={colorAt(segment.index)}
               tabIndex={0}
               role="img"
               aria-label={`${segment.datum.name}: ${segment.datum.value} (${percent}%)`}
-              stroke={focusedIndex === segmentIndex ? 'var(--teal-color-on-surface)' : 'none'}
-              strokeWidth={2}
+              stroke={focused ? 'var(--teal-color-on-surface)' : 'var(--teal-surface-card)'}
+              strokeWidth={focused ? 3 : 2}
+              strokeLinejoin="round"
               className="teal-u-outline-none"
               onKeyDown={(event) => handleKeyDown(event, segmentIndex)}
               onFocus={() => setFocusedIndex(segmentIndex)}
@@ -135,18 +143,24 @@ export const PieChart = forwardRef<HTMLDivElement, PieChartProps>(function PieCh
             >
               <title>{`${segment.datum.name}: ${segment.datum.value} (${percent}%)`}</title>
             </path>
+            {textureAt(segment.index) ? (
+              <path aria-hidden="true" d={path} fill={textureAt(segment.index)} className="teal-u-pointer-events-none" />
+            ) : null}
             {showLabels && percent >= 5 ? (
+              <g aria-hidden="true" className="teal-u-pointer-events-none">
+              <rect x={labelX - labelWidth / 2} y={labelY - 10} width={labelWidth} height={20} rx={10} fill="var(--teal-surface-card)" />
               <text
                 x={labelX}
                 y={labelY}
                 textAnchor="middle"
                 dominantBaseline="central"
-                fontSize={11}
+                fontSize={12}
+                fontWeight={600}
                 fill="var(--teal-color-on-surface)"
-                aria-hidden="true"
               >
                 {percent}%
               </text>
+              </g>
             ) : null}
           </g>
         )

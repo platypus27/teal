@@ -233,6 +233,8 @@ describe("DatePicker datetime mode", () => {
 			/>,
 		);
 
+		// The picker has no seconds, so the field does not show any.
+		expect(screen.getByRole<HTMLInputElement>("textbox", { name: "Starts" }).value).toMatch(/9:30(?!:)/);
 		await user.click(screen.getByRole("textbox", { name: "Starts" }));
 
 		expect(
@@ -337,3 +339,14 @@ describe("DatePicker range selection", () => {
 		);
 	});
 });
+
+it.each(["day", "month", "year", "datetime"] as const)(
+	"treats an unreadable date as empty in %s mode",
+	async (mode) => {
+		const user = userEvent.setup();
+		render(<DatePicker label="When" mode={mode} value={new Date("")} />);
+		expect(screen.getByLabelText("When")).toHaveValue("");
+		await user.click(screen.getByLabelText("When"));
+		expect(screen.getByRole("dialog")).toBeInTheDocument();
+	},
+);

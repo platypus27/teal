@@ -4,7 +4,7 @@ import { CheckCircle2, CircleAlert, Info, TriangleAlert, X } from 'lucide-react'
 import { IconButton } from './Button'
 import { cn } from './cn'
 
-const alertVariants = cva('teal-u-flex teal-u-items-start teal-u-gap-3 teal-u-border teal-u-text-sm', {
+const alertVariants = cva('teal-u-box-border teal-u-flex teal-u-items-start teal-u-gap-3 teal-u-border teal-u-border-solid teal-u-text-sm teal-u-text-on-surface', {
   variants: {
     variant: {
       neutral: '',
@@ -14,62 +14,18 @@ const alertVariants = cva('teal-u-flex teal-u-items-start teal-u-gap-3 teal-u-bo
       danger: '',
     },
     appearance: {
-      surface: 'teal-raised-surface teal-u-p-4 teal-u-shadow-none',
-      banner: 'teal-u-w-full teal-u-rounded-xl teal-u-p-4 sm:teal-u-p-5',
-      callout: 'teal-u-rounded-2xl teal-u-p-4 teal-u-text-on-surface',
+      // A solid card: the status colour lives in the icon tile.
+      surface: 'teal-raised-surface teal-u-bg-card teal-u-p-3.5',
+      banner: 'teal-u-w-full teal-u-rounded-xl teal-u-border-transparent teal-u-p-4 sm:teal-u-px-5',
+      callout: 'teal-u-rounded-2xl teal-u-border-transparent teal-u-p-4',
     },
   },
   compoundVariants: [
-    {
-      appearance: ['surface', 'banner'],
-      variant: 'neutral',
-      class: 'teal-u-border-outline-variant teal-u-bg-surface-container-high teal-u-text-on-surface',
-    },
-    {
-      appearance: ['surface', 'banner'],
-      variant: 'info',
-      class: 'teal-u-border-[color:color-mix(in_srgb,var(--teal-color-secondary)_40%,var(--teal-color-surface))] teal-u-bg-[color:color-mix(in_srgb,var(--teal-color-secondary)_12%,var(--teal-color-surface))] teal-u-text-on-surface',
-    },
-    {
-      appearance: ['surface', 'banner'],
-      variant: 'success',
-      class: 'teal-u-border-[color:color-mix(in_srgb,var(--teal-color-tertiary)_40%,var(--teal-color-surface))] teal-u-bg-[color:color-mix(in_srgb,var(--teal-color-tertiary)_12%,var(--teal-color-surface))] teal-u-text-on-surface',
-    },
-    {
-      appearance: ['surface', 'banner'],
-      variant: 'warning',
-      class: 'teal-u-border-[color:color-mix(in_srgb,var(--teal-color-warning)_45%,var(--teal-color-surface))] teal-u-bg-[color:color-mix(in_srgb,var(--teal-color-warning)_14%,var(--teal-color-surface))] teal-u-text-on-surface',
-    },
-    {
-      appearance: ['surface', 'banner'],
-      variant: 'danger',
-      class: 'teal-u-border-[color:color-mix(in_srgb,var(--teal-color-error)_40%,var(--teal-color-surface))] teal-u-bg-[color:color-mix(in_srgb,var(--teal-color-error)_12%,var(--teal-color-surface))] teal-u-text-on-surface',
-    },
-    {
-      appearance: 'callout',
-      variant: 'neutral',
-      class: 'teal-u-border-outline-variant teal-u-bg-surface-container-high',
-    },
-    {
-      appearance: 'callout',
-      variant: 'info',
-      class: 'teal-u-border-[color:color-mix(in_srgb,var(--teal-color-secondary)_25%,var(--teal-color-surface))] teal-u-bg-[color:color-mix(in_srgb,var(--teal-color-secondary)_8%,var(--teal-color-surface))]',
-    },
-    {
-      appearance: 'callout',
-      variant: 'success',
-      class: 'teal-u-border-[color:color-mix(in_srgb,var(--teal-color-tertiary)_25%,var(--teal-color-surface))] teal-u-bg-[color:color-mix(in_srgb,var(--teal-color-tertiary)_8%,var(--teal-color-surface))]',
-    },
-    {
-      appearance: 'callout',
-      variant: 'warning',
-      class: 'teal-u-border-[color:color-mix(in_srgb,var(--teal-color-warning)_30%,var(--teal-color-surface))] teal-u-bg-[color:color-mix(in_srgb,var(--teal-color-warning)_10%,var(--teal-color-surface))]',
-    },
-    {
-      appearance: 'callout',
-      variant: 'danger',
-      class: 'teal-u-border-[color:color-mix(in_srgb,var(--teal-color-error)_25%,var(--teal-color-surface))] teal-u-bg-[color:color-mix(in_srgb,var(--teal-color-error)_8%,var(--teal-color-surface))]',
-    },
+    { appearance: ['banner', 'callout'], variant: 'neutral', class: 'teal-tint' },
+    { appearance: ['banner', 'callout'], variant: 'info', class: 'teal-tint teal-tint-info' },
+    { appearance: ['banner', 'callout'], variant: 'success', class: 'teal-tint teal-tint-success' },
+    { appearance: ['banner', 'callout'], variant: 'warning', class: 'teal-tint teal-tint-warning' },
+    { appearance: ['banner', 'callout'], variant: 'danger', class: 'teal-tint teal-tint-danger' },
   ],
   defaultVariants: { variant: 'info', appearance: 'surface' },
 })
@@ -93,7 +49,7 @@ const variantIconClasses: Record<AlertVariant, string> = {
 }
 
 const variantAccentClasses: Record<AlertVariant, string> = {
-  neutral: 'teal-u-border-s-outline-variant',
+  neutral: 'teal-u-border-s-outline',
   info: 'teal-u-border-s-secondary',
   success: 'teal-u-border-s-tertiary',
   warning: 'teal-u-border-s-warning',
@@ -133,17 +89,23 @@ export const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
       {...props}
     >
       {resolvedAppearance === 'banner' ? null : (
-        <span aria-hidden="true" className={cn('teal-u-mt-0.5 teal-u-shrink-0 [&_svg]:teal-u-size-[var(--teal-icon-md)]', variantIconClasses[resolvedVariant])}>
+        <span aria-hidden="true" className={cn('teal-tint teal-icon-tile [&_svg]:teal-u-size-[1.125rem]', variantIconClasses[resolvedVariant])}>
           {icon ?? <VariantIcon />}
         </span>
       )}
-      <div className="teal-u-min-w-0 teal-u-flex-1">
-        {title ? <p className="teal-u-font-semibold">{title}</p> : null}
+      <div
+        className={cn(
+          'teal-u-min-w-0 teal-u-flex-1 teal-u-break-words',
+          // One line sits level with the icon tile, and more lines start beside it, however tall the alert gets.
+          resolvedAppearance === 'banner' ? 'teal-u-self-center' : 'teal-u-flex teal-u-min-h-8 teal-u-flex-col teal-u-justify-center',
+        )}
+      >
+        {title ? <p className="teal-u-m-0 teal-u-font-semibold">{title}</p> : null}
         {children ? <div className={cn('teal-u-leading-relaxed teal-u-text-on-surface-variant', title && 'teal-u-mt-0.5')}>{children}</div> : null}
       </div>
       {action ? <div className="teal-u-shrink-0">{action}</div> : null}
       {onDismiss ? (
-        <IconButton label="Dismiss" size="sm" variant="ghost" className="-teal-u-me-1 -teal-u-mt-1" onClick={onDismiss}>
+        <IconButton label="Dismiss" size="sm" variant="ghost" className="-teal-u-me-1" onClick={onDismiss}>
           <X />
         </IconButton>
       ) : null}

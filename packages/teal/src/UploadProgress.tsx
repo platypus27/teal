@@ -2,6 +2,8 @@ import { forwardRef, type HTMLAttributes } from 'react'
 import { File, X } from 'lucide-react'
 import { IconButton } from './Button'
 import { cn } from './cn'
+import { cardClasses } from './content-classes'
+import { trackClasses } from './control-classes'
 
 function defaultFormatSize(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`
@@ -37,13 +39,14 @@ export const UploadProgress = forwardRef<HTMLDivElement, UploadProgressProps>(fu
     <div
       ref={ref}
       className={cn(
-        'teal-u-flex teal-u-items-center teal-u-gap-3 teal-u-rounded-xl teal-u-border teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)] teal-u-bg-surface-container teal-u-px-3 teal-u-py-2.5',
+        cardClasses,
+        'teal-card-sm teal-u-flex teal-u-items-center teal-u-gap-3 teal-u-px-3 teal-u-py-2.5',
         className,
       )}
       {...props}
     >
       <File aria-hidden="true" className="teal-u-size-[var(--teal-icon-md)] teal-u-shrink-0 teal-u-text-on-surface-variant" />
-      <div className="teal-u-grid teal-u-min-w-0 teal-u-flex-1 teal-u-gap-1">
+      <div className="teal-u-grid teal-u-grid-cols-1 teal-u-min-w-0 teal-u-flex-1 teal-u-gap-1">
         <div className="teal-u-flex teal-u-items-baseline teal-u-justify-between teal-u-gap-3">
           <span className="teal-u-truncate teal-u-text-sm teal-u-font-semibold teal-u-text-on-surface">{fileName}</span>
           <span className="teal-u-shrink-0 teal-u-text-xs teal-u-tabular-nums teal-u-text-on-surface-variant">
@@ -57,10 +60,10 @@ export const UploadProgress = forwardRef<HTMLDivElement, UploadProgressProps>(fu
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={Math.round(clamped)}
-          className="teal-u-h-1.5 teal-u-overflow-hidden teal-u-rounded-full teal-u-bg-surface-container-high"
+          className={cn('teal-u-h-1.5 teal-u-overflow-hidden teal-u-rounded-full', trackClasses)}
         >
           <div
-            className="teal-u-h-full teal-u-rounded-full teal-u-bg-primary teal-u-transition-[width] teal-u-duration-[var(--teal-motion-standard)] motion-reduce:teal-u-transition-none"
+            className="teal-fill teal-u-h-full teal-u-rounded-full teal-u-bg-primary teal-u-transition-[width] teal-u-duration-[var(--teal-motion-standard)] motion-reduce:teal-u-transition-none"
             style={{ width: `${clamped}%` }}
           />
         </div>

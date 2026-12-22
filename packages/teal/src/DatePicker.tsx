@@ -12,6 +12,7 @@ import * as PopoverPrimitive from "@radix-ui/react-popover";
 import { Calendar, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button, IconButton } from "./Button";
 import { cn } from "./cn";
+import { popupClasses, popupPlacement } from "./layer-classes";
 import {
 	addDays,
 	addMonths,
@@ -28,6 +29,7 @@ import {
 	useFormSemantics,
 } from "./form-semantics";
 import { Input } from "./Input";
+import { isRtl } from "./is-rtl";
 import { MonthGrid } from "./MonthGrid";
 import { TimePicker } from "./TimePicker";
 
@@ -94,6 +96,14 @@ const monthLongNames = Array.from({ length: 12 }, (_, index) =>
 	monthLongFormatter.format(new Date(2024, index, 1)),
 );
 
+/** The picker sets hours and minutes, so the field leaves out seconds. */
+const dateTimeFormatter = new Intl.DateTimeFormat(undefined, {
+	day: "numeric",
+	month: "numeric",
+	year: "numeric",
+	hour: "numeric",
+	minute: "2-digit",
+});
 const dayFormatter = new Intl.DateTimeFormat(undefined, {
 	month: "short",
 	day: "numeric",
@@ -208,7 +218,7 @@ function MonthModePanel({
 							onFocus={() => onFocusMonth(month)}
 							onClick={() => onSelectMonth(month)}
 							className={cn(
-								"teal-focus-ring teal-u-inline-flex teal-u-h-9 teal-u-items-center teal-u-justify-center teal-u-rounded-xl teal-u-px-3 teal-u-text-sm hover:teal-u-bg-surface-container-high disabled:teal-u-pointer-events-none disabled:teal-u-opacity-40",
+								"teal-focus-ring teal-u-inline-flex teal-u-h-9 teal-u-items-center teal-u-justify-center teal-u-rounded-xl teal-u-px-3 teal-u-text-sm hover:teal-u-bg-primary/10 disabled:teal-u-pointer-events-none disabled:teal-u-opacity-40",
 								!isSelected && "teal-u-text-on-surface",
 								isCurrent &&
 									"teal-u-border teal-u-border-solid teal-u-border-primary",
@@ -295,7 +305,7 @@ function YearModePanel({
 							onFocus={() => onFocusYear(year)}
 							onClick={() => onSelectYear(year)}
 							className={cn(
-								"teal-focus-ring teal-u-inline-flex teal-u-h-9 teal-u-items-center teal-u-justify-center teal-u-rounded-xl teal-u-px-3 teal-u-text-sm hover:teal-u-bg-surface-container-high disabled:teal-u-pointer-events-none disabled:teal-u-opacity-40",
+								"teal-focus-ring teal-u-inline-flex teal-u-h-9 teal-u-items-center teal-u-justify-center teal-u-rounded-xl teal-u-px-3 teal-u-text-sm hover:teal-u-bg-primary/10 disabled:teal-u-pointer-events-none disabled:teal-u-opacity-40",
 								!isSelected && "teal-u-text-on-surface",
 								isCurrent &&
 									"teal-u-border teal-u-border-solid teal-u-border-primary",
@@ -352,7 +362,9 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(
 			value,
 			defaultValue ?? (isRange ? { from: null, to: null } : undefined),
 		);
-		const selectedDate = selected instanceof Date ? selected : undefined;
+		// A date that could not be read counts as no date, because formatting it throws.
+		const selectedDate =
+			selected instanceof Date && !Number.isNaN(selected.getTime()) ? selected : undefined;
 		const rangeValue: DateRange =
 			isRange && selected !== undefined && !(selected instanceof Date)
 				? selected
@@ -532,10 +544,7 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(
 			// focused day the way the grid is actually drawn. The dir attribute is
 			// how RTL is declared in practice; computed direction catches the rest.
 			if (delta === -1 || delta === 1) {
-				const rtl =
-					event.currentTarget.closest('[dir="rtl"]') !== null ||
-					event.currentTarget.ownerDocument?.defaultView?.getComputedStyle(event.currentTarget).direction === "rtl";
-				if (rtl) delta = -delta;
+				if (isRtl(event.currentTarget)) delta = -delta;
 			}
 			event.preventDefault();
 			const next = addDays(focusedDate, delta);
@@ -600,7 +609,7 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(
 			if (selectedDate === undefined) return "";
 			if (mode === "month") return monthYearFormatter.format(selectedDate);
 			if (mode === "year") return String(selectedDate.getFullYear());
-			if (mode === "datetime") return selectedDate.toLocaleString();
+			if (mode === "datetime") return dateTimeFormatter.format(selectedDate);
 			return selectedDate.toLocaleDateString();
 		})();
 
@@ -670,9 +679,9 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(
 						id={calendarId}
 						align="start"
 						side="bottom"
-						sideOffset={6}
+						{...popupPlacement}
 						onOpenAutoFocus={(event) => event.preventDefault()}
-						className="teal-popper-content teal-overlay-surface teal-u-z-[var(--teal-z-popover)] teal-u-border teal-u-bg-surface teal-u-p-3 teal-u-text-on-surface teal-u-outline-none"
+						className={cn(popupClasses, "teal-u-p-3")}
 					>
 						{mode === "month" ? (
 							<MonthModePanel
@@ -699,13 +708,13 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(
 						) : (
 							<>
 								{isRange ? (
-									<div className="teal-u-flex teal-u-gap-1.5 teal-u-pb-2">
+									<div className="teal-u-flex teal-u-flex-wrap teal-u-gap-1.5 teal-u-pb-2">
 										{presets.map((preset) => (
 											<button
 												key={preset.label}
 												type="button"
 												onClick={() => applyPreset(preset.from, preset.to)}
-												className="teal-focus-ring teal-u-rounded-full teal-u-border teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)] teal-u-px-2.5 teal-u-py-1 teal-u-text-xs teal-u-font-semibold teal-u-text-on-surface hover:teal-u-bg-surface-container-high"
+												className="teal-focus-ring teal-u-rounded-full teal-u-border teal-u-border-solid teal-u-border-strong teal-u-bg-control teal-u-px-2.5 teal-u-py-1 teal-u-text-xs teal-u-font-semibold teal-u-text-on-surface hover:teal-u-bg-primary/10"
 											>
 												{preset.label}
 											</button>
@@ -727,7 +736,7 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(
 									/>
 								</div>
 								{mode === "datetime" ? (
-									<div className="teal-u-mt-3 teal-u-flex teal-u-items-end teal-u-gap-2 teal-u-border-0 teal-u-border-t teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)] teal-u-pt-3">
+									<div className="teal-u-mt-3 teal-u-flex teal-u-items-center teal-u-justify-between teal-u-gap-2 teal-u-border-0 teal-u-border-t teal-u-border-solid teal-u-border-on-surface/10 teal-u-pt-3">
 										<TimePicker
 											label="Time"
 											hourCycle={hourCycle}

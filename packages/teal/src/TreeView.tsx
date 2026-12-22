@@ -2,6 +2,7 @@ import { forwardRef, useRef, useState, type KeyboardEvent, type ReactNode } from
 import { useControllableState } from './use-controllable-state'
 import { ChevronRight } from 'lucide-react'
 import { cn } from './cn'
+import { hoverClasses, selectedClasses } from './content-classes'
 
 export interface TreeViewItem {
   /** Nested items rendered inside a `role="group"` when expanded. */
@@ -122,8 +123,8 @@ export const TreeView = forwardRef<HTMLUListElement, TreeViewProps>(function Tre
           tabIndex={item.id === tabbableId ? 0 : -1}
           style={{ paddingInlineStart: `${0.5 + depth * 1.25}rem` }}
           className={cn(
-            'teal-focus-ring teal-u-flex teal-u-w-full teal-u-items-center teal-u-gap-1 teal-u-rounded-lg teal-u-px-2 teal-u-py-1.5 teal-u-text-start teal-u-text-sm teal-u-text-on-surface hover:teal-u-bg-surface-container-high',
-            isSelected && 'teal-u-bg-primary/10 teal-u-font-semibold teal-u-text-primary hover:teal-u-bg-primary/10',
+            'teal-focus-ring teal-u-flex teal-u-w-full teal-u-items-center teal-u-gap-1 teal-u-rounded-lg teal-u-px-2 teal-u-py-1.5 teal-u-text-start teal-u-text-sm',
+            isSelected ? cn('teal-u-font-semibold teal-u-text-primary', selectedClasses) : cn('teal-u-text-on-surface', hoverClasses),
           )}
           onClick={() => {
             setActiveId(item.id)
@@ -133,28 +134,28 @@ export const TreeView = forwardRef<HTMLUListElement, TreeViewProps>(function Tre
           onKeyDown={(event) => handleKeyDown(event, entry)}
         >
           {hasChildren ? (
-            <ChevronRight
+            <span className="teal-flip teal-u-flex teal-u-shrink-0"><ChevronRight
               aria-hidden="true"
               className={cn(
                 'teal-u-size-[var(--teal-icon-sm)] teal-u-shrink-0 teal-u-text-on-surface-variant teal-u-transition-transform teal-u-duration-[var(--teal-motion-fast)] motion-reduce:teal-u-transition-none',
                 isExpanded && 'teal-u-rotate-90',
               )}
-            />
+            /></span>
           ) : (
             <span aria-hidden="true" className="teal-u-size-[var(--teal-icon-sm)] teal-u-shrink-0" />
           )}
-          {item.icon ? <span aria-hidden="true" className="teal-u-flex teal-u-shrink-0">{item.icon}</span> : null}
-          <span className="teal-u-truncate">{item.label}</span>
+          {item.icon ? <span aria-hidden="true" className="teal-u-flex teal-u-shrink-0 [&_svg]:teal-u-size-[var(--teal-icon-sm)]">{item.icon}</span> : null}
+          <span className="teal-u-min-w-0 teal-u-truncate">{item.label}</span>
         </button>
         {isExpanded ? (
-          <ul role="group">{item.children?.map((child) => renderItem(child, depth + 1, item.id))}</ul>
+          <ul role="group" className="teal-u-m-0 teal-u-grid teal-u-grid-cols-1 teal-u-list-none teal-u-gap-0.5 teal-u-p-0">{item.children?.map((child) => renderItem(child, depth + 1, item.id))}</ul>
         ) : null}
       </li>
     )
   }
 
   return (
-    <ul ref={ref} role="tree" aria-label={ariaLabel} className={cn('teal-u-grid teal-u-gap-0.5', className)}>
+    <ul ref={ref} role="tree" aria-label={ariaLabel} className={cn('teal-u-m-0 teal-u-grid teal-u-grid-cols-1 teal-u-list-none teal-u-gap-0.5 teal-u-p-0', className)}>
       {items.map((item) => renderItem(item, 0, undefined))}
     </ul>
   )

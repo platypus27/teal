@@ -120,7 +120,7 @@ export const PinInput = forwardRef<HTMLDivElement, PinInputProps>(function PinIn
           onPaste={(event) => handlePaste(index, event)}
           className={cn(
             fieldVariants(),
-            'teal-u-size-11 teal-u-min-h-11 teal-u-px-0 teal-u-text-center teal-u-text-base teal-u-font-semibold teal-u-tabular-nums',
+            'teal-u-max-w-11 teal-u-min-h-11 teal-u-px-0 teal-u-text-center teal-u-text-base teal-u-font-semibold teal-u-tabular-nums',
           )}
         />
       ))}

@@ -1,6 +1,7 @@
 import { forwardRef, createContext, useContext, type ComponentPropsWithoutRef, type ReactElement, type ReactNode } from 'react'
 import * as TooltipPrimitive from '@radix-ui/react-tooltip'
 import { cn } from './cn'
+import { tooltipClasses } from './layer-classes'
 
 // Marks that a Teal TooltipProvider is an ancestor; Radix requires a provider
 // above every Tooltip.Root and does not expose its own context for detection.
@@ -53,13 +54,12 @@ export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>(function Tooltip
           sideOffset={sideOffset}
           align={align}
           className={cn(
-            'teal-popper-content teal-u-box-border teal-u-z-[var(--teal-z-tooltip)] teal-u-max-w-xs teal-u-rounded-full teal-u-border teal-u-border-solid teal-u-border-inverse-on-surface/15 teal-u-px-2.5 teal-u-py-1.5 teal-u-text-xs teal-u-font-medium teal-u-shadow-overlay motion-reduce:teal-u-transition-none',
-            'teal-u-bg-inverse-surface teal-u-text-inverse-on-surface',
+            tooltipClasses,
+            'teal-popper-content teal-u-z-[var(--teal-z-tooltip)] teal-u-max-w-xs motion-reduce:teal-u-transition-none',
             className,
           )}
         >
           {content}
-          <TooltipPrimitive.Arrow className="teal-u-fill-inverse-surface" />
         </TooltipPrimitive.Content>
       </TooltipPrimitive.Portal>
     </TooltipPrimitive.Root>

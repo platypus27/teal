@@ -2,6 +2,7 @@ import { forwardRef, type ReactNode } from 'react'
 import * as NavigationMenuPrimitive from '@radix-ui/react-navigation-menu'
 import { ChevronDown } from 'lucide-react'
 import { cn } from './cn'
+import { popupClasses } from './layer-classes'
 
 export interface NavigationMenuLinkItem {
   /** Marks the link as the current page; sets aria-current="page". */
@@ -32,7 +33,7 @@ export interface NavigationMenuProps {
 }
 
 const triggerClasses =
-  'teal-focus-ring teal-u-group teal-u-flex teal-u-h-9 teal-u-select-none teal-u-items-center teal-u-gap-1 teal-u-rounded-lg teal-u-px-3 teal-u-text-sm teal-u-font-semibold teal-u-text-on-surface-variant teal-u-outline-none hover:teal-u-bg-surface-container-high hover:teal-u-text-on-surface data-[state=open]:teal-u-bg-surface-container-high data-[state=open]:teal-u-text-on-surface'
+  'teal-focus-ring teal-u-group teal-u-flex teal-u-h-9 teal-u-select-none teal-u-items-center teal-u-gap-1 teal-u-rounded-xl teal-u-px-3 teal-u-text-sm teal-u-font-semibold teal-u-text-on-surface-variant teal-u-outline-none hover:teal-u-bg-on-surface/[0.06] hover:teal-u-text-on-surface data-[state=open]:teal-u-bg-on-surface/[0.06] data-[state=open]:teal-u-text-on-surface'
 
 export const NavigationMenu = forwardRef<HTMLElement, NavigationMenuProps>(function NavigationMenu(
   { className, items, label },
@@ -52,7 +53,7 @@ export const NavigationMenu = forwardRef<HTMLElement, NavigationMenuProps>(funct
                 href={item.href}
                 {...(item.active !== undefined ? { active: item.active } : {})}
                 className={cn(
-                  'teal-focus-ring teal-u-relative teal-u-flex teal-u-h-9 teal-u-select-none teal-u-items-center teal-u-rounded-lg teal-u-px-3 teal-u-text-sm teal-u-font-semibold teal-u-outline-none teal-u-no-underline hover:teal-u-bg-surface-container-high hover:teal-u-text-on-surface',
+                  'teal-focus-ring teal-u-relative teal-u-flex teal-u-h-9 teal-u-select-none teal-u-items-center teal-u-rounded-xl teal-u-px-3 teal-u-text-sm teal-u-font-semibold teal-u-outline-none teal-u-no-underline hover:teal-u-bg-on-surface/[0.06] hover:teal-u-text-on-surface',
                   item.active ? 'teal-u-text-on-surface' : 'teal-u-text-on-surface-variant',
                 )}
               >
@@ -82,7 +83,7 @@ export const NavigationMenu = forwardRef<HTMLElement, NavigationMenuProps>(funct
         )}
       </NavigationMenuPrimitive.List>
       <div className="teal-u-absolute teal-u-start-0 teal-u-top-full teal-u-flex teal-u-pt-1">
-        <NavigationMenuPrimitive.Viewport className="teal-popper-content teal-overlay-surface teal-u-relative teal-u-z-[var(--teal-z-popover)] teal-u-border teal-u-bg-surface teal-u-text-on-surface teal-u-outline-none motion-reduce:teal-u-animate-none" />
+        <NavigationMenuPrimitive.Viewport className={cn(popupClasses, 'teal-u-relative')} />
       </div>
     </NavigationMenuPrimitive.Root>
   )

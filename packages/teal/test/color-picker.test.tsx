@@ -18,6 +18,9 @@ describe('ColorPicker', () => {
 
     expect(await screen.findByRole('button', { name: 'Teal' })).toHaveAttribute('aria-pressed', 'true')
     expect(screen.getByRole('button', { name: 'Red' })).toHaveAttribute('aria-pressed', 'false')
+    // A check, not a ring: the ring already means keyboard focus.
+    expect(screen.getByRole('button', { name: 'Teal' }).querySelector('svg')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Red' }).querySelector('svg')).toBeNull()
     expect(screen.getByRole('textbox', { name: 'Hex color' })).toHaveValue('#006a6c')
   })
 

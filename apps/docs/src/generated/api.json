@@ -644,7 +644,7 @@
     ]
   },
   {
-    "description": "An overlapping stack of avatars with a `+N` overflow bubble. The group\nexposes the full name list as its accessible label.",
+    "description": "",
     "displayName": "AvatarGroup",
     "props": [
       {
@@ -1143,6 +1143,13 @@
         "name": "cellGap",
         "required": false,
         "type": "number"
+      },
+      {
+        "defaultValue": "['Less', 'More']",
+        "description": "Words at the two ends of the scale under the calendar.",
+        "name": "legendLabels",
+        "required": false,
+        "type": "[string, string]"
       }
     ]
   },
@@ -2683,7 +2690,7 @@
     ]
   },
   {
-    "description": "The assembled ecosystem chrome shared by every Kryv product: the\nEcosystemRail on the left (icon rail on desktop, a voxel-shadow drawer on\nmobile), an optional top bar slot, and the main content region. It is\npurely presentational — callers supply hrefs, entitlements, and session\nactions; nothing here routes or authenticates.",
+    "description": "The assembled ecosystem chrome shared by every Kryv product: the\nEcosystemRail on the left (icon rail on desktop, a drawer on\nmobile), an optional top bar slot, and the main content region. It is\npurely presentational — callers supply hrefs, entitlements, and session\nactions; nothing here routes or authenticates.",
     "displayName": "EcosystemShell",
     "props": [
       {
@@ -6357,6 +6364,13 @@
         "name": "rings",
         "required": false,
         "type": "number"
+      },
+      {
+        "defaultValue": "series.length > 1",
+        "description": "Names each series under the chart. On by default when there is more than one.",
+        "name": "showLegend",
+        "required": false,
+        "type": "boolean"
       }
     ]
   },
@@ -6705,6 +6719,13 @@
         "name": "sizeEncoding",
         "required": false,
         "type": "boolean"
+      },
+      {
+        "defaultValue": "series.length > 1",
+        "description": "Names each series under the chart. On by default when there is more than one.",
+        "name": "showLegend",
+        "required": false,
+        "type": "boolean"
       }
     ]
   },
@@ -6912,7 +6933,7 @@
       },
       {
         "defaultValue": "",
-        "description": "Save/discard/dirty-hint row rendered below the content behind a dashed divider.",
+        "description": "Save/discard/dirty-hint row rendered below the content under a divider.",
         "name": "saveBar",
         "required": false,
         "type": "ReactNode"
@@ -7078,7 +7099,7 @@
     "props": [
       {
         "defaultValue": "",
-        "description": "Uppercase heading shown above the items. Hidden while the sidebar is collapsed or, in rail mode, until the rail expands.",
+        "description": "Heading shown above the items. Hidden while the sidebar is collapsed or, in rail mode, until the rail expands.",
         "name": "label",
         "required": false,
         "type": "string"
@@ -8708,6 +8729,112 @@
     "props": []
   },
   {
+    "description": "The marker of a series: circle, square, diamond, triangle or cross, all about the same size to the eye.",
+    "displayName": "SeriesMarker",
+    "props": [
+      {
+        "defaultValue": "",
+        "description": "",
+        "name": "index",
+        "required": true,
+        "type": "number"
+      },
+      {
+        "defaultValue": "",
+        "description": "",
+        "name": "r",
+        "required": true,
+        "type": "number"
+      },
+      {
+        "defaultValue": "",
+        "description": "",
+        "name": "x",
+        "required": true,
+        "type": "number"
+      },
+      {
+        "defaultValue": "",
+        "description": "",
+        "name": "y",
+        "required": true,
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "description": "Legend key of a line or point series: its marker on a piece of its line.",
+    "displayName": "LineKey",
+    "props": [
+      {
+        "defaultValue": "",
+        "description": "",
+        "name": "color",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "defaultValue": "",
+        "description": "",
+        "name": "dash",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "defaultValue": "",
+        "description": "",
+        "name": "index",
+        "required": true,
+        "type": "number"
+      },
+      {
+        "defaultValue": "true",
+        "description": "",
+        "name": "line",
+        "required": false,
+        "type": "boolean"
+      }
+    ]
+  },
+  {
+    "description": "Legend key of a filled series: a tile of its colour and texture.",
+    "displayName": "FillKey",
+    "props": [
+      {
+        "defaultValue": "",
+        "description": "",
+        "name": "color",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "defaultValue": "",
+        "description": "",
+        "name": "texture",
+        "required": true,
+        "type": "string | undefined"
+      }
+    ]
+  },
+  {
+    "description": "Lets a grid that cannot get narrower scroll by itself, also with the keyboard, so the page never does.",
+    "displayName": "ChartScroll",
+    "props": [
+      {
+        "defaultValue": "",
+        "description": "",
+        "name": "label",
+        "required": true,
+        "type": "string | undefined"
+      }
+    ]
+  },
+  {
+    "description": "Natural width of a chart that redraws itself to fit. ChartContainer reads it.",
+    "displayName": "NaturalWidthContext",
+    "props": []
+  },
+  {
     "description": "",
     "displayName": "FieldScaffolding",
     "props": [
@@ -8756,7 +8883,7 @@
     ]
   },
   {
-    "description": "Shared item list for Menu (dropdown and context modes) and Menubar.",
+    "description": "Shared item list for Menu (dropdown and context modes), Menubar and AccountMenu.",
     "displayName": "MenuItems",
     "props": [
       {

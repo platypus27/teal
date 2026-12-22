@@ -1,6 +1,7 @@
 import { forwardRef, useState, type HTMLAttributes } from 'react'
 import { ChevronRight, Copy } from 'lucide-react'
 import { cn } from './cn'
+import { hoverClasses, wellClasses } from './content-classes'
 
 export interface JsonViewerProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
   /** Shows a copy-path button on each row (revealed on hover). */
@@ -69,7 +70,7 @@ function JsonNode({ copyable, defaultExpandedDepth, depth, name, path, value }: 
           aria-expanded={expanded}
           aria-label={`Toggle ${name}`}
           onClick={() => setExpanded((value) => !value)}
-          className="teal-focus-ring teal-u-inline-flex teal-u-size-6 teal-u-shrink-0 teal-u-items-center teal-u-justify-center teal-u-rounded-sm teal-u-text-on-surface-variant hover:teal-u-bg-surface-container-high"
+          className={cn('teal-focus-ring teal-u-inline-flex teal-u-size-6 teal-u-shrink-0 teal-u-items-center teal-u-justify-center teal-u-rounded-sm teal-u-text-on-surface-variant', hoverClasses)}
         >
           <ChevronRight aria-hidden="true" className={cn('teal-u-size-3.5 teal-u-transition-transform', expanded && 'teal-u-rotate-90')} />
         </button>
@@ -108,7 +109,7 @@ function CopyPathButton({ path }: { path: string }) {
       onClick={() => {
         void navigator.clipboard?.writeText(path)
       }}
-      className="teal-focus-ring teal-u-inline-flex teal-u-size-5 teal-u-items-center teal-u-justify-center teal-u-rounded-sm teal-u-text-on-surface-variant teal-u-opacity-0 hover:teal-u-bg-surface-container-high focus:teal-u-opacity-100 group-hover:teal-u-opacity-100"
+      className={cn('teal-focus-ring teal-u-inline-flex teal-u-size-6 teal-u-shrink-0 teal-u-items-center teal-u-justify-center teal-u-rounded-sm teal-u-text-on-surface-variant teal-u-opacity-0 focus:teal-u-opacity-100 group-hover:teal-u-opacity-100', hoverClasses)}
     >
       <Copy aria-hidden="true" className="teal-u-size-3" />
     </button>
@@ -123,8 +124,11 @@ export const JsonViewer = forwardRef<HTMLDivElement, JsonViewerProps>(function J
     <div
       ref={ref}
       aria-label={label}
+      // Code reads from left to right in every language.
+      dir="ltr"
       className={cn(
-        'teal-u-overflow-auto teal-u-rounded-lg teal-u-border teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)] teal-u-bg-surface-container-lowest teal-u-p-3 teal-u-font-mono teal-u-text-sm',
+        wellClasses,
+        'teal-u-overflow-auto teal-u-p-3 teal-u-font-mono teal-u-text-sm',
         className,
       )}
       {...props}

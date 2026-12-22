@@ -29,6 +29,7 @@ describe('SkipLink', () => {
 
     await user.tab()
     expect(screen.getByRole('link', { name: 'Skip to content' })).toHaveFocus()
+    expect(screen.getByRole('link', { name: 'Skip to content' })).toHaveClass('teal-focus-ring')
   })
 
   it('supports a custom href and label', () => {

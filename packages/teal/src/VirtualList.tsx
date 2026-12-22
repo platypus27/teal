@@ -59,7 +59,7 @@ function VirtualListRender<Item>(
       tabIndex={0}
       onScroll={handleScroll}
       style={{ height, ...style } as CSSProperties}
-      className={cn('teal-focus-ring teal-u-overflow-y-auto teal-u-rounded-lg', className)}
+      className={cn('teal-focus-ring teal-u-overflow-y-auto teal-u-rounded-xl', className)}
       {...props}
     >
       <div style={{ height: items.length * itemHeight, position: 'relative' }}>

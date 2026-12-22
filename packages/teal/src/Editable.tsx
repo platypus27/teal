@@ -89,7 +89,7 @@ export const Editable = forwardRef<HTMLDivElement, EditableProps>(function Edita
             disabled={disabled}
             onClick={startEdit}
             className={cn(
-              'teal-focus-ring teal-u-inline-flex teal-u-items-center teal-u-rounded-lg teal-u-px-2 teal-u-py-1.5 teal-u-text-sm teal-u-text-on-surface hover:teal-u-bg-surface-container-high disabled:teal-u-cursor-not-allowed disabled:teal-u-opacity-55',
+              'teal-focus-ring teal-u-inline-flex teal-u-items-center teal-u-rounded-lg teal-u-px-2 teal-u-py-1.5 teal-u-text-sm teal-u-text-on-surface hover:teal-u-bg-on-surface/[0.06] disabled:teal-u-cursor-not-allowed disabled:teal-u-opacity-55',
               committed === '' && 'teal-u-text-on-surface-variant',
             )}
           >

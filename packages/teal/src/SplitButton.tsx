@@ -30,8 +30,10 @@ export const SplitButton = forwardRef<HTMLDivElement, SplitButtonProps>(function
   { className, disabled = false, items, label, menuLabel = 'More actions', onClick, size, variant = 'primary' },
   ref,
 ) {
+  const outlined = variant === 'secondary'
+
   return (
-    <div ref={ref} className={cn('teal-u-inline-flex -teal-u-space-x-px', className)}>
+    <div ref={ref} className={cn('teal-u-inline-flex', outlined && '-teal-u-space-x-px', className)}>
       <Button
         variant={variant}
         {...(size !== undefined ? { size } : {})}
@@ -51,7 +53,10 @@ export const SplitButton = forwardRef<HTMLDivElement, SplitButtonProps>(function
             {...(size !== undefined ? { size } : {})}
             disabled={disabled}
             aria-label={menuLabel}
-            className="teal-u-rounded-s-none teal-u-px-2.5"
+            className={cn(
+              'teal-u-rounded-s-none teal-u-px-2.5',
+              !outlined && 'teal-u-border-0 teal-u-border-s teal-u-border-solid teal-u-border-surface/30',
+            )}
           >
             <ChevronDown aria-hidden="true" className="teal-u-size-[var(--teal-icon-sm)]" />
           </Button>

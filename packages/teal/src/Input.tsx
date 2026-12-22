@@ -17,12 +17,12 @@ import { FieldScaffolding } from './field-scaffolding'
 import { hasFormContent, isAriaTrue, mergeDescriptionIds, useFormSemantics } from './form-semantics'
 
 const fieldVariants = cva(
-  'teal-focus-ring teal-u-box-border teal-u-w-full teal-u-rounded-xl teal-u-border teal-u-border-solid teal-u-border-[color:var(--teal-border-strong)] teal-u-bg-surface teal-u-text-on-surface placeholder:teal-u-text-on-surface-variant hover:teal-u-border-outline focus-visible:teal-u-border-primary disabled:teal-u-cursor-not-allowed disabled:teal-u-bg-surface-container-high disabled:teal-u-opacity-55 aria-[invalid=true]:teal-u-border-error aria-[invalid=true]:teal-u-shadow-[0_0_0_3px_color-mix(in_srgb,var(--teal-color-error)_20%,transparent)]',
+  'teal-focus-ring teal-u-box-border teal-u-w-full teal-u-rounded-xl teal-u-border teal-u-border-solid teal-u-border-strong teal-u-bg-field teal-u-text-on-surface placeholder:teal-u-text-on-surface-variant hover:teal-u-border-primary focus-visible:teal-u-border-primary disabled:teal-u-cursor-not-allowed disabled:teal-u-bg-surface-container-high disabled:teal-u-opacity-55 aria-[invalid=true]:teal-u-border-error aria-[invalid=true]:teal-u-shadow-invalid',
   {
     variants: {
       size: {
-        sm: 'teal-u-min-h-8 teal-u-px-3 teal-u-py-1.5 teal-u-text-xs',
-        md: 'teal-u-min-h-10 teal-u-px-4 teal-u-py-2.5 teal-u-text-sm',
+        sm: 'teal-u-min-h-8 teal-u-px-2.5 teal-u-py-1.5 teal-u-text-xs',
+        md: 'teal-u-min-h-10 teal-u-px-3 teal-u-py-2.5 teal-u-text-sm',
         lg: 'teal-u-min-h-12 teal-u-px-4 teal-u-py-3 teal-u-text-base',
       },
     },

@@ -72,7 +72,7 @@ export const Popconfirm = forwardRef<HTMLDivElement, PopconfirmProps>(function P
       onOpenChange={setOpen}
       label={title}
       trigger={trigger}
-      className={cn('teal-u-w-72', className)}
+      className={cn('teal-u-max-w-72', className)}
     >
       <div className="teal-u-flex teal-u-gap-2.5">
         <CircleAlert

@@ -1,6 +1,7 @@
 import { CircleCheck, CircleX, FileQuestion, Inbox, Info, Lock, ServerCrash, TriangleAlert } from 'lucide-react'
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react'
 import { cn } from './cn'
+import { cardClasses } from './content-classes'
 
 export type EmptyStateStatus = 'success' | 'error' | 'warning' | 'info' | '404' | '403' | '500'
 
@@ -49,7 +50,8 @@ export const EmptyState = forwardRef<HTMLDivElement, EmptyStateProps>(function E
     <div
       ref={ref}
       className={cn(
-        'teal-raised-surface teal-u-flex teal-u-flex-col teal-u-items-center teal-u-justify-center teal-u-border teal-u-border-dashed teal-u-bg-surface-container teal-u-p-10 teal-u-text-center teal-u-shadow-none',
+        cardClasses,
+        'teal-u-flex teal-u-flex-col teal-u-items-center teal-u-justify-center teal-u-px-5 teal-u-py-10 teal-u-text-center teal-u-shadow-none',
         className,
       )}
       {...props}
@@ -57,14 +59,14 @@ export const EmptyState = forwardRef<HTMLDivElement, EmptyStateProps>(function E
       <div
         aria-hidden="true"
         className={cn(
-          'teal-u-flex teal-u-size-12 teal-u-items-center teal-u-justify-center teal-u-rounded-full teal-u-bg-surface-container-high [&_svg]:teal-u-size-[var(--teal-icon-lg)]',
+          'teal-u-flex teal-u-size-12 teal-u-items-center teal-u-justify-center teal-u-rounded-full teal-u-bg-on-surface/[0.06] [&_svg]:teal-u-size-[var(--teal-icon-lg)]',
           status ? statusIconClasses[status] : 'teal-u-text-on-surface-variant',
         )}
       >
         {icon ?? (status ? <StatusIcon className={statusIconClasses[status]} /> : <StatusIcon />)}
       </div>
-      <TitleTag className="teal-u-mt-4 teal-u-font-headline teal-u-text-lg teal-u-font-bold teal-u-text-on-surface">{title}</TitleTag>
-      {description ? <p className="teal-u-mt-1 teal-u-max-w-sm teal-u-text-sm teal-u-leading-relaxed teal-u-text-on-surface-variant">{description}</p> : null}
+      <TitleTag className="teal-u-m-0 teal-u-mt-4 teal-u-font-headline teal-u-text-lg teal-u-font-bold teal-u-text-on-surface">{title}</TitleTag>
+      {description ? <p className="teal-u-m-0 teal-u-mt-1 teal-u-max-w-sm teal-u-text-sm teal-u-leading-relaxed teal-u-text-on-surface-variant">{description}</p> : null}
       {action ? <div className="teal-u-mt-5">{action}</div> : null}
     </div>
   )

@@ -1,5 +1,6 @@
 import { forwardRef, type HTMLAttributes } from 'react'
 import { ChartAxis, ChartContainer, ChartGrid, ChartLegend, chartColorAt, niceTicks } from './ChartContainer'
+import { axisRoom, chartText, coverTicks, FillKey, fitText, NaturalWidthContext, spreadTicks, useFittedWidth, useSeriesTextures } from './chart-marks'
 
 export interface BarChartSeries {
   /** Bar color; defaults to the chart palette. */
@@ -33,7 +34,6 @@ export interface BarChartProps extends Omit<HTMLAttributes<HTMLDivElement>, 'chi
   width?: number
 }
 
-const padding = { top: 16, right: 16, bottom: 28, left: 44 }
 const barGap = 2
 
 export const BarChart = forwardRef<HTMLDivElement, BarChartProps>(function BarChart(
@@ -48,20 +48,26 @@ export const BarChart = forwardRef<HTMLDivElement, BarChartProps>(function BarCh
     showGrid = true,
     showLegend = true,
     showValues = false,
-    width = 560,
+    width: naturalWidth = 560,
     ...props
   },
   ref,
 ) {
-  const plotWidth = width - padding.left - padding.right
-  const plotHeight = height - padding.top - padding.bottom
+  const [width, fitRef] = useFittedWidth(naturalWidth, ref)
+  const { patterns, textureAt } = useSeriesTextures(series.length)
 
   const allValues = series.flatMap((entry) => entry.data)
   const rawMin = Math.min(0, ...allValues)
   const rawMax = Math.max(0, ...allValues)
-  const valueTicks = niceTicks(rawMin, rawMax === rawMin ? rawMax + 1 : rawMax)
+  const valueTicks = coverTicks(niceTicks(rawMin, rawMax === rawMin ? rawMax + 1 : rawMax), rawMin, rawMax)
   const valueMin = valueTicks[0] ?? 0
   const valueMax = valueTicks[valueTicks.length - 1] ?? 1
+
+  const padding = { top: 16, right: 16, bottom: 28, left: axisRoom(orientation === 'vertical' ? valueTicks.map(String) : labels, width) }
+  // Room for the value printed after the longest horizontal bar.
+  if (showValues && orientation === 'horizontal') padding.right = 36
+  const plotWidth = width - padding.left - padding.right
+  const plotHeight = height - padding.top - padding.bottom
 
   function colorAt(seriesIndex: number) {
     return series[seriesIndex]?.color ?? chartColorAt(seriesIndex)
@@ -100,21 +106,23 @@ export const BarChart = forwardRef<HTMLDivElement, BarChartProps>(function BarCh
   const valueAxisTicks = valueTicks.map((tick) => ({ position: valueAt(tick), label: String(tick) }))
   const categoryAxisTicks = labels.map((category, index) => ({
     position: (orientation === 'vertical' ? padding.left : padding.top) + index * bandSize + bandSize / 2,
-    label: category,
+    label: orientation === 'vertical' ? category : fitText(category, padding.left - 14),
   }))
 
   return (
+    <NaturalWidthContext.Provider value={naturalWidth}>
     <ChartContainer
-      ref={ref}
+      ref={fitRef}
       label={label}
       width={width}
       height={height}
       columns={columns}
       data={rows}
-      legend={showLegend ? <ChartLegend items={series.map((entry, index) => ({ name: entry.name, color: colorAt(index) }))} /> : undefined}
+      legend={showLegend ? <ChartLegend items={series.map((entry, index) => ({ name: entry.name, color: colorAt(index), mark: <FillKey color={colorAt(index)} texture={textureAt(index)} /> }))} /> : undefined}
       className={className}
       {...props}
     >
+      {patterns}
       {showGrid ? (
         orientation === 'vertical' ? (
           <ChartGrid positions={valueTicks.map(valueAt)} start={padding.left} end={width - padding.right} />
@@ -142,7 +150,7 @@ export const BarChart = forwardRef<HTMLDivElement, BarChartProps>(function BarCh
               offset={height - padding.bottom}
               start={padding.left}
               end={width - padding.right}
-              ticks={categoryAxisTicks}
+              ticks={spreadTicks(categoryAxisTicks, bandSize)}
             />
           </>
         ) : (
@@ -152,7 +160,7 @@ export const BarChart = forwardRef<HTMLDivElement, BarChartProps>(function BarCh
               offset={height - padding.bottom}
               start={padding.left}
               end={width - padding.right}
-              ticks={valueAxisTicks}
+              ticks={spreadTicks(valueAxisTicks, plotWidth / valueAxisTicks.length)}
             />
             <ChartAxis
               orientation="y"
@@ -186,21 +194,28 @@ export const BarChart = forwardRef<HTMLDivElement, BarChartProps>(function BarCh
                 y={bar.y}
                 width={bar.width}
                 height={bar.height}
-                rx={2}
+                rx={Math.min(5, barThickness / 4)}
                 fill={colorAt(seriesIndex)}
                 role="img"
                 aria-label={`${entry.name}, ${category}: ${value}`}
               >
                 <title>{`${entry.name}, ${category}: ${value}`}</title>
               </rect>
+              {textureAt(seriesIndex) ? (
+                <path
+                  aria-hidden="true"
+                  d={`M${bar.x},${bar.y}h${bar.width}v${bar.height}h${-bar.width}Z`}
+                  fill={textureAt(seriesIndex)}
+                  className="teal-u-pointer-events-none"
+                />
+              ) : null}
               {showValues ? (
                 <text
                   x={valueLabel.x}
                   y={valueLabel.y}
                   textAnchor={valueLabel.textAnchor}
                   dominantBaseline={orientation === 'horizontal' ? 'central' : undefined}
-                  fontSize={10}
-                  fill="var(--teal-color-on-surface-variant)"
+                  {...chartText}
                   aria-hidden="true"
                 >
                   {value}
@@ -211,5 +226,6 @@ export const BarChart = forwardRef<HTMLDivElement, BarChartProps>(function BarCh
         }),
       )}
     </ChartContainer>
+    </NaturalWidthContext.Provider>
   )
 })

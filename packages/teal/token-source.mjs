@@ -89,26 +89,124 @@ export const palettes = {
   },
 }
 
+// Light shadows are tinted with the ink token so they follow the palette.
+const ink = (percent) => `color-mix(in srgb, var(--teal-color-on-surface) ${percent}%, transparent)`
+
 export const sharedTokens = {
   '--teal-font-body': "'Manrope', ui-sans-serif, system-ui, sans-serif",
   '--teal-font-headline': "'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif",
-  /* Radius scale (10/14/20/28px): controls use the control radius (0.875rem);
-     panels and cards use the larger surface radius; nested items inside
-     padded containers use the concentric nested radius (0.625rem); pill is
-     reserved for icon-only controls (IconButton and friends), tags, and
-     avatars. */
-  '--teal-radius-control': '0.875rem',
-  '--teal-radius-surface': '1.25rem',
+  /* Radius scale (ADR-0015): 11px controls, 18px cards, 22px dialogs. The
+     other two follow their neighbour so corners stay concentric: nested is a
+     control radius inside 4px of padding, overlay is a control radius plus the
+     5px a menu pads its items by. Pill is reserved for icon-only controls,
+     tags, and avatars. */
+  '--teal-radius-control': '0.6875rem',
+  '--teal-radius-surface': '1.125rem',
   '--teal-radius-nested': 'calc(var(--teal-radius-control) - 0.25rem)',
-  '--teal-radius-xl': '1.75rem',
+  '--teal-radius-overlay': 'calc(var(--teal-radius-control) + 0.3125rem)',
+  '--teal-radius-xl': '1.375rem',
   '--teal-radius-pill': '9999px',
   '--teal-border-subtle': 'color-mix(in srgb, var(--teal-color-outline-variant) 55%, transparent)',
   '--teal-border-strong': 'var(--teal-color-outline)',
-  /* Flush focus ring: no gap between the control border and the highlight. */
-  '--teal-focus-ring': '0 0 0 2px var(--teal-color-primary)',
-  '--teal-shadow-raised': '0 1px 2px rgb(0 0 0 / 0.04), 0 10px 28px -18px rgb(0 0 0 / 0.22)',
+  /* Two-tone focus ring: a solid gap, then the primary ring. The gap keeps the
+     ring at 3:1 on any backdrop, including a primary button and voxel art.
+     Items inside a clipping list use the inset form. */
+  '--teal-focus-gap': {
+    light: 'var(--teal-color-surface-container-lowest)',
+    dark: 'var(--teal-color-background)',
+  },
+  '--teal-focus-ring': '0 0 0 2px var(--teal-focus-gap), 0 0 0 4px var(--teal-color-primary)',
+  '--teal-focus-ring-inset': 'inset 0 0 0 2px var(--teal-color-primary)',
+  /* Solid content surfaces. Light cards are the brightest tone; dark cards are
+     a lighter tone than the page, with a faint edge because shadows barely
+     read there. The dark page stays a visible green rather than near black.
+     Fields are wells, so they sit below the card. */
+  '--teal-surface-page': {
+    light: 'var(--teal-color-background)',
+    dark: 'var(--teal-color-surface)',
+  },
+  '--teal-surface-card': {
+    light: 'var(--teal-color-surface-container-lowest)',
+    dark: 'var(--teal-color-surface-container-high)',
+  },
+  '--teal-surface-field': {
+    light: 'var(--teal-color-surface-container-low)',
+    dark: 'var(--teal-color-surface-container-lowest)',
+  },
+  '--teal-surface-control': {
+    light: 'var(--teal-color-surface-container-lowest)',
+    dark: 'var(--teal-color-surface-container-highest)',
+  },
+  '--teal-surface-thumb': {
+    light: 'var(--teal-color-surface-container-lowest)',
+    dark: 'var(--teal-color-surface-bright)',
+  },
+  '--teal-surface-edge': { light: 'transparent', dark: 'rgb(255 255 255 / 0.05)' },
+  /* Depth levels (ADR-0015): 1 rests on the page (cards), 2 is a control or a
+     docked bar, 3 floats (menus, rails, toasts), 4 is modal (dialogs). */
+  '--teal-shade-soft': { light: ink(6), dark: 'rgb(0 0 0 / 0.3)' },
+  '--teal-shade-mid': { light: ink(16), dark: 'rgb(0 0 0 / 0.5)' },
+  '--teal-shade-deep': { light: ink(30), dark: 'rgb(0 0 0 / 0.55)' },
+  /* The hairline around a floating layer. By night glass has its own edge, and a
+     black rim outside it would look like a bevel. */
+  '--teal-shade-rim': { light: ink(6), dark: 'transparent' },
+  '--teal-depth-1': '0 1px 2px var(--teal-shade-soft), 0 10px 26px -10px var(--teal-shade-mid)',
+  '--teal-depth-2': '0 1px 2px var(--teal-shade-mid), 0 2px 6px var(--teal-shade-soft)',
+  '--teal-depth-3':
+    '0 0 0 1px var(--teal-shade-rim), 0 4px 12px var(--teal-shade-soft), 0 18px 40px -14px var(--teal-shade-deep)',
+  '--teal-depth-4':
+    '0 0 0 1px var(--teal-shade-rim), 0 8px 20px var(--teal-shade-soft), 0 32px 72px -16px var(--teal-shade-deep)',
+  '--teal-shadow-raised': 'var(--teal-depth-1)',
   '--teal-shadow-card': 'var(--teal-shadow-raised)',
-  '--teal-shadow-overlay': '0 2px 6px rgb(0 0 0 / 0.1), 0 20px 56px -20px rgb(0 0 0 / 0.38)',
+  '--teal-shadow-overlay': 'var(--teal-depth-3)',
+  /* Glass (ADR-0015): one material in two strengths. Clear is for panels, bars,
+     rails and toasts; thick is for menus and dialogs, which hold dense text.
+     The numbers are measured, not chosen: apps/docs/tests/surfaces.spec.js
+     fails if text on glass drops under WCAG AA, if light glass leaves
+     the neutral range over sand or haze, or if glass stops showing what is behind it. */
+  '--teal-glass-solid': {
+    light: 'var(--teal-surface-card)',
+    dark: 'var(--teal-color-surface-container)',
+  },
+  /* By day the tint is white with a trace of grey: neutral, and just under pure
+     white so a panel reads as glass beside a solid card. */
+  '--teal-glass-tint': {
+    light: 'color-mix(in srgb, var(--teal-color-outline-variant) 16%, var(--teal-color-surface-container-lowest))',
+    dark: 'var(--teal-glass-solid)',
+  },
+  '--teal-glass-clear': { light: '62%', dark: '60%' },
+  '--teal-glass-thick': { light: '70%', dark: '66%' },
+  /* Muted text on glass is close to full ink, so the tint can stay clear. */
+  '--teal-glass-muted': {
+    light: 'color-mix(in srgb, var(--teal-color-on-surface) 78%, var(--teal-color-outline))',
+    dark: 'color-mix(in srgb, var(--teal-color-on-surface) 86%, var(--teal-color-outline))',
+  },
+  '--teal-glass-blur': '12px',
+  /* Low by day, so sand cannot turn a panel yellow. */
+  '--teal-glass-saturation': { light: '0.1', dark: '1.3' },
+  /* Moves the backdrop away from the ink, so more of it can show. Bars and
+     thick layers sit over pale content, which extra brightness would bleach. */
+  '--teal-glass-brightness': { light: '1.5', dark: '0.76' },
+  '--teal-glass-brightness-content': { light: '1.05', dark: '0.76' },
+  /* A modal sees the page through the scrim. By day this gives back the light the
+     scrim takes, so a dialog is as white as a menu. */
+  '--teal-glass-brightness-modal': { light: '1.5', dark: '0.76' },
+  /* One even hairline, with no lit top edge or gradient: the glass is matte. */
+  '--teal-glass-edge': { light: 'rgb(255 255 255 / 0.7)', dark: 'rgb(255 255 255 / 0.12)' },
+  /* A tooltip is dark glass on a light page. By night a pale one would glare,
+     so it is the same smoked glass as a menu. */
+  '--teal-glass-inverse': { light: 'var(--teal-color-inverse-surface)', dark: 'var(--teal-glass-solid)' },
+  '--teal-glass-inverse-ink': {
+    light: 'var(--teal-color-inverse-on-surface)',
+    dark: 'var(--teal-color-on-surface)',
+  },
+  '--teal-glass-inverse-edge': { light: 'transparent', dark: 'var(--teal-glass-edge)' },
+  /* The lit edge and coloured glow of a filled button. By night both read as shine. */
+  '--teal-action-edge': { light: 'rgb(255 255 255 / 0.16)', dark: 'transparent' },
+  '--teal-action-glow': { light: '50%', dark: '0%' },
+  '--teal-scrim': { light: 'rgb(12 28 24 / 0.32)', dark: 'rgb(0 0 0 / 0.44)' },
+  /* Behind a photo the page should fall away, by day and by night. */
+  '--teal-scrim-media': 'rgb(0 0 0 / 0.84)',
   /* Voxel bevel: inset top highlight plus a deep ambient drop. Theme-aware
      (light value in :root, dark value in html.dark). */
   '--teal-shadow-voxel': {
@@ -155,13 +253,33 @@ export const documentationColors = [
 export const documentationVisualTokens = [
   { name: 'Control radius', token: '--teal-radius-control' },
   { name: 'Surface radius', token: '--teal-radius-surface' },
-  { name: 'Extra-large radius', token: '--teal-radius-xl' },
+  { name: 'Overlay radius', token: '--teal-radius-overlay' },
+  { name: 'Dialog radius', token: '--teal-radius-xl' },
   { name: 'Pill radius', token: '--teal-radius-pill' },
   { name: 'Subtle border', token: '--teal-border-subtle' },
   { name: 'Strong border', token: '--teal-border-strong' },
   { name: 'Focus ring', token: '--teal-focus-ring' },
   { name: 'Raised elevation', token: '--teal-shadow-raised' },
   { name: 'Overlay elevation', token: '--teal-shadow-overlay' },
+  { name: 'Depth 1, resting', token: '--teal-depth-1' },
+  { name: 'Depth 2, control', token: '--teal-depth-2' },
+  { name: 'Depth 3, floating', token: '--teal-depth-3' },
+  { name: 'Depth 4, modal', token: '--teal-depth-4' },
+  { name: 'Card surface', token: '--teal-surface-card' },
+  { name: 'Field surface', token: '--teal-surface-field' },
+  { name: 'Glass tint', token: '--teal-glass-tint' },
+  { name: 'Glass strength, clear', token: '--teal-glass-clear' },
+  { name: 'Glass strength, thick', token: '--teal-glass-thick' },
+  { name: 'Glass muted ink', token: '--teal-glass-muted' },
+  { name: 'Glass solid fallback', token: '--teal-glass-solid' },
+  { name: 'Glass blur', token: '--teal-glass-blur' },
+  { name: 'Glass saturation', token: '--teal-glass-saturation' },
+  { name: 'Glass brightness', token: '--teal-glass-brightness' },
+  { name: 'Glass brightness over content', token: '--teal-glass-brightness-content' },
+  { name: 'Glass brightness over a scrim', token: '--teal-glass-brightness-modal' },
+  { name: 'Glass edge', token: '--teal-glass-edge' },
+  { name: 'Dialog scrim', token: '--teal-scrim' },
+  { name: 'Photo scrim', token: '--teal-scrim-media' },
   { name: 'Voxel bevel', token: '--teal-shadow-voxel' },
   { name: 'Extra-small icon', token: '--teal-icon-xs' },
   { name: 'Small icon', token: '--teal-icon-sm' },

@@ -2,6 +2,7 @@ import { forwardRef } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { IconButton } from './Button'
 import { cn } from './cn'
+import { hoverClasses } from './content-classes'
 
 export interface PaginationProps {
   className?: string
@@ -35,19 +36,19 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagi
   const safePageCount = Math.max(1, pageCount)
   const currentPage = Math.min(Math.max(1, page), safePageCount)
   return (
-    <nav ref={ref} aria-label={label} className={cn('teal-u-flex teal-u-flex-wrap teal-u-items-center teal-u-justify-center teal-u-gap-1', className)}>
+    <nav ref={ref} aria-label={label} className={cn('teal-u-flex teal-u-flex-wrap teal-u-items-center teal-u-justify-center teal-u-gap-0.5', className)}>
       <IconButton
         label="Previous page"
         size="sm"
         disabled={currentPage <= 1}
         onClick={() => onPageChange(currentPage - 1)}
       >
-        <ChevronLeft />
+        <ChevronLeft className="teal-flip" />
       </IconButton>
       {pagesFor(currentPage, safePageCount).map((item, index) =>
         item === 'ellipsis' ? (
-          <span key={`ellipsis-${index}`} aria-hidden="true" className="teal-u-px-2 teal-u-text-on-surface-variant">
-            ...
+          <span key={`ellipsis-${index}`} aria-hidden="true" className="teal-u-w-4 teal-u-text-center teal-u-text-on-surface-variant">
+            …
           </span>
         ) : (
           <button
@@ -57,10 +58,10 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagi
             aria-current={item === currentPage ? 'page' : undefined}
             onClick={() => onPageChange(item)}
             className={cn(
-              'teal-focus-ring teal-u-flex teal-u-size-8 teal-u-items-center teal-u-justify-center teal-u-rounded-full teal-u-text-xs teal-u-font-semibold',
+              'teal-focus-ring teal-u-flex teal-u-size-8 teal-u-items-center teal-u-justify-center teal-u-rounded-full teal-u-text-xs teal-u-font-semibold teal-u-tabular-nums',
               item === currentPage
-                ? 'teal-u-bg-primary teal-u-text-on-primary'
-                : 'teal-u-text-on-surface-variant hover:teal-u-bg-surface-container-high hover:teal-u-text-on-surface',
+                ? 'teal-u-bg-primary teal-u-text-on-primary forced-colors:teal-u-border-2 forced-colors:teal-u-border-solid'
+                : cn('teal-u-text-on-surface-variant hover:teal-u-text-on-surface', hoverClasses),
             )}
           >
             {item}
@@ -73,7 +74,7 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagi
         disabled={currentPage >= safePageCount}
         onClick={() => onPageChange(currentPage + 1)}
       >
-        <ChevronRight />
+        <ChevronRight className="teal-flip" />
       </IconButton>
     </nav>
   )

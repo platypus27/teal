@@ -4,7 +4,7 @@ import { User } from 'lucide-react'
 import { cn } from './cn'
 
 const avatarVariants = cva(
-  'teal-u-box-border teal-u-inline-flex teal-u-shrink-0 teal-u-items-center teal-u-justify-center teal-u-overflow-hidden teal-u-rounded-full teal-u-border teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)] teal-u-bg-surface-container-high teal-u-text-on-surface-variant teal-u-shadow-sm',
+  'teal-u-box-border teal-u-inline-flex teal-u-shrink-0 teal-u-items-center teal-u-justify-center teal-u-overflow-hidden teal-u-rounded-full teal-u-border teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)] teal-tint teal-u-text-on-surface-variant teal-u-shadow-sm',
   {
     variants: {
       size: {

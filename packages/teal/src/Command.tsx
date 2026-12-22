@@ -3,6 +3,8 @@ import * as DialogPrimitive from '@radix-ui/react-dialog'
 import { Search, X } from 'lucide-react'
 import { IconButton } from './Button'
 import { cn } from './cn'
+import { Kbd } from './Kbd'
+import { layerRuleClasses, modalClasses, rowClasses, scrimClasses } from './layer-classes'
 
 export interface CommandItem {
   /** Unique identifier for the item. */
@@ -68,9 +70,6 @@ export interface CommandProps {
   resultCount?: number
 }
 
-const hintKeyClasses =
-  'teal-u-inline-flex teal-u-items-center teal-u-rounded teal-u-border teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)] teal-u-bg-surface-container teal-u-px-1.5 teal-u-py-0.5 teal-u-font-mono teal-u-text-[0.75em] teal-u-font-semibold teal-u-text-on-surface-variant teal-u-shadow-sm'
-
 /**
  * Command palette dialog: a filterable list of actions grouped by section,
  * driven entirely from the keyboard or by clicking. When `children` is a
@@ -105,8 +104,8 @@ export const Command = forwardRef<HTMLDivElement, CommandProps>(function Command
         {...(onOpenChange ? { onOpenChange } : {})}
       >
         <DialogPrimitive.Portal>
-          <DialogPrimitive.Overlay className="teal-dialog-overlay teal-u-fixed teal-u-inset-0 teal-u-z-[var(--teal-z-overlay)] teal-u-bg-black/50 teal-u-backdrop-blur-sm" />
-          <DialogPrimitive.Content ref={ref} className="teal-u-fixed teal-u-inset-0 teal-u-z-[var(--teal-z-dialog)] teal-u-flex teal-u-flex-col teal-u-bg-surface teal-u-text-on-surface teal-u-outline-none">
+          <DialogPrimitive.Overlay className={scrimClasses} />
+          <DialogPrimitive.Content ref={ref} className="teal-u-fixed teal-u-inset-0 teal-u-z-[var(--teal-z-dialog)] teal-u-flex teal-u-flex-col teal-u-bg-background teal-u-text-on-surface teal-u-outline-none">
             <DialogPrimitive.Title className="teal-u-sr-only">{searchLabel}</DialogPrimitive.Title>
             {/* Radix unmounts closed dialog content, so query and highlight
                 state reset to fresh values on every open. */}
@@ -133,8 +132,8 @@ export const Command = forwardRef<HTMLDivElement, CommandProps>(function Command
       {...(onOpenChange ? { onOpenChange } : {})}
     >
       <DialogPrimitive.Portal>
-        <DialogPrimitive.Overlay className="teal-dialog-overlay teal-u-fixed teal-u-inset-0 teal-u-z-[var(--teal-z-overlay)] teal-u-bg-black/50 teal-u-backdrop-blur-sm" />
-        <DialogPrimitive.Content ref={ref} className="teal-dialog-content teal-overlay-surface teal-u-fixed teal-u-start-1/2 teal-u-top-[20%] teal-u-z-[var(--teal-z-dialog)] teal-u-w-[min(32rem,calc(100vw-2rem))] -teal-u-translate-x-1/2 teal-u-overflow-hidden teal-u-border teal-u-bg-surface teal-u-text-on-surface teal-u-outline-none">
+        <DialogPrimitive.Overlay className={scrimClasses} />
+        <DialogPrimitive.Content ref={ref} className={cn(modalClasses, 'teal-dialog-content teal-u-start-1/2 teal-u-top-[20%] teal-u-w-[min(32rem,calc(100vw-2rem))] -teal-u-translate-x-1/2 teal-u-overflow-hidden')}>
           <DialogPrimitive.Title className="teal-u-sr-only">{label ?? 'Command palette'}</DialogPrimitive.Title>
           {/* Radix unmounts closed dialog content, so the panel's filter and
               highlight state reset to fresh values on every open. */}
@@ -293,7 +292,7 @@ function CommandPanel({ emptyMessage, groups, onOpenChange, placeholder }: Comma
 
   return (
     <>
-      <div className="teal-u-flex teal-u-items-center teal-u-gap-2.5 teal-u-border-0 teal-u-border-b teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)] teal-u-px-4">
+      <div className={cn('teal-u-flex teal-u-items-center teal-u-gap-2.5 teal-u-border-b teal-u-px-4', layerRuleClasses)}>
         <Search aria-hidden="true" className="teal-u-size-[var(--teal-icon-sm)] teal-u-shrink-0 teal-u-text-on-surface-variant" />
         <input
           autoFocus
@@ -321,7 +320,7 @@ function CommandPanel({ emptyMessage, groups, onOpenChange, placeholder }: Comma
         ) : (
           filteredGroups.map((group) => (
             <div key={group.label}>
-              <div className="teal-u-px-3 teal-u-pb-1 teal-u-pt-3 teal-u-text-[11px] teal-u-font-semibold teal-u-uppercase teal-u-tracking-wider teal-u-text-on-surface-variant">
+              <div className="teal-u-px-3 teal-u-pb-1 teal-u-pt-3 teal-u-text-xs teal-u-font-semibold teal-u-text-on-surface-variant">
                 {group.label}
               </div>
               {group.items.map((item) => {
@@ -335,8 +334,8 @@ function CommandPanel({ emptyMessage, groups, onOpenChange, placeholder }: Comma
                     role="option"
                     aria-selected={isActive}
                     className={cn(
-                      'teal-u-flex teal-u-min-h-9 teal-u-cursor-default teal-u-select-none teal-u-items-center teal-u-gap-2.5 teal-u-rounded-lg teal-u-px-3 teal-u-py-2 teal-u-text-sm',
-                      isActive ? 'teal-u-bg-primary/10 teal-u-text-primary' : 'teal-u-text-on-surface',
+                      rowClasses,
+                      isActive && 'teal-u-bg-primary/10',
                     )}
                     onMouseEnter={() => setActiveIndex(index)}
                     onClick={() => selectItem(item)}
@@ -353,18 +352,18 @@ function CommandPanel({ emptyMessage, groups, onOpenChange, placeholder }: Comma
           ))
         )}
       </div>
-      <div className="teal-u-flex teal-u-items-center teal-u-gap-4 teal-u-border-0 teal-u-border-t teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)] teal-u-px-4 teal-u-py-2 teal-u-text-xs teal-u-text-on-surface-variant">
+      <div className={cn('teal-u-flex teal-u-items-center teal-u-gap-4 teal-u-border-t teal-u-px-4 teal-u-py-2 teal-u-text-xs teal-u-text-on-surface-variant', layerRuleClasses)}>
         <span className="teal-u-flex teal-u-items-center teal-u-gap-1.5">
-          <kbd className={hintKeyClasses}>↑</kbd>
-          <kbd className={hintKeyClasses}>↓</kbd>
+          <Kbd>↑</Kbd>
+          <Kbd>↓</Kbd>
           Navigate
         </span>
         <span className="teal-u-flex teal-u-items-center teal-u-gap-1.5">
-          <kbd className={hintKeyClasses}>↵</kbd>
+          <Kbd>↵</Kbd>
           Select
         </span>
         <span className="teal-u-flex teal-u-items-center teal-u-gap-1.5">
-          <kbd className={hintKeyClasses}>Esc</kbd>
+          <Kbd>Esc</Kbd>
           Close
         </span>
       </div>

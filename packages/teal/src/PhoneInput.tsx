@@ -2,6 +2,8 @@ import { forwardRef, useState, type ChangeEvent, type ReactNode } from 'react'
 import * as SelectPrimitive from '@radix-ui/react-select'
 import { Check, ChevronDown } from 'lucide-react'
 import { cn } from './cn'
+import { popupPlacement, rowMarkClasses } from './layer-classes'
+import { selectPopupClasses, selectRowClasses } from './Select'
 import { FieldScaffolding } from './field-scaffolding'
 import { hasFormContent, isAriaTrue, mergeDescriptionIds, useFormSemantics } from './form-semantics'
 import { fieldVariants } from './Input'
@@ -128,7 +130,7 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function
             aria-label="Country calling code"
             className={cn(
               fieldVariants(),
-              'teal-u-w-auto teal-u-shrink-0 teal-u-flex teal-u-items-center teal-u-justify-between teal-u-gap-2',
+              'teal-u-max-w-fit teal-u-shrink-0 teal-u-flex teal-u-items-center teal-u-justify-between teal-u-gap-2',
             )}
           >
             <span className="teal-u-tabular-nums">+{dial}</span>
@@ -142,20 +144,20 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function
           <SelectPrimitive.Portal>
             <SelectPrimitive.Content
               position="popper"
-              sideOffset={6}
-              className="teal-popper-content teal-overlay-surface teal-u-z-[var(--teal-z-popover)] teal-u-max-h-[var(--radix-select-content-available-height)] teal-u-min-w-[var(--radix-select-trigger-width)] teal-u-overflow-hidden teal-u-border teal-u-bg-surface teal-u-text-on-surface"
+              {...popupPlacement}
+              className={selectPopupClasses}
             >
-              <SelectPrimitive.Viewport className="teal-u-p-1">
+              <SelectPrimitive.Viewport className="teal-u-p-[5px]">
                 {phoneCountries.map((country) => (
                   <SelectPrimitive.Item
                     key={country.code}
                     value={country.dial}
                     textValue={`${country.label} (+${country.dial})`}
-                    className="teal-focus-ring teal-u-relative teal-u-flex teal-u-min-h-9 teal-u-cursor-default teal-u-select-none teal-u-items-center teal-u-rounded-lg teal-u-py-2 teal-u-ps-8 teal-u-pe-3 teal-u-text-sm data-[disabled]:teal-u-pointer-events-none data-[disabled]:teal-u-opacity-45 data-[highlighted]:teal-u-bg-primary/10 data-[highlighted]:teal-u-text-primary"
+                    className={selectRowClasses}
                   >
-                    <span className="teal-u-absolute teal-u-start-2 teal-u-flex teal-u-size-[var(--teal-icon-sm)] teal-u-items-center teal-u-justify-center">
+                    <span className={rowMarkClasses}>
                       <SelectPrimitive.ItemIndicator>
-                        <Check aria-hidden="true" className="teal-u-size-[var(--teal-icon-sm)]" />
+                        <Check aria-hidden="true" strokeWidth={2.5} className="teal-u-size-[var(--teal-icon-sm)]" />
                       </SelectPrimitive.ItemIndicator>
                     </span>
                     <SelectPrimitive.ItemText>

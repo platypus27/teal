@@ -98,6 +98,23 @@ document.documentElement.classList.toggle('dark')
 The complete supported token list is documented at
 [teal.kryvlabs.com/foundations](https://teal.kryvlabs.com/foundations).
 
+### Soft glass
+
+Layers that float, such as menus, dialogs, bars and toasts, are translucent.
+Cards, tables, forms and charts are solid. Glass turns solid by itself for
+reduced transparency, forced colours and browsers without `backdrop-filter`.
+
+Teal cannot tell when a browser draws without a GPU, and blur is slow there. An
+application that finds this out should switch glass off for the whole page:
+
+```js
+document.documentElement.dataset.tealGlass = 'off'
+```
+
+Also use it when a page shows more than four blurred surfaces over a moving
+scene. The [foundations page](https://teal.kryvlabs.com/foundations) has a live
+example and a check for software rendering.
+
 ### Named palettes
 
 Palettes are a separate axis from light and dark mode: a named palette

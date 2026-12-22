@@ -1,5 +1,8 @@
 import { forwardRef, useState, type HTMLAttributes, type ReactNode } from 'react'
 import { ChartAxis, ChartContainer, ChartGrid, ChartLegend, chartColorAt, niceTicks } from './ChartContainer'
+import { axisRoom, coverTicks, LineKey, NaturalWidthContext, seriesDash, SeriesMarker, spreadTicks, useFittedWidth } from './chart-marks'
+import { cn } from './cn'
+import { tooltipClasses } from './layer-classes'
 
 export interface LineChartSeries {
   /** Line color; defaults to the chart palette. */
@@ -58,7 +61,6 @@ export interface LineChartProps extends Omit<HTMLAttributes<HTMLDivElement>, 'ch
   width?: number
 }
 
-const padding = { top: 16, right: 16, bottom: 28, left: 44 }
 
 export const LineChart = forwardRef<HTMLDivElement, LineChartProps>(function LineChart(
   {
@@ -75,16 +77,14 @@ export const LineChart = forwardRef<HTMLDivElement, LineChartProps>(function Lin
     showPoints = true,
     stacked = false,
     type = 'line',
-    width = 560,
+    width: naturalWidth = 560,
     ...props
   },
   ref,
 ) {
   const [active, setActive] = useState<{ seriesIndex: number; pointIndex: number } | null>(null)
 
-  const plotWidth = width - padding.left - padding.right
-  const plotHeight = height - padding.top - padding.bottom
-  const baseline = padding.top + plotHeight
+  const [width, fitRef] = useFittedWidth(naturalWidth, ref)
 
   const isArea = type === 'area'
   // Cumulative totals per category, used for stacked plots and the y domain.
@@ -92,9 +92,14 @@ export const LineChart = forwardRef<HTMLDivElement, LineChartProps>(function Lin
   const allValues = isArea && stacked ? totals : series.flatMap((entry) => entry.data)
   const rawMin = isArea && stacked ? 0 : Math.min(0, ...allValues)
   const rawMax = Math.max(0, ...allValues)
-  const yTicks = niceTicks(rawMin, rawMax === rawMin ? rawMax + 1 : rawMax)
+  const yTicks = coverTicks(niceTicks(rawMin, rawMax === rawMin ? rawMax + 1 : rawMax), rawMin, rawMax)
   const yMin = yTicks[0] ?? 0
   const yMax = yTicks[yTicks.length - 1] ?? 1
+
+  const padding = { top: 16, right: 16, bottom: 28, left: axisRoom(yTicks.map(String), width) }
+  const plotWidth = width - padding.left - padding.right
+  const plotHeight = height - padding.top - padding.bottom
+  const baseline = padding.top + plotHeight
 
   function xAt(index: number) {
     return padding.left + (labels.length > 1 ? (index / (labels.length - 1)) * plotWidth : plotWidth / 2)
@@ -156,14 +161,15 @@ export const LineChart = forwardRef<HTMLDivElement, LineChartProps>(function Lin
   })
 
   return (
+    <NaturalWidthContext.Provider value={naturalWidth}>
     <ChartContainer
-      ref={ref}
+      ref={fitRef}
       label={label}
       width={width}
       height={height}
       columns={columns}
       data={rows}
-      legend={showLegend ? <ChartLegend items={series.map((entry, index) => ({ name: entry.name, color: colorAt(index) }))} /> : undefined}
+      legend={showLegend ? <ChartLegend items={series.map((entry, index) => ({ name: entry.name, color: colorAt(index), mark: <LineKey color={colorAt(index)} dash={!showPoints} index={index} /> }))} /> : undefined}
       className={className}
       {...props}
     >
@@ -182,7 +188,7 @@ export const LineChart = forwardRef<HTMLDivElement, LineChartProps>(function Lin
             offset={baseline}
             start={padding.left}
             end={width - padding.right}
-            ticks={labels.map((category, index) => ({ position: xAt(index), label: category }))}
+            ticks={spreadTicks(labels.map((category, index) => ({ position: xAt(index), label: category })), plotWidth / Math.max(1, labels.length - 1))}
           />
         </>
       ) : null}
@@ -195,6 +201,7 @@ export const LineChart = forwardRef<HTMLDivElement, LineChartProps>(function Lin
             fill="none"
             stroke={colorAt(seriesIndex)}
             strokeWidth={2}
+            strokeDasharray={showPoints ? undefined : seriesDash(seriesIndex)}
             strokeLinecap="round"
             strokeLinejoin="round"
           />
@@ -214,14 +221,15 @@ export const LineChart = forwardRef<HTMLDivElement, LineChartProps>(function Lin
               const point = pointAt(seriesIndex, pointIndex)
               const isActive = active?.seriesIndex === seriesIndex && active?.pointIndex === pointIndex
               return (
-                <circle
+                <SeriesMarker
                   key={`${seriesIndex}-${pointIndex}`}
-                  cx={point.x}
-                  cy={point.y}
-                  r={isActive ? 5 : 3.5}
+                  index={seriesIndex}
+                  x={point.x}
+                  y={point.y}
+                  r={isActive ? 6 : 4}
                   fill={point.color}
-                  stroke="var(--teal-color-surface)"
-                  strokeWidth={1.5}
+                  stroke={isActive ? 'var(--teal-color-on-surface)' : 'var(--teal-surface-card)'}
+                  strokeWidth={isActive ? 2 : 1.5}
                   tabIndex={0}
                   role="img"
                   aria-label={`${entry.name}, ${point.label}: ${value}`}
@@ -232,7 +240,7 @@ export const LineChart = forwardRef<HTMLDivElement, LineChartProps>(function Lin
                   onBlur={() => setActive(null)}
                 >
                   {renderTooltip ? null : <title>{`${entry.name}, ${point.label}: ${value}`}</title>}
-                </circle>
+                </SeriesMarker>
               )
             }),
           )
@@ -241,7 +249,7 @@ export const LineChart = forwardRef<HTMLDivElement, LineChartProps>(function Lin
         <foreignObject x={0} y={0} width={width} height={height} className="teal-u-pointer-events-none teal-u-overflow-visible">
           <div
             role="status"
-            className="teal-u-absolute teal-u-rounded-lg teal-u-border teal-u-border-outline-variant/30 teal-u-bg-surface-container-high teal-u-px-2 teal-u-py-1 teal-u-text-xs teal-u-text-on-surface"
+            className={cn(tooltipClasses, 'teal-u-absolute teal-u-w-max')}
             style={{ left: activePoint.x, top: activePoint.y, transform: 'translate(-50%, -120%)' }}
           >
             {renderTooltip(activePoint)}
@@ -249,5 +257,6 @@ export const LineChart = forwardRef<HTMLDivElement, LineChartProps>(function Lin
         </foreignObject>
       ) : null}
     </ChartContainer>
+    </NaturalWidthContext.Provider>
   )
 })

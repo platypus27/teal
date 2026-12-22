@@ -51,7 +51,7 @@ export const Sparkline = forwardRef<SVGSVGElement, SparklineProps>(function Spar
         width={width}
         height={height}
         viewBox={`0 0 ${width} ${height}`}
-        className={cn('teal-u-block', className)}
+        className={cn('teal-chart teal-u-block teal-u-max-w-full', className)}
         {...props}
       >
         {variant !== 'bar' && data.length > 1 ? (
@@ -63,7 +63,8 @@ export const Sparkline = forwardRef<SVGSVGElement, SparklineProps>(function Spar
               points={linePoints}
               fill="none"
               stroke={STROKE}
-              strokeWidth={1.5}
+              strokeWidth={2}
+              vectorEffect="non-scaling-stroke"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
@@ -80,7 +81,7 @@ export const Sparkline = forwardRef<SVGSVGElement, SparklineProps>(function Spar
                   y={height - Math.max(barHeight, 1)}
                   width={Math.max(barWidth - 1, 0.5)}
                   height={Math.max(barHeight, 1)}
-                  rx={1}
+                  rx={Math.min(2, barWidth / 4)}
                   fill={STROKE}
                 />
               )

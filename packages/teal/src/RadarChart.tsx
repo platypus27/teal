@@ -1,5 +1,6 @@
 import { forwardRef, type SVGAttributes } from 'react'
-import { chartColorAt } from './ChartContainer'
+import { chartColorAt, ChartLegend } from './ChartContainer'
+import { chartRule, chartText, LineKey, SeriesMarker } from './chart-marks'
 import { cn } from './cn'
 
 export interface RadarSeries {
@@ -24,15 +25,15 @@ export interface RadarChartProps extends Omit<SVGAttributes<SVGSVGElement>, 'ari
   size?: number
   /** Number of concentric grid rings. */
   rings?: number
+  /** Names each series under the chart. On by default when there is more than one. */
+  showLegend?: boolean
 }
 
-const GRID_COLOR = 'var(--teal-color-outline-variant)'
-const TEXT_COLOR = 'var(--teal-color-on-surface-variant)'
 
 const LABEL_PAD = 40
 
 export const RadarChart = forwardRef<SVGSVGElement, RadarChartProps>(function RadarChart(
-  { 'aria-label': ariaLabel, className, axes, series, max, size = 280, rings = 4, ...props },
+  { 'aria-label': ariaLabel, className, axes, series, max, size = 280, rings = 4, showLegend = series.length > 1, ...props },
   ref,
 ) {
   const axisCount = axes.length
@@ -71,7 +72,7 @@ export const RadarChart = forwardRef<SVGSVGElement, RadarChartProps>(function Ra
           .join('; ')
 
   return (
-    <>
+    <div className="teal-u-relative teal-u-min-w-0">
       <svg
         ref={ref}
         role="img"
@@ -79,7 +80,8 @@ export const RadarChart = forwardRef<SVGSVGElement, RadarChartProps>(function Ra
         width={size}
         height={size}
         viewBox={`0 0 ${size} ${size}`}
-        className={cn('teal-u-block', className)}
+        direction="ltr"
+        className={cn('teal-chart teal-u-block teal-u-h-auto teal-u-max-w-full teal-u-overflow-visible', className)}
         {...props}
       >
         {ringLevels.map((level) => (
@@ -87,13 +89,13 @@ export const RadarChart = forwardRef<SVGSVGElement, RadarChartProps>(function Ra
             key={level}
             points={polygonPoints(ringIndices, () => level)}
             fill="none"
-            stroke={GRID_COLOR}
+            stroke={chartRule}
             strokeWidth={1}
           />
         ))}
         {ringIndices.map((index) => {
           const end = pointAt(index, 1)
-          return <line key={index} x1={center} y1={center} x2={end.x} y2={end.y} stroke={GRID_COLOR} />
+          return <line key={index} x1={center} y1={center} x2={end.x} y2={end.y} stroke={chartRule} />
         })}
         {series.map((entry, seriesIndex) => {
           const color = entry.color ?? chartColorAt(seriesIndex)
@@ -104,16 +106,29 @@ export const RadarChart = forwardRef<SVGSVGElement, RadarChartProps>(function Ra
               fill={color}
               fillOpacity={0.15}
               stroke={color}
-              strokeWidth={1.5}
+              strokeWidth={2}
               strokeLinejoin="round"
             >
               <title>{`${entry.name}: ${entry.values.join(', ')}`}</title>
             </polygon>
           )
         })}
+        {series.map((entry, seriesIndex) =>
+          ringIndices.map((index) => (
+            <SeriesMarker
+              key={`${seriesIndex}-${index}`}
+              index={seriesIndex}
+              r={3.5}
+              fill={entry.color ?? chartColorAt(seriesIndex)}
+              stroke="var(--teal-surface-card)"
+              className="teal-u-pointer-events-none"
+              {...pointAt(index, (entry.values[index] ?? 0) / (scaleMax || 1))}
+            />
+          )),
+        )}
         {axes.map((axis, index) => {
           const point = pointAt(index, 1)
-          const labelPoint = pointAt(index, 1 + 14 / radius)
+          const labelPoint = pointAt(index, 1 + 18 / radius)
           return (
             <text
               key={index}
@@ -121,15 +136,22 @@ export const RadarChart = forwardRef<SVGSVGElement, RadarChartProps>(function Ra
               y={labelPoint.y}
               textAnchor={Math.abs(point.x - center) < 1 ? 'middle' : point.x > center ? 'start' : 'end'}
               dominantBaseline="middle"
-              fontSize={11}
-              fill={TEXT_COLOR}
+              {...chartText}
             >
               {axis}
             </text>
           )
         })}
       </svg>
+      {showLegend ? (
+        <ChartLegend
+          items={series.map((entry, index) => {
+            const color = entry.color ?? chartColorAt(index)
+            return { name: entry.name, color, mark: <LineKey color={color} index={index} /> }
+          })}
+        />
+      ) : null}
       <span className="teal-u-sr-only">{summary}</span>
-    </>
+    </div>
   )
 })

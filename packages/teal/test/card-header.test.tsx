@@ -34,9 +34,7 @@ describe('Card glass variant', () => {
     const { container } = render(<Card variant="glass">Body</Card>)
 
     expect(container.firstChild).toHaveClass(
-      'teal-u-bg-surface/80',
-      'teal-u-backdrop-blur-xl',
-      'teal-u-shadow-overlay',
+      'teal-glass',
       'teal-u-text-on-surface',
     )
   })

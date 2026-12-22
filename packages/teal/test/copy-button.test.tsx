@@ -65,6 +65,6 @@ describe('CopyButton', () => {
 
     const button = screen.getByRole('button', { name: 'Copy' })
     expect(button.className).toContain('teal-u-h-8')
-    expect(button.className).toContain('teal-u-bg-surface')
+    expect(button.className).toContain('teal-u-bg-control')
   })
 })

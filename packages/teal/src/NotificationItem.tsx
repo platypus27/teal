@@ -3,8 +3,9 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { Archive, BellOff, CheckCircle2, CircleAlert, Info, TriangleAlert } from 'lucide-react'
 import { IconButton } from './Button'
 import { cn } from './cn'
+import { cardClasses } from './content-classes'
 
-const notificationItemVariants = cva('teal-u-size-2 teal-u-rounded-full', {
+const notificationItemVariants = cva('teal-fill teal-u-size-2 teal-u-rounded-full', {
   variants: {
     severity: {
       neutral: 'teal-u-bg-on-surface-variant',
@@ -57,7 +58,8 @@ export const NotificationItem = forwardRef<HTMLDivElement, NotificationItemProps
       <div
         ref={ref}
         className={cn(
-          'teal-raised-surface teal-u-flex teal-u-items-start teal-u-gap-3 teal-u-border teal-u-bg-surface-container teal-u-p-4 teal-u-text-sm teal-u-shadow-none',
+          cardClasses,
+          'teal-u-flex teal-u-items-start teal-u-gap-3 teal-u-p-4 teal-u-text-sm',
           className,
         )}
       >
@@ -67,7 +69,7 @@ export const NotificationItem = forwardRef<HTMLDivElement, NotificationItemProps
           <a
             href={href}
             className={cn(
-              'teal-focus-ring teal-u-rounded teal-u-text-on-surface teal-u-no-underline hover:teal-u-underline',
+              'teal-focus-ring teal-u-break-words teal-u-rounded teal-u-text-on-surface teal-u-no-underline hover:teal-u-underline',
               !read && 'teal-u-font-semibold',
             )}
           >

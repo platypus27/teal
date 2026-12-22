@@ -1,5 +1,6 @@
 import { forwardRef, useEffect, useId, useRef, useState, type HTMLAttributes, type KeyboardEvent } from 'react'
 import { cn } from './cn'
+import { cardClasses } from './content-classes'
 
 export interface KanbanCard {
   /** Optional secondary text shown below the title. */
@@ -161,16 +162,16 @@ export const KanbanBoard = forwardRef<HTMLDivElement, KanbanBoardProps>(function
         <section
           key={column.id}
           aria-labelledby={`${boardId}-${column.id}-heading`}
-          className="teal-u-flex teal-u-w-64 teal-u-shrink-0 teal-u-flex-col teal-u-rounded-2xl teal-u-bg-surface-container teal-u-p-3"
+          className="teal-u-flex teal-u-w-64 teal-u-shrink-0 teal-u-flex-col teal-u-rounded-2xl teal-u-bg-on-surface/[0.06] teal-u-p-3"
         >
           <h3
             id={`${boardId}-${column.id}-heading`}
-            className="teal-u-text-sm teal-u-font-semibold teal-u-text-on-surface"
+            className="teal-u-m-0 teal-u-flex teal-u-gap-1.5 teal-u-px-1 teal-u-text-sm teal-u-font-semibold teal-u-text-on-surface"
           >
             {column.title}
-            <span className="teal-u-ms-1.5 teal-u-font-normal teal-u-text-on-surface-variant">{column.cards.length}</span>
+            <span className="teal-u-font-normal teal-u-text-on-surface-variant">{column.cards.length}</span>
           </h3>
-          <ul className="teal-u-mt-3 teal-u-flex teal-u-flex-1 teal-u-flex-col teal-u-gap-2">
+          <ul className="teal-u-m-0 teal-u-mt-3 teal-u-flex teal-u-min-h-16 teal-u-flex-1 teal-u-list-none teal-u-flex-col teal-u-gap-2 teal-u-p-0">
             {column.cards.map((card) => (
               <li key={card.id}>
                 <button
@@ -184,8 +185,9 @@ export const KanbanBoard = forwardRef<HTMLDivElement, KanbanBoardProps>(function
                   onKeyDown={(event) => handleCardKeyDown(event, card.id)}
                   onFocus={() => setActiveId(card.id)}
                   className={cn(
-                    'teal-focus-ring teal-u-w-full teal-u-rounded-xl teal-u-border teal-u-border-outline-variant/30 teal-u-bg-surface teal-u-p-3 teal-u-text-start',
-                    grabbedId === card.id && 'teal-u-border-primary teal-u-shadow-lg',
+                    'teal-focus-ring teal-card-sm teal-u-w-full teal-u-p-3 teal-u-text-start',
+                    cardClasses,
+                    grabbedId === card.id && 'teal-u-border-primary teal-u-shadow-overlay',
                   )}
                 >
                   <span className="teal-u-block teal-u-text-sm teal-u-font-medium teal-u-text-on-surface">{card.title}</span>

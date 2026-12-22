@@ -109,7 +109,7 @@ export const FileUpload = forwardRef<HTMLDivElement, FileUploadProps>(function F
   }
 
   return (
-    <div ref={ref} className={cn('teal-u-grid teal-u-gap-1.5', className)}>
+    <div ref={ref} className={cn('teal-u-grid teal-u-grid-cols-1 teal-u-gap-1.5', className)}>
       {showLabel ? (
         <label htmlFor={semantics.controlId} className="teal-u-text-sm teal-u-font-semibold teal-u-text-on-surface">
           {label}
@@ -120,8 +120,10 @@ export const FileUpload = forwardRef<HTMLDivElement, FileUploadProps>(function F
         onDragLeave={() => setDragOver(false)}
         onDrop={handleDrop}
         className={cn(
-          'teal-u-grid teal-u-justify-items-center teal-u-gap-2 teal-u-rounded-xl teal-u-border-2 teal-u-border-dashed teal-u-border-[color:var(--teal-border-subtle)] teal-u-p-6 teal-u-text-center teal-u-transition-colors teal-u-duration-[var(--teal-motion-fast)] motion-reduce:teal-u-transition-none',
-          dragOver && 'teal-u-border-primary teal-u-bg-primary/5',
+          'teal-u-grid teal-u-justify-items-center teal-u-gap-2 teal-u-rounded-xl teal-u-border teal-u-border-dashed teal-u-p-6 teal-u-text-center teal-u-transition-colors teal-u-duration-[var(--teal-motion-fast)] motion-reduce:teal-u-transition-none',
+          dragOver
+            ? 'teal-u-border-primary teal-u-bg-primary/5'
+            : cn('teal-u-bg-field', semantics.invalid ? 'teal-u-border-error' : 'teal-u-border-strong'),
           disabled && 'teal-u-opacity-55',
         )}
       >
@@ -159,11 +161,11 @@ export const FileUpload = forwardRef<HTMLDivElement, FileUploadProps>(function F
         </p>
       ) : null}
       {files.length > 0 ? (
-        <ul className="teal-u-grid teal-u-gap-1.5">
+        <ul className="teal-u-grid teal-u-grid-cols-1 teal-u-gap-1.5">
           {files.map((file, index) => (
             <li
               key={`${file.name}-${index}`}
-              className="teal-u-flex teal-u-items-center teal-u-gap-3 teal-u-rounded-xl teal-u-border teal-u-border-[color:var(--teal-border-subtle)] teal-u-bg-surface teal-u-px-3 teal-u-py-2"
+              className="teal-u-flex teal-u-items-center teal-u-gap-3 teal-u-rounded-xl teal-u-border teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)] teal-u-bg-card teal-u-px-3 teal-u-py-2"
             >
               <FileIcon aria-hidden="true" className="teal-u-size-[var(--teal-icon-md)] teal-u-shrink-0 teal-u-text-on-surface-variant" />
               <span className="teal-u-min-w-0 teal-u-flex-1 teal-u-truncate teal-u-text-sm teal-u-text-on-surface">{file.name}</span>

@@ -1,5 +1,6 @@
 import { createContext, forwardRef, useContext, type HTMLAttributes, type LiHTMLAttributes, type ReactNode } from 'react'
 import { cn } from './cn'
+import { hoverClasses, ruledRowClasses } from './content-classes'
 
 const ListDensityContext = createContext(false)
 
@@ -11,7 +12,7 @@ export interface ListProps extends HTMLAttributes<HTMLUListElement> {
 export const List = forwardRef<HTMLUListElement, ListProps>(function List({ className, dense = false, ...props }, ref) {
   return (
     <ListDensityContext.Provider value={dense}>
-      <ul ref={ref} className={cn('teal-u-list-none teal-u-p-0', className)} {...props} />
+      <ul ref={ref} className={cn('teal-u-m-0 teal-u-list-none teal-u-p-0', className)} {...props} />
     </ListDensityContext.Provider>
   )
 })
@@ -51,11 +52,11 @@ export const ListItem = forwardRef<HTMLLIElement, ListItemProps>(function ListIt
   return (
     <li
       ref={ref}
-      className={cn('teal-u-border-0 teal-u-border-b teal-u-border-solid teal-u-border-outline-variant/40 last:teal-u-border-b-0', className)}
+      className={cn(ruledRowClasses, className)}
       {...props}
     >
       {onClick ? (
-        <button type="button" onClick={onClick} className={cn('teal-focus-ring teal-u-cursor-pointer hover:teal-u-bg-surface-container-high', layoutClasses)}>
+        <button type="button" onClick={onClick} className={cn('teal-focus-ring teal-focus-inset teal-u-cursor-pointer teal-u-rounded-lg', hoverClasses, layoutClasses)}>
           {body}
         </button>
       ) : (

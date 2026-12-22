@@ -24,18 +24,18 @@ export const BulkActionBar = forwardRef<HTMLDivElement, BulkActionBarProps>(func
       role="region"
       aria-label={label}
       className={cn(
-        'teal-u-flex teal-u-items-center teal-u-gap-3 teal-u-rounded-2xl teal-u-border teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)] teal-u-bg-surface-container-low teal-u-px-4 teal-u-py-2',
+        'teal-u-flex teal-u-flex-wrap teal-u-items-center teal-u-gap-x-3 teal-u-gap-y-2 teal-u-rounded-2xl teal-u-border teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)] teal-u-bg-surface-container-low teal-u-px-4 teal-u-py-2',
         className,
       )}
       {...props}
     >
-      <span aria-live="polite" className="teal-u-text-sm teal-u-font-semibold teal-u-text-on-surface">
+      <span aria-live="polite" className="teal-u-whitespace-nowrap teal-u-text-sm teal-u-font-semibold teal-u-text-on-surface">
         {count} selected
       </span>
       <span aria-hidden="true" className="teal-u-h-5 teal-u-w-px teal-u-bg-[var(--teal-border-subtle)]" />
-      <div className="teal-u-flex teal-u-flex-1 teal-u-items-center teal-u-gap-2">{children}</div>
+      <div className="teal-u-flex teal-u-flex-auto teal-u-flex-wrap teal-u-items-center teal-u-gap-2">{children}</div>
       {onClear ? (
-        <Button variant="ghost" size="sm" onClick={onClear}>
+        <Button variant="ghost" size="sm" className="teal-u-ms-auto" onClick={onClear}>
           <X aria-hidden="true" className="teal-u-size-[var(--teal-icon-sm)]" />
           Clear
         </Button>

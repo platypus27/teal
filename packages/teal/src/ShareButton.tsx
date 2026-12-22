@@ -62,6 +62,7 @@ export const ShareButton = forwardRef<HTMLButtonElement, ShareButtonProps>(funct
         onOpenChange={setOpen}
         label={label}
         side="bottom"
+        className="teal-u-max-w-48"
         trigger={
           <Button ref={ref} variant={variant} size={size} className={className}>
             <Share2 aria-hidden="true" className="teal-u-size-[var(--teal-icon-sm)]" />

@@ -3,10 +3,10 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from './cn'
 import type { PolymorphicComponent, PolymorphicProps } from './polymorphic'
 
-const topBarVariants = cva('teal-u-flex teal-u-h-16 teal-u-items-center teal-u-gap-3 teal-u-bg-surface teal-u-px-4 sm:teal-u-px-8 lg:teal-u-px-12', {
+const topBarVariants = cva('teal-glass teal-glass-bar teal-u-flex teal-u-h-16 teal-u-items-center teal-u-gap-3 teal-u-px-4 sm:teal-u-px-8 lg:teal-u-px-12', {
   variants: {
     sticky: {
-      true: 'teal-u-box-border teal-u-sticky teal-u-top-0 teal-u-z-30 teal-u-border-b teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)] teal-u-shadow-sm',
+      true: 'teal-u-sticky teal-u-top-0 teal-u-z-30 teal-u-shadow-sm',
       false: '',
     },
   },

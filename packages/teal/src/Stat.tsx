@@ -53,7 +53,7 @@ export const Stat = forwardRef<HTMLDivElement, StatProps>(function Stat(
     <div ref={ref} className={cn('teal-u-flex teal-u-flex-col teal-u-gap-1', className)} {...props}>
       <span className="teal-u-text-sm teal-u-font-medium teal-u-text-on-surface-variant">{label}</span>
       <span className="teal-u-flex teal-u-flex-wrap teal-u-items-baseline teal-u-gap-x-2">
-        <span className="teal-u-font-headline teal-u-text-3xl teal-u-font-bold teal-u-tabular-nums teal-u-text-on-surface">{value}</span>
+        <span className="teal-u-font-headline teal-u-text-[2.125rem] teal-u-font-extrabold teal-u-leading-tight teal-u-tracking-tight teal-u-tabular-nums teal-u-text-on-surface">{value}</span>
         {delta && DeltaIcon && deltaTone ? (
           <span className={cn('teal-u-inline-flex teal-u-items-center teal-u-gap-1 teal-u-text-sm teal-u-font-semibold', deltaToneClasses[deltaTone])}>
             <DeltaIcon aria-hidden="true" className="teal-u-size-[var(--teal-icon-sm)]" />

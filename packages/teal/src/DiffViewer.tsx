@@ -1,5 +1,6 @@
 import { forwardRef, type HTMLAttributes } from 'react'
 import { cn } from './cn'
+import { wellClasses } from './content-classes'
 
 export interface DiffLine {
   /** Text of the line, without a trailing newline. */
@@ -91,9 +92,12 @@ export const DiffViewer = forwardRef<HTMLDivElement, DiffViewerProps>(function D
     <div
       ref={ref}
       role="group"
+      // Code reads from left to right in every language.
+      dir="ltr"
       aria-label={label}
       className={cn(
-        'teal-u-overflow-x-auto teal-u-rounded-lg teal-u-border teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)] teal-u-bg-surface-container-lowest teal-u-py-1 teal-u-font-mono teal-u-text-sm',
+        wellClasses,
+        'teal-u-overflow-x-auto teal-u-py-1 teal-u-font-mono teal-u-text-sm',
         className,
       )}
       {...props}
@@ -106,10 +110,10 @@ export const DiffViewer = forwardRef<HTMLDivElement, DiffViewerProps>(function D
           <div key={index} className={cn('teal-u-flex teal-u-items-baseline', styles.row)}>
             {lineNumbers ? (
               <>
-                <span aria-hidden="true" className="teal-u-w-10 teal-u-shrink-0 teal-u-select-none teal-u-pe-2 teal-u-text-end teal-u-text-on-surface-variant teal-u-opacity-60">
+                <span aria-hidden="true" className="teal-u-w-10 teal-u-shrink-0 teal-u-select-none teal-u-pe-2 teal-u-text-end teal-u-text-on-surface-variant">
                   {line.type === 'add' ? '' : oldLine}
                 </span>
-                <span aria-hidden="true" className="teal-u-w-10 teal-u-shrink-0 teal-u-select-none teal-u-pe-2 teal-u-text-end teal-u-text-on-surface-variant teal-u-opacity-60">
+                <span aria-hidden="true" className="teal-u-w-10 teal-u-shrink-0 teal-u-select-none teal-u-pe-2 teal-u-text-end teal-u-text-on-surface-variant">
                   {line.type === 'remove' ? '' : newLine}
                 </span>
               </>
@@ -118,7 +122,7 @@ export const DiffViewer = forwardRef<HTMLDivElement, DiffViewerProps>(function D
               {styles.sign}
             </span>
             <span className="teal-u-sr-only">{styles.srLabel} </span>
-            <code className="teal-u-whitespace-pre-wrap teal-u-text-on-surface">{line.content}</code>
+            <code className="teal-u-min-w-0 teal-u-whitespace-pre-wrap teal-u-break-words teal-u-text-on-surface">{line.content}</code>
           </div>
         )
       })}

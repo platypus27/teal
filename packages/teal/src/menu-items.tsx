@@ -1,5 +1,6 @@
 import type { ComponentType, ReactNode } from 'react'
 import { cn } from './cn'
+import { rowClasses, rowDisabledClasses, rowHighlightClasses, rowSeparatorClasses } from './layer-classes'
 
 export interface MenuItem {
   /** Prevents the item from being selected. */
@@ -28,25 +29,27 @@ interface MenuItemPrimitives {
   Separator: ComponentType<{ className?: string }>
 }
 
-/** Shared item list for Menu (dropdown and context modes) and Menubar. */
+/** Shared item list for Menu (dropdown and context modes), Menubar and AccountMenu. */
 export function MenuItems({ items, Item, Separator }: { items: MenuItem[] } & MenuItemPrimitives) {
   return items.map((item) => (
     <div key={item.id}>
       {item.separatorBefore ? (
-        <Separator className="teal-u-my-1 teal-u-h-px teal-u-bg-outline-variant/30" />
+        <Separator className={rowSeparatorClasses} />
       ) : null}
       <Item
         onSelect={item.onSelect}
         {...(item.disabled !== undefined ? { disabled: item.disabled } : {})}
         className={cn(
-          'teal-focus-ring teal-u-flex teal-u-min-h-9 teal-u-cursor-default teal-u-select-none teal-u-items-center teal-u-gap-2 teal-u-rounded-lg teal-u-px-3 teal-u-py-2 teal-u-text-sm data-[disabled]:teal-u-pointer-events-none data-[disabled]:teal-u-opacity-45 data-[highlighted]:teal-u-bg-surface-container-high',
-          item.variant === 'danger'
-            ? 'teal-u-text-error data-[highlighted]:teal-u-bg-error/10'
-            : 'teal-u-text-on-surface',
+          'teal-focus-ring teal-focus-inset',
+          rowClasses,
+          rowDisabledClasses,
+          item.variant === 'danger' ? 'data-[highlighted]:teal-u-bg-error/10' : rowHighlightClasses,
+          // Ink reads better than red on glass, so an icon carries the colour.
+          item.variant === 'danger' && !item.icon && 'teal-u-text-error',
         )}
       >
         {item.icon ? (
-          <span className="teal-u-shrink-0 [&_svg]:teal-u-size-[var(--teal-icon-sm)]">{item.icon}</span>
+          <span className={cn('teal-u-shrink-0 [&_svg]:teal-u-size-[var(--teal-icon-sm)]', item.variant === 'danger' && 'teal-u-text-error')}>{item.icon}</span>
         ) : null}
         {item.label}
       </Item>

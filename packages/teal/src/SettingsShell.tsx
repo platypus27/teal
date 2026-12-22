@@ -31,7 +31,7 @@ export interface SettingsShellProps {
   description?: ReactNode
   /** Notice area rendered above the content; compose StepUpNotice here when a sensitive section needs fresh verification. */
   notice?: ReactNode
-  /** Save/discard/dirty-hint row rendered below the content behind a dashed divider. */
+  /** Save/discard/dirty-hint row rendered below the content under a divider. */
   saveBar?: ReactNode
   /** Section groups for the left navigation. */
   sections: SettingsShellGroup[]
@@ -40,7 +40,7 @@ export interface SettingsShellProps {
 }
 
 const itemClasses =
-  'teal-focus-ring teal-u-flex teal-u-w-full teal-u-items-center teal-u-rounded-[var(--teal-radius-control)] teal-u-px-2.5 teal-u-py-2 teal-u-text-start teal-u-text-sm teal-u-font-semibold teal-u-transition-colors teal-u-duration-[var(--teal-motion-fast)] motion-reduce:teal-u-transition-none'
+  'teal-focus-ring teal-u-relative teal-u-flex teal-u-w-full teal-u-items-center teal-u-rounded-[var(--teal-radius-control)] teal-u-px-2.5 teal-u-py-2 teal-u-text-start teal-u-text-sm teal-u-font-semibold teal-u-transition-colors teal-u-duration-[var(--teal-motion-fast)] motion-reduce:teal-u-transition-none'
 
 /**
  * The unified settings layout shared by every Kryv product: a sections nav on
@@ -59,7 +59,7 @@ export const SettingsShell = forwardRef<HTMLDivElement, SettingsShellProps>(func
       ref={ref}
       style={{ '--teal-settings-accent': `var(${accent})` } as CSSProperties}
       className={cn(
-        'teal-u-grid teal-u-overflow-hidden teal-u-rounded-[var(--teal-radius-surface)] teal-u-border teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)] teal-u-bg-surface teal-u-text-on-surface teal-u-shadow-voxel md:teal-u-grid-cols-[15rem_minmax(0,1fr)]',
+        'teal-raised-surface teal-u-grid teal-u-overflow-hidden teal-u-border teal-u-bg-card teal-u-text-on-surface md:teal-u-grid-cols-[15rem_minmax(0,1fr)]',
         className,
       )}
     >
@@ -70,7 +70,7 @@ export const SettingsShell = forwardRef<HTMLDivElement, SettingsShellProps>(func
         {sections.map((section, index) => (
           <div key={section.label ?? index} className="teal-u-space-y-0.5 teal-u-pb-2">
             {section.label ? (
-              <div className="teal-u-px-2.5 teal-u-pb-1 teal-u-pt-3 teal-u-text-xs teal-u-font-bold teal-u-uppercase teal-u-tracking-wider teal-u-text-on-surface-variant">
+              <div className="teal-u-px-2.5 teal-u-pb-1 teal-u-pt-3 teal-u-text-xs teal-u-font-semibold teal-u-text-on-surface-variant">
                 {section.label}
               </div>
             ) : null}
@@ -78,8 +78,8 @@ export const SettingsShell = forwardRef<HTMLDivElement, SettingsShellProps>(func
               const classes = cn(
                 itemClasses,
                 item.current
-                  ? 'teal-u-bg-surface teal-u-text-on-surface teal-u-shadow-[inset_3px_0_0_var(--teal-settings-accent)]'
-                  : 'teal-u-text-on-surface-variant hover:teal-u-bg-surface-container-high hover:teal-u-text-on-surface',
+                  ? 'teal-u-bg-on-surface/[0.08] teal-u-text-on-surface before:teal-u-absolute before:teal-u-inset-y-2 before:teal-u-start-0 before:teal-u-w-[3px] before:teal-u-rounded-full before:teal-u-bg-[color:var(--teal-settings-accent)] before:teal-u-content-[""]'
+                  : 'teal-u-text-on-surface-variant hover:teal-u-bg-on-surface/[0.06] hover:teal-u-text-on-surface',
               )
               return item.href !== undefined ? (
                 <a key={item.id} href={item.href} aria-current={item.current ? 'page' : undefined} className={classes}>
@@ -110,7 +110,7 @@ export const SettingsShell = forwardRef<HTMLDivElement, SettingsShellProps>(func
         {notice ? <div className="teal-u-mb-5 teal-u-max-w-xl">{notice}</div> : null}
         {children}
         {saveBar ? (
-          <div className="teal-u-mt-6 teal-u-flex teal-u-max-w-xl teal-u-items-center teal-u-gap-3 teal-u-border-t teal-u-border-dashed teal-u-border-[color:var(--teal-border-subtle)] teal-u-pt-4">
+          <div className="teal-u-mt-6 teal-u-flex teal-u-max-w-xl teal-u-items-center teal-u-gap-3 teal-u-border-t teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)] teal-u-pt-4">
             {saveBar}
           </div>
         ) : null}

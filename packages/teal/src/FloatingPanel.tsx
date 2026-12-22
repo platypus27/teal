@@ -3,6 +3,7 @@ import { useControllableState } from './use-controllable-state'
 import { X } from 'lucide-react'
 import { IconButton } from './Button'
 import { cn } from './cn'
+import { layerRuleClasses, panelClasses } from './layer-classes'
 
 const anchorClasses = {
   'top-left': 'teal-u-start-4 teal-u-top-4',
@@ -75,12 +76,13 @@ export const FloatingPanel = forwardRef<HTMLDivElement, FloatingPanelProps>(func
       onKeyDown={handleKeyDown}
       style={{ width }}
       className={cn(
-        'teal-u-fixed teal-u-z-[var(--teal-z-overlay)] teal-u-flex teal-u-max-h-[calc(100dvh-2rem)] teal-u-flex-col teal-u-rounded-2xl teal-u-border teal-u-border-[color:var(--teal-border-subtle)] teal-u-bg-surface teal-u-shadow-overlay teal-u-text-on-surface',
+        panelClasses,
+        'teal-u-fixed teal-u-z-[var(--teal-z-overlay)] teal-u-flex teal-u-max-h-[calc(100dvh-2rem)] teal-u-flex-col teal-u-rounded-2xl',
         anchorClasses[anchor],
         className,
       )}
     >
-      <div className="teal-u-flex teal-u-shrink-0 teal-u-items-center teal-u-justify-between teal-u-gap-2 teal-u-border-b teal-u-border-[color:var(--teal-border-subtle)] teal-u-py-3 teal-u-ps-4 teal-u-pe-2">
+      <div className={cn(layerRuleClasses, 'teal-u-flex teal-u-shrink-0 teal-u-items-center teal-u-justify-between teal-u-gap-2 teal-u-border-b teal-u-py-3 teal-u-ps-4 teal-u-pe-2')}>
         <h2 id={titleId} className="teal-u-font-headline teal-u-text-sm teal-u-font-bold teal-u-text-on-surface">
           {title}
         </h2>
@@ -90,7 +92,7 @@ export const FloatingPanel = forwardRef<HTMLDivElement, FloatingPanelProps>(func
       </div>
       <div className="teal-u-flex-1 teal-u-overflow-y-auto teal-u-p-4">{children}</div>
       {footer ? (
-        <div className="teal-u-flex teal-u-shrink-0 teal-u-flex-col-reverse teal-u-gap-2 teal-u-border-t teal-u-border-[color:var(--teal-border-subtle)] teal-u-p-4 sm:teal-u-flex-row sm:teal-u-justify-end">
+        <div className={cn(layerRuleClasses, 'teal-u-flex teal-u-shrink-0 teal-u-flex-col-reverse teal-u-gap-2 teal-u-border-t teal-u-p-4 sm:teal-u-flex-row sm:teal-u-justify-end')}>
           {footer}
         </div>
       ) : null}

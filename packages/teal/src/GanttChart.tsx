@@ -1,5 +1,7 @@
 import { forwardRef, type HTMLAttributes } from 'react'
+import { chartRule, chartText, fitText } from './chart-marks'
 import { cn } from './cn'
+import { cardClasses } from './content-classes'
 import { monthShortNames, pad } from './date-utils'
 
 export interface GanttTask {
@@ -29,8 +31,8 @@ export interface GanttChartProps extends Omit<HTMLAttributes<HTMLDivElement>, 'c
 const DAY_WIDTH = 28
 const ROW_HEIGHT = 36
 const LABEL_WIDTH = 160
-const HEADER_HEIGHT = 28
-const BAR_HEIGHT = 16
+const HEADER_HEIGHT = 44
+const BAR_HEIGHT = 18
 
 function parseDay(value: string): number {
   const [year = 0, month = 1, day = 1] = value.split('-').map(Number)
@@ -80,10 +82,9 @@ export const GanttChart = forwardRef<HTMLDivElement, GanttChartProps>(function G
     <div
       ref={ref}
       tabIndex={0}
-      className={cn(
-        'teal-focus-ring teal-u-overflow-x-auto teal-u-rounded-2xl teal-u-border teal-u-border-outline-variant/30 teal-u-bg-surface-container',
-        className,
-      )}
+      // Time runs from left to right in every language, and the task names have to be in view first.
+      dir="ltr"
+      className={cn('teal-focus-ring', cardClasses, 'teal-u-w-fit teal-u-max-w-full teal-u-overflow-x-auto', className)}
       {...props}
     >
       <svg
@@ -92,7 +93,8 @@ export const GanttChart = forwardRef<HTMLDivElement, GanttChartProps>(function G
         width={chartWidth}
         height={chartHeight}
         viewBox={`0 0 ${chartWidth} ${chartHeight}`}
-        className="teal-u-block teal-u-text-on-surface"
+        direction="ltr"
+        className="teal-chart teal-u-block teal-u-text-on-surface"
       >
         {days.map((day, index) => {
           const { day: dayOfMonth, month } = formatDay(day)
@@ -101,17 +103,16 @@ export const GanttChart = forwardRef<HTMLDivElement, GanttChartProps>(function G
             <g key={day}>
               <line
                 x1={x}
-                y1={HEADER_HEIGHT - 6}
+                y1={HEADER_HEIGHT}
                 x2={x}
                 y2={chartHeight}
-                stroke="var(--teal-color-outline-variant)"
-                strokeWidth={0.5}
+                stroke={chartRule}
               />
-              <text x={x + DAY_WIDTH / 2} y={HEADER_HEIGHT - 14} textAnchor="middle" fontSize={9} fill="currentColor" opacity={0.7}>
+              <text x={x + DAY_WIDTH / 2} y={HEADER_HEIGHT - 9} textAnchor="middle" {...chartText} fontSize={11}>
                 {dayOfMonth}
               </text>
               {dayOfMonth === 1 || index === 0 ? (
-                <text x={x + 2} y={HEADER_HEIGHT - 4} fontSize={9} fontWeight={600} fill="currentColor" opacity={0.7}>
+                <text x={x + DAY_WIDTH / 2 - 7} y={HEADER_HEIGHT - 27} {...chartText} fontWeight={600}>
                   {month}
                 </text>
               ) : null}
@@ -131,13 +132,13 @@ export const GanttChart = forwardRef<HTMLDivElement, GanttChartProps>(function G
                 y1={HEADER_HEIGHT + (index + 1) * ROW_HEIGHT}
                 x2={chartWidth}
                 y2={HEADER_HEIGHT + (index + 1) * ROW_HEIGHT}
-                stroke="var(--teal-color-outline-variant)"
-                strokeWidth={0.5}
+                stroke={chartRule}
               />
-              <text x={8} y={y + BAR_HEIGHT / 2 + 3.5} fontSize={11} fill="currentColor">
-                {task.label}
+              <text x={16} y={y + BAR_HEIGHT / 2} dominantBaseline="central" fontSize={12} fontWeight={600} fill="currentColor">
+                {fitText(task.label, LABEL_WIDTH - 28)}
+                {fitText(task.label, LABEL_WIDTH - 28) === task.label ? null : <title>{task.label}</title>}
               </text>
-              <rect x={x} y={y} width={width} height={BAR_HEIGHT} rx={3} fill="var(--teal-color-primary)" />
+              <rect x={x} y={y} width={width} height={BAR_HEIGHT} rx={6} fill="var(--teal-color-primary)" />
             </g>
           )
         })}

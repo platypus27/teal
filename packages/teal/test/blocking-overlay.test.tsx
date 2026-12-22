@@ -92,8 +92,7 @@ describe('BlockingOverlay', () => {
     )
 
     const overlay = screen.getByRole('status', { name: 'Saving changes' })
-    expect(overlay.className).toContain('teal-u-bg-surface/80')
-    expect(overlay.className).toContain('teal-u-backdrop-blur-sm')
-    expect(overlay.className).not.toContain('teal-u-bg-surface/60')
+    expect(overlay).toHaveClass('teal-glass', 'teal-glass-thick')
+    expect(overlay.className).not.toMatch(/teal-u-(bg|backdrop)-/)
   })
 })

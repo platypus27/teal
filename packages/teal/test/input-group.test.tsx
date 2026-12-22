@@ -31,21 +31,17 @@ describe('InputGroup', () => {
     const group = container.firstElementChild
     expect(group?.className).toContain('teal-input-group')
     expect(group?.className).toContain('teal-u-rounded-xl')
-    expect(group?.className).toContain('teal-u-border-[color:var(--teal-border-strong)]')
+    expect(group?.className).toContain('teal-u-border-strong')
     expect(group?.className).toContain('focus-within:teal-u-border-primary')
   })
 
   it('strips the inner input of its own border, background and focus ring', () => {
-    const { container } = render(
-      <InputGroup>
-        <Input aria-label="Price" />
-      </InputGroup>,
-    )
+    const css = readFileSync(resolve(import.meta.dirname, '../src/styles.css'), 'utf8')
+    const rule = css.match(/\n\.teal-input-group\.teal-input-group input \{([^}]*)\}/)?.[1]
 
-    const group = container.firstElementChild
-    expect(group?.className).toContain('[&_input]:teal-u-border-0')
-    expect(group?.className).toContain('[&_input]:teal-u-bg-transparent')
-    expect(group?.className).toContain('[&_input]:focus-visible:teal-u-shadow-none')
+    expect(rule).toContain('border: 0;')
+    expect(rule).toContain('background: none;')
+    expect(rule).toContain('box-shadow: none;')
   })
 
   it('renders addons borderless with a hairline separator on the inner side', () => {
@@ -69,15 +65,15 @@ describe('InputGroup', () => {
   })
 
   it('highlights the whole group when the inner input is invalid', () => {
+    const css = readFileSync(resolve(import.meta.dirname, '../src/styles.css'), 'utf8')
     const { container } = render(
       <InputGroup>
         <Input aria-label="Price" aria-invalid="true" />
       </InputGroup>,
     )
 
-    const group = container.firstElementChild
-    expect(group?.className).toContain('[&:has(input[aria-invalid=true])]:teal-u-border-error')
-    expect(group?.className).toContain('[&:has(input[aria-invalid=true])]:teal-u-shadow-')
+    expect(container.firstElementChild).toHaveClass('teal-input-group')
+    expect(css).toMatch(/\.teal-input-group:has\(\[aria-invalid='true'\]\) \{\s*border-color: var\(--teal-color-error\);\s*box-shadow: 0 0 0 3px/)
   })
 
   it('gives the group the same ring, outline and forced-colors treatment as a standalone input', () => {

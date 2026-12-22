@@ -1,6 +1,7 @@
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react'
 import { Check } from 'lucide-react'
 import { cn } from './cn'
+import { hoverClasses, lineClasses, plainListClasses } from './content-classes'
 
 export interface StepItem {
   /** Short name of the step, rendered next to its indicator. */
@@ -25,7 +26,7 @@ export const Steps = forwardRef<HTMLOListElement, StepsProps>(function Steps(
   return (
     <ol
       ref={ref}
-      className={cn('teal-u-flex teal-u-flex-wrap teal-u-items-center teal-u-gap-x-2 teal-u-gap-y-3', className)}
+      className={cn(plainListClasses, 'teal-u-flex teal-u-flex-wrap teal-u-items-center teal-u-gap-x-2 teal-u-gap-y-3', className)}
       {...props}
     >
       {steps.map((step, index) => {
@@ -39,8 +40,8 @@ export const Steps = forwardRef<HTMLOListElement, StepsProps>(function Steps(
             className={cn(
               'teal-u-grid teal-u-size-7 teal-u-shrink-0 teal-u-place-items-center teal-u-rounded-full teal-u-text-xs teal-u-font-bold',
               done && 'teal-u-bg-primary teal-u-text-on-primary',
-              isCurrent && 'teal-u-border-2 teal-u-border-solid teal-u-border-primary teal-u-bg-surface teal-u-text-primary',
-              !done && !isCurrent && 'teal-u-border teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)] teal-u-text-on-surface-variant',
+              isCurrent && 'teal-u-border-2 teal-u-border-solid teal-u-border-primary teal-u-text-primary',
+              !done && !isCurrent && 'teal-u-border teal-u-border-solid teal-u-border-outline teal-u-text-on-surface-variant',
             )}
           >
             {done ? (
@@ -73,13 +74,13 @@ export const Steps = forwardRef<HTMLOListElement, StepsProps>(function Steps(
           <li
             key={index}
             aria-current={isCurrent ? 'step' : undefined}
-            className="teal-u-flex teal-u-min-w-0 teal-u-flex-1 teal-u-items-center teal-u-gap-2 last:teal-u-flex-none"
+            className="teal-u-flex teal-u-min-w-0 teal-u-flex-1 max-sm:teal-u-flex-auto teal-u-items-center teal-u-gap-2 last:teal-u-flex-none"
           >
             {clickable ? (
               <button
                 type="button"
                 onClick={() => onStepClick(index)}
-                className="teal-focus-ring teal-u-flex teal-u-items-center teal-u-gap-2 teal-u-rounded-lg"
+                className={cn('teal-focus-ring -teal-u-m-1 teal-u-flex teal-u-items-center teal-u-gap-2 teal-u-rounded-lg teal-u-p-1', hoverClasses)}
               >
                 {indicator}
                 {text}
@@ -91,7 +92,7 @@ export const Steps = forwardRef<HTMLOListElement, StepsProps>(function Steps(
               </span>
             )}
             {index < steps.length - 1 ? (
-              <span aria-hidden="true" className="teal-u-h-px teal-u-min-w-4 teal-u-flex-1 teal-u-bg-outline-variant/60" />
+              <span aria-hidden="true" className={cn('teal-u-h-px teal-u-min-w-4 teal-u-flex-1', done ? 'teal-u-bg-primary' : lineClasses)} />
             ) : null}
           </li>
         )

@@ -18,9 +18,9 @@ export interface CardOwnProps {
 }
 
 const cardVariantClasses = {
-  default: 'teal-focus-ring teal-raised-surface teal-u-border teal-u-bg-surface-container teal-u-p-6',
+  default: 'teal-focus-ring teal-raised-surface teal-u-border teal-u-bg-card teal-u-p-5 sm:teal-u-p-6',
   glass:
-    'teal-u-rounded-2xl teal-u-border teal-u-border-outline-variant/30 teal-u-bg-surface/80 teal-u-p-6 teal-u-backdrop-blur-xl teal-u-shadow-overlay teal-u-text-on-surface',
+    'teal-glass teal-u-rounded-2xl teal-u-p-5 teal-u-text-on-surface sm:teal-u-p-6',
 } as const
 
 export type CardProps<C extends ElementType = 'div'> = PolymorphicProps<C, CardOwnProps>
@@ -61,6 +61,7 @@ const CardImpl = forwardRef<HTMLElement, CardProps<ElementType>>(function Card(
       className={cn(
         // ElementType makes own props any; variant is 'default' | 'glass' per the public type.
         cardVariantClasses[variant as keyof typeof cardVariantClasses],
+        isButton && 'teal-u-text-start',
         disabled && 'teal-u-pointer-events-none teal-u-opacity-55',
         className,
       )}
@@ -69,7 +70,7 @@ const CardImpl = forwardRef<HTMLElement, CardProps<ElementType>>(function Card(
       {hasHeader || actions ? (
         <div className="teal-u-mb-3 teal-u-flex teal-u-items-center teal-u-justify-between teal-u-gap-3">
           {hasHeader ? (
-            <TitleTag className="teal-u-font-headline teal-u-text-base teal-u-font-semibold teal-u-text-on-surface">
+            <TitleTag className="teal-u-m-0 teal-u-font-headline teal-u-text-base teal-u-font-semibold teal-u-text-on-surface">
               {title}
             </TitleTag>
           ) : null}

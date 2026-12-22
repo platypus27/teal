@@ -2,8 +2,22 @@ import { forwardRef, type ComponentPropsWithoutRef, type ReactNode } from 'react
 import * as SelectPrimitive from '@radix-ui/react-select'
 import { Check, ChevronDown } from 'lucide-react'
 import { cn } from './cn'
+import { checkRowClasses, popupClasses, popupPlacement, rowClasses, rowDisabledClasses, rowHighlightClasses, rowMarkClasses } from './layer-classes'
 import { fieldVariants } from './Input'
 import { isAriaTrue, mergeDescriptionIds, useFormSemantics } from './form-semantics'
+
+export const selectPopupClasses = cn(
+  popupClasses,
+  'teal-u-max-h-[var(--radix-select-content-available-height)] teal-u-min-w-[var(--radix-select-trigger-width)] teal-u-max-w-[var(--radix-select-content-available-width)] teal-u-overflow-hidden',
+)
+
+export const selectRowClasses = cn(
+  'teal-focus-ring teal-focus-inset',
+  rowClasses,
+  checkRowClasses,
+  rowHighlightClasses,
+  rowDisabledClasses,
+)
 
 export interface SelectOption {
   /** Prevents the option from being selected. */
@@ -97,25 +111,23 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
       <SelectPrimitive.Portal>
         <SelectPrimitive.Content
           position="popper"
-          sideOffset={6}
-          className={cn(
-            'teal-popper-content teal-overlay-surface teal-u-z-[var(--teal-z-popover)] teal-u-max-h-[var(--radix-select-content-available-height)] teal-u-min-w-[var(--radix-select-trigger-width)] teal-u-overflow-hidden teal-u-border teal-u-bg-surface teal-u-text-on-surface',
-          )}
+          {...popupPlacement}
+          className={selectPopupClasses}
         >
-          <SelectPrimitive.Viewport className="teal-u-p-1">
+          <SelectPrimitive.Viewport className="teal-u-p-[5px]">
             {options.map((option) => (
               <SelectPrimitive.Item
                 key={option.value}
                 value={option.value}
-                className="teal-focus-ring teal-u-relative teal-u-flex teal-u-min-h-9 teal-u-cursor-default teal-u-select-none teal-u-items-center teal-u-rounded-lg teal-u-py-2 teal-u-ps-8 teal-u-pe-3 teal-u-text-sm data-[disabled]:teal-u-pointer-events-none data-[disabled]:teal-u-opacity-45 data-[highlighted]:teal-u-bg-primary/10 data-[highlighted]:teal-u-text-primary"
+                className={selectRowClasses}
                 {...(option.disabled !== undefined ? { disabled: option.disabled } : {})}
                 {...(option.textValue || typeof option.label === 'string'
                   ? { textValue: option.textValue ?? String(option.label) }
                   : {})}
               >
-                <span className="teal-u-absolute teal-u-start-2 teal-u-flex teal-u-size-[var(--teal-icon-sm)] teal-u-items-center teal-u-justify-center">
+                <span className={rowMarkClasses}>
                   <SelectPrimitive.ItemIndicator>
-                    <Check aria-hidden="true" className="teal-u-size-[var(--teal-icon-sm)]" />
+                    <Check aria-hidden="true" strokeWidth={2.5} className="teal-u-size-[var(--teal-icon-sm)]" />
                   </SelectPrimitive.ItemIndicator>
                 </span>
                 <SelectPrimitive.ItemText>{option.label}</SelectPrimitive.ItemText>

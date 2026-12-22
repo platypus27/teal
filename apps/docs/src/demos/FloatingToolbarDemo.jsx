@@ -1,8 +1,5 @@
 import { Bold, Italic, Link, List, ListOrdered, Underline } from 'lucide-react'
-import { FloatingToolbar } from '@kryv/teal'
-
-const buttonClass =
-  'flex size-8 items-center justify-center rounded-full text-teal-on-surface-variant hover:bg-teal-surface-container-high hover:text-teal-on-surface'
+import { FloatingToolbar, IconButton } from '@kryv/teal'
 
 export function FloatingToolbarDemo({ exampleIndex = 0 }) {
   if (exampleIndex === 1) {
@@ -12,15 +9,15 @@ export function FloatingToolbarDemo({ exampleIndex = 0 }) {
           Select this <mark className="rounded bg-teal-primary/20 px-1">quoted phrase</mark> to format it.
         </p>
         <FloatingToolbar aria-label="List formatting" className="left-1/2 top-3 -translate-x-1/2">
-          <button type="button" aria-label="Bulleted list" className={buttonClass}>
-            <List className="size-4" />
-          </button>
-          <button type="button" aria-label="Numbered list" className={buttonClass}>
-            <ListOrdered className="size-4" />
-          </button>
-          <button type="button" aria-label="Insert link" className={buttonClass}>
-            <Link className="size-4" />
-          </button>
+          <IconButton size="sm" label="Bulleted list">
+            <List aria-hidden="true" />
+          </IconButton>
+          <IconButton size="sm" label="Numbered list">
+            <ListOrdered aria-hidden="true" />
+          </IconButton>
+          <IconButton size="sm" label="Insert link">
+            <Link aria-hidden="true" />
+          </IconButton>
         </FloatingToolbar>
       </div>
     )
@@ -32,15 +29,15 @@ export function FloatingToolbarDemo({ exampleIndex = 0 }) {
         Select this <mark className="rounded bg-teal-primary/20 px-1">highlighted text</mark> to format it.
       </p>
       <FloatingToolbar className="left-1/2 top-3 -translate-x-1/2">
-        <button type="button" aria-label="Bold" className={buttonClass}>
-          <Bold className="size-4" />
-        </button>
-        <button type="button" aria-label="Italic" className={buttonClass}>
-          <Italic className="size-4" />
-        </button>
-        <button type="button" aria-label="Underline" className={buttonClass}>
-          <Underline className="size-4" />
-        </button>
+        <IconButton size="sm" label="Bold">
+          <Bold aria-hidden="true" />
+        </IconButton>
+        <IconButton size="sm" label="Italic">
+          <Italic aria-hidden="true" />
+        </IconButton>
+        <IconButton size="sm" label="Underline">
+          <Underline aria-hidden="true" />
+        </IconButton>
       </FloatingToolbar>
     </div>
   )

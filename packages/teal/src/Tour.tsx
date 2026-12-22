@@ -10,6 +10,7 @@ import {
 import { Button } from './Button'
 import { Portal } from './Portal'
 import { cn } from './cn'
+import { popupClasses } from './layer-classes'
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value))
 
@@ -147,7 +148,8 @@ export const Tour = forwardRef<HTMLDivElement, TourProps>(function Tour(
         role="dialog"
         aria-labelledby={titleId}
         className={cn(
-          'teal-overlay-surface teal-u-fixed teal-u-z-[var(--teal-z-popover)] teal-u-w-80 teal-u-border teal-u-bg-surface teal-u-p-4 teal-u-text-on-surface',
+          popupClasses,
+          'teal-u-fixed teal-u-w-80 teal-u-max-w-[calc(100vw-2rem)] teal-u-p-4',
           position.centered && 'teal-u-start-1/2 teal-u-top-1/2 -teal-u-translate-x-1/2 -teal-u-translate-y-1/2',
           !position.centered && step.placement === 'top' && '-teal-u-translate-y-full',
         )}
