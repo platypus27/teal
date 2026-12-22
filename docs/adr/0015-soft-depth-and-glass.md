@@ -22,23 +22,30 @@ text readable over a backdrop we do not control, and must stay cheap to draw.
   tokens. Only layers that float use it. Content stays solid.
 - **Glass must show what is behind it**, in two strengths. Clear (62% tint by
   day, 60% by night) is for panels, bars, rails, and toasts. Thick (70% and 66%)
-  is for menus and dialogs. Measured the same way, clear glass by day lets a
-  little more of the backdrop's colour through than Apple's thin material.
+  is for menus and dialogs.
 - **Legibility comes from ink, not tint.** Inside glass, muted text uses
   `--teal-glass-muted`, and control outlines on clear glass follow it. The
   active item of a rail or sidebar has a solid base.
 - **Filters are set by measurement.** The backdrop is blurred, then lightened by
-  day and darkened by night, which moves it away from the ink. Bars and thick
-  layers use `-content` values because extra brightness bleaches pale content.
-- **Light glass stays cool.** A mist tint and low saturation cancel warm light.
-  Over Home's strongest sand, the panel's CIELAB b* stays below 2.5.
+  day and darkened by night, which moves it away from the ink. By day, bars and
+  thick layers use a lower brightness, because more would bleach pale content.
+- **Light glass is neutral.** The tint is white with a trace of grey, and most of
+  the backdrop's colour is taken out, so warm light does not turn the panel
+  cream and a cool tint does not turn it blue. The cost is that a colourful
+  object behind a light panel shows mostly as a shape. The painted panel stays
+  between -2 and 1.5 in CIELAB b*, and within 2 in a*.
+- **Glass is matte.** The edge is one even hairline. There is no gradient, inner
+  highlight, or lit top edge, because those read as reflection. On dark, solid
+  buttons lose their coloured glow and light edge, depth loses its outer ring,
+  and the tooltip is smoked glass instead of a pale slab.
 - **No bare status colour on glass.** Status goes in a Badge, or in ink beside a
   coloured icon. Where a component has only red text, such as a field error or a
   danger menu item without an icon, thick glass mixes the red towards ink and
   clear glass uses plain ink.
 - `apps/docs/tests/surfaces.spec.js` checks all of this in painted pixels: 4.5:1
   for text over art and content, 4.5:1 for main text over pure black and white,
-  3:1 for icons, the share of the backdrop that comes through, and b* over sand.
+  3:1 for icons, the share of the backdrop that comes through, neutral colour over
+  sand, haze and the app bar, and the matte finish.
 - **No glass on glass.** A nested glass layer, or a popup over an open dialog,
   is solid. The dialog scrim dims and does not blur.
 - **Glass turns solid** for reduced transparency, forced colours, browsers

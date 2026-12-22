@@ -95,10 +95,9 @@ async function worstContrast(page, inks) {
 
 const floor = { ink: 4.5, text: 4.5, status: 4.5, icon: 3 }
 
-/** Mean painted colour of the first glass panel, read in its empty bottom padding. */
-async function panelColour(page) {
-  const box = await page.locator('.teal-glass:visible').filter({ has: page.locator('h1') }).boundingBox()
-  const shot = (await page.screenshot({ scale: 'css', clip: { x: box.x + 24, y: box.y + box.height - 16, width: box.width - 48, height: 10 } })).toString('base64')
+/** Mean painted colour of a spot on the page. */
+async function paintedColour(page, clip) {
+  const shot = (await page.screenshot({ scale: 'css', clip })).toString('base64')
   return page.evaluate(async (shot) => {
     const image = new Image()
     image.src = `data:image/png;base64,${shot}`
@@ -109,11 +108,28 @@ async function panelColour(page) {
   }, shot)
 }
 
-/** CIELAB b* (D65): above zero leans yellow, below zero leans blue. */
-function labB([r, g, b]) {
+/** The greeting panel, read in its empty bottom padding. */
+async function panelColour(page) {
+  const box = await page.locator('.teal-glass:visible').filter({ has: page.locator('h1') }).boundingBox()
+  return paintedColour(page, { x: box.x + 24, y: box.y + box.height - 16, width: box.width - 48, height: 10 })
+}
+
+/** CIELAB a* and b* (D65). A neutral colour has both near zero; b* above zero is yellow, below zero is blue. */
+function hueOf([r, g, b]) {
   const [R, G, B] = [r, g, b].map((channel) => (channel / 255 <= 0.04045 ? channel / 255 / 12.92 : ((channel / 255 + 0.055) / 1.055) ** 2.4))
   const f = (t) => (t > 216 / 24389 ? Math.cbrt(t) : ((24389 / 27) * t + 16) / 116)
-  return 200 * (f(0.2126729 * R + 0.7151522 * G + 0.072175 * B) - f((0.0193339 * R + 0.119192 * G + 0.9503041 * B) / 1.08883))
+  const y = f(0.2126729 * R + 0.7151522 * G + 0.072175 * B)
+  return {
+    a: 500 * (f((0.4124564 * R + 0.3575761 * G + 0.1804375 * B) / 0.95047) - y),
+    b: 200 * (y - f((0.0193339 * R + 0.119192 * G + 0.9503041 * B) / 1.08883)),
+  }
+}
+
+function expectNeutral(colour, where) {
+  const { a, b } = hueOf(colour)
+  expect(b, `b* ${where}, too blue below, too yellow above`).toBeGreaterThan(-2)
+  expect(b, `b* ${where}, too blue below, too yellow above`).toBeLessThan(1.5)
+  expect(Math.abs(a), `a* ${where}`).toBeLessThan(2)
 }
 
 async function expectReadable(page, scope, { where, limits = floor }) {
@@ -177,7 +193,7 @@ for (const theme of ['light', 'dark']) {
       expect(bare).toEqual([])
     })
 
-    test('glass shows what is behind it, and stays cool over sand', async ({ page, browserName }) => {
+    test('glass shows what is behind it, and stays neutral by day', async ({ page, browserName }) => {
       const painted = await openGlassScene(page, 'scene=art', browserName)
       const art = page.locator('[data-scene-art]')
       const over = async (paint) => {
@@ -188,8 +204,23 @@ for (const theme of ['light', 'dark']) {
       const share = (bright[1] - dim[1]) / 96
       if (painted) expect(share, 'share of the backdrop that comes through').toBeGreaterThan(0.28)
       else expect(share, 'the solid fallback hides the backdrop').toBe(0)
-      // The strongest sand in Home's day scene. The owner does not want yellow in light mode.
-      if (theme === 'light') expect(labB(await over('rgb(176 146 84)')), 'b* over sand').toBeLessThan(2.5)
+      if (theme === 'dark') return
+      // The ground and the pale sky of Home's day scene.
+      expectNeutral(await over('rgb(165 138 84)'), 'over sand')
+      expectNeutral(await over('rgb(233 223 186)'), 'over haze')
+      await openGlassScene(page, 'scene=dashboard', browserName)
+      expectNeutral(await paintedColour(page, { x: 180, y: 4, width: 40, height: 8 }), 'on the app bar')
+    })
+
+    test('glass is matte: an even edge, no gradient, no lit rim', async ({ page }) => {
+      await openScene(page, 'scene=art')
+      const looks = await page.locator('.teal-glass:visible').evaluateAll((layers) => layers.map((layer) => {
+        const style = getComputedStyle(layer)
+        return { image: style.backgroundImage, inset: style.boxShadow.includes('inset'), edges: new Set([style.borderTopColor, style.borderRightColor, style.borderBottomColor]).size }
+      }))
+      for (const look of looks) expect(look).toEqual({ image: 'none', inset: false, edges: 1 })
+      const glow = await page.getByRole('button', { name: 'Run again' }).evaluate((button) => getComputedStyle(button).getPropertyValue('--teal-action-glow').trim())
+      expect(glow).toBe(theme === 'dark' ? '0%' : '50%')
     })
 
     test('bars stay readable while content scrolls under them', async ({ page, browserName }) => {

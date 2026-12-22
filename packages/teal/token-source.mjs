@@ -146,35 +146,32 @@ export const sharedTokens = {
      docked bar, 3 floats (menus, rails, toasts), 4 is modal (dialogs). */
   '--teal-shade-soft': { light: ink(6), dark: 'rgb(0 0 0 / 0.3)' },
   '--teal-shade-mid': { light: ink(16), dark: 'rgb(0 0 0 / 0.5)' },
-  '--teal-shade-deep': { light: ink(30), dark: 'rgb(0 0 0 / 0.8)' },
+  '--teal-shade-deep': { light: ink(30), dark: 'rgb(0 0 0 / 0.55)' },
+  /* The hairline around a floating layer. By night glass has its own edge, and a
+     black rim outside it would look like a bevel. */
+  '--teal-shade-rim': { light: ink(6), dark: 'transparent' },
   '--teal-depth-1': '0 1px 2px var(--teal-shade-soft), 0 10px 26px -10px var(--teal-shade-mid)',
   '--teal-depth-2': '0 1px 2px var(--teal-shade-mid), 0 2px 6px var(--teal-shade-soft)',
   '--teal-depth-3':
-    '0 0 0 1px var(--teal-shade-soft), 0 4px 12px var(--teal-shade-soft), 0 18px 40px -14px var(--teal-shade-deep)',
+    '0 0 0 1px var(--teal-shade-rim), 0 4px 12px var(--teal-shade-soft), 0 18px 40px -14px var(--teal-shade-deep)',
   '--teal-depth-4':
-    '0 0 0 1px var(--teal-shade-soft), 0 8px 20px var(--teal-shade-soft), 0 32px 72px -16px var(--teal-shade-deep)',
+    '0 0 0 1px var(--teal-shade-rim), 0 8px 20px var(--teal-shade-soft), 0 32px 72px -16px var(--teal-shade-deep)',
   '--teal-shadow-raised': 'var(--teal-depth-1)',
   '--teal-shadow-card': 'var(--teal-shadow-raised)',
   '--teal-shadow-overlay': 'var(--teal-depth-3)',
   /* Glass (ADR-0015): one material in two strengths. Clear is for panels, bars,
      rails and toasts; thick is for menus and dialogs, which hold dense text.
      The numbers are measured, not chosen: apps/docs/tests/surfaces.spec.js
-     fails if text on glass drops under WCAG AA, if light glass turns yellow
-     over sand, or if glass stops showing what is behind it. */
+     fails if text on glass drops under WCAG AA, if light glass leaves
+     the neutral range over sand or haze, or if glass stops showing what is behind it. */
   '--teal-glass-solid': {
     light: 'var(--teal-surface-card)',
     dark: 'var(--teal-color-surface-container)',
   },
-  /* By day the tint is a cool mist. With the low saturation below, it keeps
-     light glass from turning yellow over sand or wood. */
+  /* By day the tint is white with a trace of grey: neutral, and just under pure
+     white so a panel reads as glass beside a solid card. */
   '--teal-glass-tint': {
-    light: 'color-mix(in srgb, var(--teal-color-secondary) 8%, var(--teal-color-secondary-container))',
-    dark: 'var(--teal-glass-solid)',
-  },
-  /* Bars and thick layers sit over pale content, where the full mist would
-     look blue and extra brightness would bleach the content away. */
-  '--teal-glass-tint-content': {
-    light: 'color-mix(in srgb, var(--teal-color-secondary-container) 50%, var(--teal-color-surface))',
+    light: 'color-mix(in srgb, var(--teal-color-outline-variant) 16%, var(--teal-color-surface-container-lowest))',
     dark: 'var(--teal-glass-solid)',
   },
   '--teal-glass-clear': { light: '62%', dark: '60%' },
@@ -185,13 +182,25 @@ export const sharedTokens = {
     dark: 'color-mix(in srgb, var(--teal-color-on-surface) 86%, var(--teal-color-outline))',
   },
   '--teal-glass-blur': '12px',
-  '--teal-glass-saturation': { light: '0.35', dark: '1.3' },
-  /* Moves the backdrop away from the ink, so more of it can show. */
+  /* Low by day, so sand cannot turn a panel yellow. */
+  '--teal-glass-saturation': { light: '0.1', dark: '1.3' },
+  /* Moves the backdrop away from the ink, so more of it can show. Bars and
+     thick layers sit over pale content, which extra brightness would bleach. */
   '--teal-glass-brightness': { light: '1.5', dark: '0.76' },
   '--teal-glass-brightness-content': { light: '1.05', dark: '0.76' },
+  /* One even hairline, with no lit top edge or gradient: the glass is matte. */
   '--teal-glass-edge': { light: 'rgb(255 255 255 / 0.7)', dark: 'rgb(255 255 255 / 0.12)' },
-  '--teal-glass-highlight': { light: 'rgb(255 255 255 / 0.95)', dark: 'rgb(255 255 255 / 0.28)' },
-  '--teal-glass-sheen': { light: 'rgb(255 255 255 / 0.3)', dark: 'rgb(255 255 255 / 0.05)' },
+  /* A tooltip is dark glass on a light page. By night a pale one would glare,
+     so it is the same smoked glass as a menu. */
+  '--teal-glass-inverse': { light: 'var(--teal-color-inverse-surface)', dark: 'var(--teal-glass-solid)' },
+  '--teal-glass-inverse-ink': {
+    light: 'var(--teal-color-inverse-on-surface)',
+    dark: 'var(--teal-color-on-surface)',
+  },
+  '--teal-glass-inverse-edge': { light: 'transparent', dark: 'var(--teal-glass-edge)' },
+  /* The lit edge and coloured glow of a filled button. By night both read as shine. */
+  '--teal-action-edge': { light: 'rgb(255 255 255 / 0.16)', dark: 'transparent' },
+  '--teal-action-glow': { light: '50%', dark: '0%' },
   '--teal-scrim': { light: 'rgb(12 28 24 / 0.32)', dark: 'rgb(0 0 0 / 0.44)' },
   /* Voxel bevel: inset top highlight plus a deep ambient drop. Theme-aware
      (light value in :root, dark value in html.dark). */
@@ -254,7 +263,6 @@ export const documentationVisualTokens = [
   { name: 'Card surface', token: '--teal-surface-card' },
   { name: 'Field surface', token: '--teal-surface-field' },
   { name: 'Glass tint', token: '--teal-glass-tint' },
-  { name: 'Glass tint over content', token: '--teal-glass-tint-content' },
   { name: 'Glass strength, clear', token: '--teal-glass-clear' },
   { name: 'Glass strength, thick', token: '--teal-glass-thick' },
   { name: 'Glass muted ink', token: '--teal-glass-muted' },
@@ -264,7 +272,6 @@ export const documentationVisualTokens = [
   { name: 'Glass brightness', token: '--teal-glass-brightness' },
   { name: 'Glass brightness over content', token: '--teal-glass-brightness-content' },
   { name: 'Glass edge', token: '--teal-glass-edge' },
-  { name: 'Glass highlight', token: '--teal-glass-highlight' },
   { name: 'Dialog scrim', token: '--teal-scrim' },
   { name: 'Voxel bevel', token: '--teal-shadow-voxel' },
   { name: 'Extra-small icon', token: '--teal-icon-xs' },

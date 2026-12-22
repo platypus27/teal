@@ -227,7 +227,9 @@ describe('visual system tokens', () => {
     '--teal-surface-card',
     '--teal-surface-field',
     '--teal-glass-tint',
-    '--teal-glass-tint-content',
+    '--teal-glass-inverse',
+    '--teal-glass-inverse-ink',
+    '--teal-action-glow',
     '--teal-glass-brightness-content',
     '--teal-glass-clear',
     '--teal-glass-thick',
@@ -237,7 +239,6 @@ describe('visual system tokens', () => {
     '--teal-glass-saturation',
     '--teal-glass-brightness',
     '--teal-glass-edge',
-    '--teal-glass-highlight',
     '--teal-scrim',
   ])('publishes %s as a supported theming hook', (token) => {
     expect(css).toMatch(new RegExp(`${token}:\\s*[^;]+;`))

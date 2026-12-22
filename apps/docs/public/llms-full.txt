@@ -199,7 +199,6 @@ Override these supported CSS properties at `:root` to tune Teal without rewritin
 - **Card surface** - `--teal-surface-card`
 - **Field surface** - `--teal-surface-field`
 - **Glass tint** - `--teal-glass-tint`
-- **Glass tint over content** - `--teal-glass-tint-content`
 - **Glass strength, clear** - `--teal-glass-clear`
 - **Glass strength, thick** - `--teal-glass-thick`
 - **Glass muted ink** - `--teal-glass-muted`
@@ -209,7 +208,6 @@ Override these supported CSS properties at `:root` to tune Teal without rewritin
 - **Glass brightness** - `--teal-glass-brightness`
 - **Glass brightness over content** - `--teal-glass-brightness-content`
 - **Glass edge** - `--teal-glass-edge`
-- **Glass highlight** - `--teal-glass-highlight`
 - **Dialog scrim** - `--teal-scrim`
 - **Voxel bevel** - `--teal-shadow-voxel`
 - **Extra-small icon** - `--teal-icon-xs`

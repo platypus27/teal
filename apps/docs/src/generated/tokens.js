@@ -228,10 +228,6 @@ export default {
       "token": "--teal-glass-tint"
     },
     {
-      "name": "Glass tint over content",
-      "token": "--teal-glass-tint-content"
-    },
-    {
       "name": "Glass strength, clear",
       "token": "--teal-glass-clear"
     },
@@ -266,10 +262,6 @@ export default {
     {
       "name": "Glass edge",
       "token": "--teal-glass-edge"
-    },
-    {
-      "name": "Glass highlight",
-      "token": "--teal-glass-highlight"
     },
     {
       "name": "Dialog scrim",
