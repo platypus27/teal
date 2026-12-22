@@ -46,8 +46,15 @@ text readable over a backdrop we do not control, and must stay cheap to draw.
   for text over art and content, 4.5:1 for main text over pure black and white,
   3:1 for icons, the share of the backdrop that comes through, neutral colour over
   sand, haze and the app bar, and the matte finish.
-- **No glass on glass.** A nested glass layer, or a popup over an open dialog,
-  is solid. The dialog scrim dims and does not blur.
+- **No glass on glass.** A nested glass layer is solid, and so is a popup over an
+  open dialog. The dialog scrim dims and does not blur. A photo viewer uses the
+  darker `--teal-scrim-media`, because white text and the picture itself need it.
+- **One recipe per kind of layer.** `packages/teal/src/layer-classes.ts` holds the
+  popup, row, bar, panel, modal, scrim and tooltip classes. A component adds only
+  its size, padding and position. `layer-styles.test.ts` fails when a component
+  brings its own blur, scrim or see-through surface.
+- **Floating decides, not the name.** A bar is glass while content scrolls under
+  it. The same bar in the flow of the page is solid, and so are form controls.
 - **Glass turns solid** for reduced transparency, forced colours, browsers
   without `backdrop-filter`, and `data-teal-glass='off'` on the root element.
 - **The focus ring has two tones**: a 2px gap in the surface colour, then a 2px
@@ -62,6 +69,10 @@ text readable over a backdrop we do not control, and must stay cheap to draw.
   to a frame, so an app that detects software rendering should switch glass off.
 - The ecosystem rail keeps its geometry and takes its colour, edge, and blur from
   the glass tokens.
+- The ecosystem drawer and the settings shell no longer carry
+  `--teal-shadow-voxel`, and the settings group labels are in sentence case. This
+  replaces those two details of [ADR 0007](0007-voxel-world-palette.md). The token
+  stays for apps that use it.
 - The tooltip has no arrow, because an arrow cannot join a blurred surface
   without a visible seam.
 - The switch thumb still travels with a margin transition (ADR 0011). Every other

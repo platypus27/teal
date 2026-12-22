@@ -17,7 +17,7 @@ export const depthLevels = [
 ]
 
 export const glassRules = [
-  'Use glass only for a layer that floats over something: app bars, navigation, toolbars, menus, dialogs, sheets, toasts, tooltips, and panels over art.',
+  'Use glass only for a layer that floats over something: app bars, navigation, toolbars, menus, dialogs, sheets, toasts, tooltips, and panels over art. A bar that stays in the page, and every form control, is solid.',
   'Keep content solid: cards on a page, tables, forms, and charts.',
   'Do not put glass on glass. Teal makes a glass layer inside another, or a popup over an open dialog, solid.',
   'Use two strengths only. Clear is the default, for panels, bars, rails and toasts. Add teal-glass-thick for menus and dialogs, which hold dense text.',
