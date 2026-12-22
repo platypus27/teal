@@ -20,24 +20,27 @@ text readable over a backdrop we do not control, and must stay cheap to draw.
   strong boundary from ADR 0014.
 - **Glass is one material**, the `teal-glass` class over `--teal-glass-*`
   tokens. Only layers that float use it. Content stays solid.
-- **Glass must show what is behind it**, in two strengths. Clear (62% tint by
-  day, 60% by night) is for panels, bars, rails, and toasts. Thick (70% and 66%)
+- **Glass must show what is behind it**, in two strengths. Clear (72% tint by
+  day, 60% by night) is for panels, bars, rails, and toasts. Thick (78% and 66%)
   is for menus and dialogs.
 - **Dialogs and popups blur far more**, 72px against 12px. At 12px a primary button
   behind one stayed readable as a smudge: lightness (CIELAB L*) changed by 11
   to 19 within 40px. The limit is 2 over a button or a striped table and 3 over
-  Home's art, and at 72px it is at most 1.9 and 2.3. The tint did not change, so
-  large areas of colour come through as before. Panels, toolbars and tooltips keep
+  Home's art, and 72px stays within both. Large areas of light and shade still come
+  through. Panels, toolbars and tooltips keep
   12px.
 - **Legibility comes from ink, not tint.** Inside glass, muted text uses
   `--teal-glass-muted`, and control outlines on clear glass follow it. The
   active item of a rail or sidebar has a solid base.
 - **Filters are set by measurement.** The backdrop is blurred, then lightened by
-  day and darkened by night, which moves it away from the ink. By day, bars and
-  thick layers use a lower brightness, because more would bleach pale content.
-  A modal looks at the page through the scrim, so by day its own brightness gives
-  back the light the scrim takes, and a dialog is as white as a menu.
-- **Light glass is neutral.** The tint is white with a trace of grey, and most of
+  day and darkened by night, which moves it away from the ink. By day the
+  brightness is 1.6 everywhere. At 1.05, which menus, bars and panels had first, a
+  panel over art read as grey. A modal looks at the page through the scrim, so by
+  day its own brightness (2.1) gives back the light the scrim takes, and a dialog is
+  as white as a menu.
+- **A layer over a pale page is plain white.** Its rim and shadow set it apart, and
+  they do not depend on the glass. Only darker things behind it show through.
+- **Light glass is neutral.** The tint is white with a trace of grey (4%), and most of
   the backdrop's colour is taken out, so warm light does not turn the panel
   cream and a cool tint does not turn it blue. The cost is that a colourful
   object behind a light panel shows mostly as a shape. The painted panel stays

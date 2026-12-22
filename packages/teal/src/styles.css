@@ -127,7 +127,7 @@
     --teal-glass-red: 0%;
   }
 
-  /* Bars and thick layers are tuned for content rather than art. */
+  /* Bars and thick layers have their own brightness, because they also sit over content. */
   .teal-glass-bar,
   .teal-glass-thick {
     --teal-glass-brightness: var(--teal-glass-brightness-content);

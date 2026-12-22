@@ -168,14 +168,14 @@ export const sharedTokens = {
     light: 'var(--teal-surface-card)',
     dark: 'var(--teal-color-surface-container)',
   },
-  /* By day the tint is white with a trace of grey: neutral, and just under pure
-     white so a panel reads as glass beside a solid card. */
+  /* By day the tint is white with a trace of grey, so a panel reads as white
+     glass and stays neutral. */
   '--teal-glass-tint': {
-    light: 'color-mix(in srgb, var(--teal-color-outline-variant) 16%, var(--teal-color-surface-container-lowest))',
+    light: 'color-mix(in srgb, var(--teal-color-outline-variant) 4%, var(--teal-color-surface-container-lowest))',
     dark: 'var(--teal-glass-solid)',
   },
-  '--teal-glass-clear': { light: '62%', dark: '60%' },
-  '--teal-glass-thick': { light: '70%', dark: '66%' },
+  '--teal-glass-clear': { light: '72%', dark: '60%' },
+  '--teal-glass-thick': { light: '78%', dark: '66%' },
   /* Muted text on glass is close to full ink, so the tint can stay clear. */
   '--teal-glass-muted': {
     light: 'color-mix(in srgb, var(--teal-color-on-surface) 78%, var(--teal-color-outline))',
@@ -187,14 +187,15 @@ export const sharedTokens = {
      button or a table row, while large areas of colour still come through. */
   '--teal-glass-blur-wide': '72px',
   /* Low by day, so sand cannot turn a panel yellow. */
-  '--teal-glass-saturation': { light: '0.1', dark: '1.3' },
-  /* Moves the backdrop away from the ink, so more of it can show. Bars and
-     thick layers sit over pale content, which extra brightness would bleach. */
-  '--teal-glass-brightness': { light: '1.5', dark: '0.76' },
-  '--teal-glass-brightness-content': { light: '1.05', dark: '0.76' },
+  '--teal-glass-saturation': { light: '0.08', dark: '1.3' },
+  /* Moves the backdrop away from the ink, so more of it can show. By day it also
+     makes a panel over art read as white instead of grey. Over a pale page a layer
+     is then plain white, and its rim and shadow set it apart. */
+  '--teal-glass-brightness': { light: '1.6', dark: '0.76' },
+  '--teal-glass-brightness-content': { light: '1.6', dark: '0.76' },
   /* A modal sees the page through the scrim. By day this gives back the light the
      scrim takes, so a dialog is as white as a menu. */
-  '--teal-glass-brightness-modal': { light: '1.5', dark: '0.76' },
+  '--teal-glass-brightness-modal': { light: '2.1', dark: '0.76' },
   /* One even hairline, with no lit top edge or gradient: the glass is matte. */
   '--teal-glass-edge': { light: 'rgb(255 255 255 / 0.7)', dark: 'rgb(255 255 255 / 0.12)' },
   /* A tooltip is dark glass on a light page. By night a pale one would glare,
