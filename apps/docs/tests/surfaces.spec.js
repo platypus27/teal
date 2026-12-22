@@ -213,7 +213,20 @@ const floating = {
   'floating-panel': opened,
   'action-bar': opened,
   'sticky-header': (page) => page.locator('[data-scroller]').evaluate((scroller) => { scroller.scrollTop = 95 }),
+  // Modal layers and banners
+  drawer: opened,
+  'bottom-sheet': opened,
+  'alert-dialog': opened,
+  'prompt-dialog': opened,
+  'action-sheet': opened,
+  lightbox: opened,
+  'notification-center': press('button'),
+  'notification-center-empty': press('button'),
+  'cookie-consent': opened,
+  'blocking-overlay': opened,
 }
+/** Layers made of two glass groups. The rest are one. */
+const pairs = ['action-sheet', 'lightbox']
 
 for (const theme of ['light', 'dark']) {
   test.describe(`${theme} layers`, () => {
@@ -226,8 +239,8 @@ for (const theme of ['light', 'dark']) {
         const least = layer === 'color-picker' ? 0 : 1
         // A dock's hidden labels are solid layers inside the glass.
         const glass = page.locator('.teal-glass:not(.teal-glass .teal-glass):visible')
-        await expect(glass).toHaveCount(1)
-        if (browserName === 'chromium') expect(await filterOf(glass)).toContain('blur')
+        await expect(glass).toHaveCount(pairs.includes(layer) ? 2 : 1)
+        if (browserName === 'chromium') expect(await filterOf(glass.first())).toContain('blur')
         await expectReadable(page, '.teal-glass', { where: 'voxel art', least })
         const art = page.locator('[data-scene-art]')
         for (const paint of ['#000', '#fff']) {

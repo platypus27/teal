@@ -11,6 +11,18 @@ export const barClasses = 'teal-glass teal-glass-bar teal-u-border-solid teal-u-
 /** A panel or toolbar that stays open over the page. */
 export const panelClasses = 'teal-glass teal-glass-thick teal-u-text-on-surface'
 
+/** Dims the page behind a modal layer. It never blurs. */
+export const scrimClasses =
+  'teal-dialog-overlay teal-u-fixed teal-u-inset-0 teal-u-z-[var(--teal-z-overlay)] teal-u-bg-[color:var(--teal-scrim)]'
+
+/** A dialog, drawer or sheet over the scrim. */
+export const modalClasses =
+  'teal-glass teal-glass-thick teal-glass-modal teal-u-fixed teal-u-z-[var(--teal-z-dialog)] teal-u-text-on-surface teal-u-outline-none'
+
+/** Places a modal in the middle of the window and keeps it inside. Add its largest width. */
+export const centredClasses =
+  'teal-dialog-content teal-u-start-1/2 teal-u-top-1/2 teal-u-max-h-[calc(100vh-2rem)] teal-u-w-[calc(100%-2rem)] -teal-u-translate-x-1/2 -teal-u-translate-y-1/2 teal-u-overflow-y-auto teal-u-p-6'
+
 /** The dark label that names a control. */
 export const tooltipClasses =
   'teal-glass teal-glass-thick teal-glass-inverse teal-u-rounded-xl teal-u-px-3 teal-u-py-1.5 teal-u-text-xs teal-u-font-medium'

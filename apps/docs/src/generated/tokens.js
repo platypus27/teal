@@ -268,6 +268,10 @@ export default {
       "token": "--teal-scrim"
     },
     {
+      "name": "Photo scrim",
+      "token": "--teal-scrim-media"
+    },
+    {
       "name": "Voxel bevel",
       "token": "--teal-shadow-voxel"
     },

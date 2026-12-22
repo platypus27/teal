@@ -2,6 +2,7 @@ import { forwardRef, type ReactNode } from 'react'
 import { useControllableState } from './use-controllable-state'
 import * as DialogPrimitive from '@radix-ui/react-dialog'
 import { cn } from './cn'
+import { layerRuleClasses, panelClasses, scrimClasses } from './layer-classes'
 
 export interface ActionSheetAction {
   /** Renders the action in the destructive (error) color. */
@@ -66,7 +67,7 @@ export const ActionSheet = forwardRef<HTMLDivElement, ActionSheetProps>(function
   return (
     <DialogPrimitive.Root open={isOpen} onOpenChange={setOpen}>
       <DialogPrimitive.Portal>
-        <DialogPrimitive.Overlay className="teal-dialog-overlay teal-u-fixed teal-u-inset-0 teal-u-z-[var(--teal-z-overlay)] teal-u-bg-black/50 teal-u-backdrop-blur-sm" />
+        <DialogPrimitive.Overlay className={scrimClasses} />
         <DialogPrimitive.Content
           ref={ref}
           aria-label={title ? undefined : label}
@@ -75,9 +76,9 @@ export const ActionSheet = forwardRef<HTMLDivElement, ActionSheetProps>(function
             className,
           )}
         >
-          <div className="teal-u-overflow-hidden teal-u-rounded-2xl teal-u-border teal-u-border-[color:var(--teal-border-subtle)] teal-u-bg-surface teal-u-shadow-overlay">
+          <div className={cn(panelClasses, 'teal-u-overflow-hidden teal-u-rounded-2xl')}>
             {title || description ? (
-              <div className="teal-u-border-b teal-u-border-[color:var(--teal-border-subtle)] teal-u-px-4 teal-u-py-3 teal-u-text-center">
+              <div className="teal-u-px-4 teal-u-py-3 teal-u-text-center">
                 {title ? (
                   <DialogPrimitive.Title className="teal-u-text-sm teal-u-font-bold teal-u-text-on-surface">
                     {title}
@@ -101,11 +102,10 @@ export const ActionSheet = forwardRef<HTMLDivElement, ActionSheetProps>(function
                   setOpen(false)
                 }}
                 className={cn(
-                  'teal-focus-ring teal-u-flex teal-u-w-full teal-u-items-center teal-u-justify-center teal-u-px-4 teal-u-py-3 teal-u-text-sm teal-u-font-medium hover:teal-u-bg-surface-container-high disabled:teal-u-pointer-events-none disabled:teal-u-opacity-55',
-                  index > 0 || title || description
-                    ? 'teal-u-border-t teal-u-border-[color:var(--teal-border-subtle)]'
-                    : undefined,
-                  action.destructive ? 'teal-u-text-error' : 'teal-u-text-primary',
+                  layerRuleClasses,
+                  'teal-focus-ring teal-focus-inset first:teal-u-rounded-t-2xl last:teal-u-rounded-b-2xl teal-u-flex teal-u-w-full teal-u-items-center teal-u-justify-center teal-u-px-4 teal-u-py-3 teal-u-text-sm teal-u-font-medium hover:teal-u-bg-primary/10 disabled:teal-u-pointer-events-none disabled:teal-u-opacity-55',
+                  (index > 0 || title || description) && 'teal-u-border-t',
+                  action.destructive ? 'teal-u-text-error' : 'teal-u-text-on-surface',
                 )}
               >
                 {action.label}
@@ -115,7 +115,7 @@ export const ActionSheet = forwardRef<HTMLDivElement, ActionSheetProps>(function
           <button
             type="button"
             onClick={handleCancel}
-            className="teal-focus-ring teal-u-w-full teal-u-rounded-2xl teal-u-border teal-u-border-[color:var(--teal-border-subtle)] teal-u-bg-surface teal-u-px-4 teal-u-py-3 teal-u-text-sm teal-u-font-bold teal-u-text-on-surface teal-u-shadow-overlay hover:teal-u-bg-surface-container-high"
+            className={cn(panelClasses, 'teal-focus-ring teal-u-w-full teal-u-rounded-2xl teal-u-px-4 teal-u-py-3 teal-u-text-sm teal-u-font-bold')}
           >
             {cancelLabel}
           </button>

@@ -202,6 +202,8 @@ export const sharedTokens = {
   '--teal-action-edge': { light: 'rgb(255 255 255 / 0.16)', dark: 'transparent' },
   '--teal-action-glow': { light: '50%', dark: '0%' },
   '--teal-scrim': { light: 'rgb(12 28 24 / 0.32)', dark: 'rgb(0 0 0 / 0.44)' },
+  /* Behind a photo the page should fall away, by day and by night. */
+  '--teal-scrim-media': 'rgb(0 0 0 / 0.84)',
   /* Voxel bevel: inset top highlight plus a deep ambient drop. Theme-aware
      (light value in :root, dark value in html.dark). */
   '--teal-shadow-voxel': {
@@ -273,6 +275,7 @@ export const documentationVisualTokens = [
   { name: 'Glass brightness over content', token: '--teal-glass-brightness-content' },
   { name: 'Glass edge', token: '--teal-glass-edge' },
   { name: 'Dialog scrim', token: '--teal-scrim' },
+  { name: 'Photo scrim', token: '--teal-scrim-media' },
   { name: 'Voxel bevel', token: '--teal-shadow-voxel' },
   { name: 'Extra-small icon', token: '--teal-icon-xs' },
   { name: 'Small icon', token: '--teal-icon-sm' },

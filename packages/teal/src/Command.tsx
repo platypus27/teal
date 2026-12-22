@@ -4,7 +4,7 @@ import { Search, X } from 'lucide-react'
 import { IconButton } from './Button'
 import { cn } from './cn'
 import { Kbd } from './Kbd'
-import { layerRuleClasses, rowClasses } from './layer-classes'
+import { layerRuleClasses, modalClasses, rowClasses, scrimClasses } from './layer-classes'
 
 export interface CommandItem {
   /** Unique identifier for the item. */
@@ -104,7 +104,7 @@ export const Command = forwardRef<HTMLDivElement, CommandProps>(function Command
         {...(onOpenChange ? { onOpenChange } : {})}
       >
         <DialogPrimitive.Portal>
-          <DialogPrimitive.Overlay className="teal-dialog-overlay teal-u-fixed teal-u-inset-0 teal-u-z-[var(--teal-z-overlay)] teal-u-bg-[color:var(--teal-scrim)]" />
+          <DialogPrimitive.Overlay className={scrimClasses} />
           <DialogPrimitive.Content ref={ref} className="teal-u-fixed teal-u-inset-0 teal-u-z-[var(--teal-z-dialog)] teal-u-flex teal-u-flex-col teal-u-bg-background teal-u-text-on-surface teal-u-outline-none">
             <DialogPrimitive.Title className="teal-u-sr-only">{searchLabel}</DialogPrimitive.Title>
             {/* Radix unmounts closed dialog content, so query and highlight
@@ -132,8 +132,8 @@ export const Command = forwardRef<HTMLDivElement, CommandProps>(function Command
       {...(onOpenChange ? { onOpenChange } : {})}
     >
       <DialogPrimitive.Portal>
-        <DialogPrimitive.Overlay className="teal-dialog-overlay teal-u-fixed teal-u-inset-0 teal-u-z-[var(--teal-z-overlay)] teal-u-bg-[color:var(--teal-scrim)]" />
-        <DialogPrimitive.Content ref={ref} className="teal-dialog-content teal-glass teal-glass-thick teal-glass-modal teal-u-fixed teal-u-start-1/2 teal-u-top-[20%] teal-u-z-[var(--teal-z-dialog)] teal-u-w-[min(32rem,calc(100vw-2rem))] -teal-u-translate-x-1/2 teal-u-overflow-hidden teal-u-text-on-surface teal-u-outline-none">
+        <DialogPrimitive.Overlay className={scrimClasses} />
+        <DialogPrimitive.Content ref={ref} className={cn(modalClasses, 'teal-dialog-content teal-u-start-1/2 teal-u-top-[20%] teal-u-w-[min(32rem,calc(100vw-2rem))] -teal-u-translate-x-1/2 teal-u-overflow-hidden')}>
           <DialogPrimitive.Title className="teal-u-sr-only">{label ?? 'Command palette'}</DialogPrimitive.Title>
           {/* Radix unmounts closed dialog content, so the panel's filter and
               highlight state reset to fresh values on every open. */}

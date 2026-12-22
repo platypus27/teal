@@ -12,6 +12,7 @@ import { MentionInput } from '../src/MentionInput'
 import { Menu } from '../src/Menu'
 import { Menubar } from '../src/Menubar'
 import { NavigationMenu } from '../src/NavigationMenu'
+import { NotificationCenter } from '../src/NotificationCenter'
 import { PhoneInput } from '../src/PhoneInput'
 import { Popconfirm } from '../src/Popconfirm'
 import { Popover } from '../src/Popover'
@@ -49,6 +50,7 @@ const popups: [string, ReactElement, ((user: User) => Promise<void>)?][] = [
   ['NavigationMenu', <NavigationMenu label="Main" items={[{ type: 'panel', label: 'Products', content: 'Body' }]} />, click('Products')],
   ['AccountMenu', <AccountMenu user={{ name: 'Robin Vale' }} />, click('Robin Vale')],
   ['AppSwitcher', <AppSwitcher apps={[]} homeHref="#" homeLabel="Home" trigger={trigger} />, click('Open')],
+  ['NotificationCenter', <NotificationCenter defaultOpen items={[]} trigger={trigger} />],
   ['SplitButton', <SplitButton label="Deploy" items={items} onClick={() => {}} />, click('More actions')],
   ['MentionInput', <MentionInput aria-label="Comment" options={options} />, (user) => user.type(screen.getByRole('textbox'), '@')],
 ]

@@ -52,7 +52,7 @@ export const CodeBlock = forwardRef<HTMLDivElement, CodeBlockProps>(
 						size="sm"
 						label={copied ? "Copied" : "Copy code"}
 						onClick={copyCode}
-						className="teal-u-text-inherit teal-u-opacity-80 hover:teal-u-bg-white/10 hover:teal-u-text-inherit hover:teal-u-opacity-100"
+						className="teal-u-text-inherit teal-u-opacity-80 hover:teal-u-bg-inverse-on-surface/10 hover:teal-u-text-inherit hover:teal-u-opacity-100"
 					>
 						{copied ? (
 							<Check aria-hidden="true" />

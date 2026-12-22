@@ -4,6 +4,7 @@ import { X } from 'lucide-react'
 import { IconButton, type IconButtonProps } from './Button'
 import { VisuallyHidden } from './VisuallyHidden'
 import { cn } from './cn'
+import { centredClasses, layerRuleClasses, modalClasses, scrimClasses } from './layer-classes'
 import { RestoreFocusCapture, useRestoreFocus } from './use-restore-focus'
 
 const snapClasses = {
@@ -89,7 +90,7 @@ export const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
     >
       <DialogPrimitive.Portal>
         <RestoreFocusCapture capture={focusHandlers.captureOpener} />
-        <DialogPrimitive.Overlay className="teal-dialog-overlay teal-u-fixed teal-u-inset-0 teal-u-z-[var(--teal-z-overlay)] teal-u-bg-[color:var(--teal-scrim)]" />
+        <DialogPrimitive.Overlay className={scrimClasses} />
         <DialogPrimitive.Content
           ref={ref}
           onCloseAutoFocus={focusHandlers.onCloseAutoFocus}
@@ -97,25 +98,26 @@ export const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
           {...(isBottom ? { 'data-snap': snap } : {})}
           {...(isDrawer ? { style: { width } } : {})}
           className={cn(
+            !isFullscreen && modalClasses,
             isCenter &&
-              'teal-dialog-content teal-glass teal-glass-thick teal-glass-modal teal-u-fixed teal-u-start-1/2 teal-u-top-1/2 teal-u-z-[var(--teal-z-dialog)] teal-u-max-h-[calc(100vh-2rem)] teal-u-w-[calc(100%-2rem)] -teal-u-translate-x-1/2 -teal-u-translate-y-1/2 teal-u-overflow-y-auto teal-u-p-6 teal-u-text-on-surface teal-u-outline-none',
+              centredClasses,
             isCenter && size === 'sm' && 'teal-u-max-w-sm',
             isCenter && size === 'md' && 'teal-u-max-w-lg',
             isCenter && size === 'lg' && 'teal-u-max-w-2xl',
             isFullscreen &&
               'teal-dialog-content teal-u-fixed teal-u-inset-0 teal-u-z-[var(--teal-z-dialog)] teal-u-flex teal-u-h-dvh teal-u-w-full teal-u-flex-col teal-u-bg-background teal-u-text-on-surface teal-u-outline-none',
             isDrawer &&
-              'teal-drawer-content teal-glass teal-glass-thick teal-glass-modal teal-u-fixed teal-u-inset-y-3 teal-u-z-[var(--teal-z-dialog)] teal-u-flex teal-u-flex-col teal-u-text-on-surface teal-u-outline-none',
+              'teal-drawer-content teal-u-inset-y-3 teal-u-flex teal-u-flex-col',
             isDrawer && (placement === 'right' ? 'teal-u-end-3' : 'teal-u-start-3'),
             isBottom &&
-              'teal-bottom-sheet-content teal-glass teal-glass-thick teal-glass-modal teal-u-fixed teal-u-bottom-0 teal-u-start-1/2 teal-u-z-[var(--teal-z-dialog)] teal-u-flex teal-u-w-full teal-u-max-w-xl -teal-u-translate-x-1/2 teal-u-flex-col teal-u-rounded-b-none teal-u-border-b-0 teal-u-text-on-surface teal-u-outline-none',
+              'teal-bottom-sheet-content teal-u-bottom-0 teal-u-start-1/2 teal-u-flex teal-u-w-full teal-u-max-w-xl -teal-u-translate-x-1/2 teal-u-flex-col teal-u-rounded-b-none teal-u-border-b-0',
             isBottom && snapClasses[snap],
             className,
           )}
         >
           {isFullscreen ? (
             <>
-              <div className="teal-u-flex teal-u-shrink-0 teal-u-items-center teal-u-justify-between teal-u-gap-4 teal-u-border-0 teal-u-border-b teal-u-border-solid teal-u-border-on-surface/10 teal-u-py-4 teal-u-ps-6 teal-u-pe-4">
+              <div className={cn(layerRuleClasses, 'teal-u-flex teal-u-shrink-0 teal-u-items-center teal-u-justify-between teal-u-gap-4 teal-u-border-b teal-u-py-4 teal-u-ps-6 teal-u-pe-4')}>
                 <div>
                   {title ? (
                     <DialogPrimitive.Title className="teal-u-font-headline teal-u-text-xl teal-u-font-bold teal-u-tracking-tight teal-u-text-on-surface">
@@ -138,7 +140,7 @@ export const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
               </div>
               <div className="teal-u-flex-1 teal-u-overflow-y-auto teal-u-p-6">{children}</div>
               {footer ? (
-                <div className="teal-u-flex teal-u-shrink-0 teal-u-flex-col-reverse teal-u-gap-2 teal-u-border-0 teal-u-border-t teal-u-border-solid teal-u-border-on-surface/10 teal-u-p-6 sm:teal-u-flex-row sm:teal-u-justify-end">
+                <div className={cn(layerRuleClasses, 'teal-u-flex teal-u-shrink-0 teal-u-flex-col-reverse teal-u-gap-2 teal-u-border-t teal-u-p-6 sm:teal-u-flex-row sm:teal-u-justify-end')}>
                   {footer}
                 </div>
               ) : null}
@@ -156,7 +158,7 @@ export const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
                 <div
                   className={cn(
                     isCenter && 'teal-u-pe-10',
-                    isDrawer && 'teal-u-border-0 teal-u-border-b teal-u-border-solid teal-u-border-on-surface/10 teal-u-p-6 teal-u-pe-14',
+                    isDrawer && cn(layerRuleClasses, 'teal-u-border-b teal-u-p-6 teal-u-pe-14'),
                     isBottom && 'teal-u-shrink-0 teal-u-p-6 teal-u-pe-14 teal-u-pt-3',
                   )}
                 >
@@ -193,8 +195,7 @@ export const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
                   className={cn(
                     'teal-u-flex teal-u-flex-col-reverse teal-u-gap-2 sm:teal-u-flex-row sm:teal-u-justify-end',
                     isCenter && 'teal-u-mt-6',
-                    (isDrawer || isBottom) &&
-                      'teal-u-border-0 teal-u-border-t teal-u-border-solid teal-u-border-on-surface/10 teal-u-p-6',
+                    (isDrawer || isBottom) && cn(layerRuleClasses, 'teal-u-border-t teal-u-p-6'),
                     isBottom && 'teal-u-shrink-0',
                   )}
                 >

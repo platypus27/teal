@@ -105,6 +105,7 @@
   --teal-action-edge: rgb(255 255 255 / 0.16);
   --teal-action-glow: 50%;
   --teal-scrim: rgb(12 28 24 / 0.32);
+  --teal-scrim-media: rgb(0 0 0 / 0.84);
   --teal-shadow-voxel: 0 1px 0 rgb(255 255 255 / 0.7) inset, 0 18px 50px rgb(26 35 38 / 0.20);
   --teal-icon-xs: 0.875rem;
   --teal-icon-sm: 1rem;

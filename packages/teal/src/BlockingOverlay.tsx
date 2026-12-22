@@ -1,6 +1,7 @@
 import { forwardRef, useEffect, useRef, type HTMLAttributes, type KeyboardEvent } from 'react'
 import { LoaderCircle } from 'lucide-react'
 import { cn } from './cn'
+import { panelClasses } from './layer-classes'
 
 export interface BlockingOverlayProps extends HTMLAttributes<HTMLDivElement> {
   /** Shows the overlay and blocks interaction with the wrapped content while true. */
@@ -58,7 +59,10 @@ export const BlockingOverlay = forwardRef<HTMLDivElement, BlockingOverlayProps>(
           aria-label={label}
           tabIndex={-1}
           onKeyDown={handleKeyDown}
-          className="teal-u-absolute teal-u-inset-0 teal-u-z-10 teal-u-flex teal-u-flex-col teal-u-items-center teal-u-justify-center teal-u-gap-3 teal-u-bg-surface/80 teal-u-backdrop-blur-sm"
+          className={cn(
+            panelClasses,
+            'teal-glass-bar teal-u-absolute teal-u-inset-0 teal-u-z-10 teal-u-flex teal-u-flex-col teal-u-items-center teal-u-justify-center teal-u-gap-3 teal-u-rounded-[inherit] teal-u-outline-none',
+          )}
         >
           <LoaderCircle
             aria-hidden="true"

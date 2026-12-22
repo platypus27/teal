@@ -3,6 +3,7 @@ import * as DialogPrimitive from '@radix-ui/react-dialog'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { IconButton } from './Button'
 import { cn } from './cn'
+import { scrimClasses, tooltipClasses } from './layer-classes'
 
 export interface LightboxImage {
   /** Image URL. */
@@ -61,7 +62,7 @@ export const Lightbox = forwardRef<HTMLDivElement, LightboxProps>(function Light
       {...(onOpenChange ? { onOpenChange } : {})}
     >
       <DialogPrimitive.Portal>
-        <DialogPrimitive.Overlay className="teal-dialog-overlay teal-u-fixed teal-u-inset-0 teal-u-z-[var(--teal-z-overlay)] teal-u-bg-black/80 teal-u-backdrop-blur-sm" />
+        <DialogPrimitive.Overlay className={cn(scrimClasses, '[--teal-scrim:var(--teal-scrim-media)]')} />
         <DialogPrimitive.Content
           ref={ref}
           className={cn(
@@ -134,7 +135,7 @@ function LightboxPanel({ closeLabel, defaultIndex, images, index, label, onIndex
             className="teal-u-max-h-[80vh] teal-u-max-w-full teal-u-rounded-xl teal-u-object-contain teal-u-shadow-overlay"
           />
           {image.caption ? (
-            <figcaption className="teal-u-text-center teal-u-text-sm teal-u-text-white/80">{image.caption}</figcaption>
+            <figcaption className={cn(tooltipClasses, 'teal-u-text-center teal-u-text-sm')}>{image.caption}</figcaption>
           ) : null}
         </figure>
       ) : null}
@@ -158,7 +159,7 @@ function LightboxPanel({ closeLabel, defaultIndex, images, index, label, onIndex
           </IconButton>
           <div
             aria-live="polite"
-            className="teal-u-absolute teal-u-bottom-4 teal-u-start-1/2 -teal-u-translate-x-1/2 teal-u-rounded-full teal-u-bg-black/60 teal-u-px-3 teal-u-py-1 teal-u-text-sm teal-u-text-white"
+            className={cn(tooltipClasses, 'teal-u-absolute teal-u-bottom-4 teal-u-start-1/2 -teal-u-translate-x-1/2 teal-u-tabular-nums')}
           >
             {current + 1} of {count}
           </div>

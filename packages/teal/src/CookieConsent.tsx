@@ -3,6 +3,7 @@ import { useControllableState } from './use-controllable-state'
 import { Cookie } from 'lucide-react'
 import { Button } from './Button'
 import { cn } from './cn'
+import { panelClasses } from './layer-classes'
 
 export interface CookieConsentProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange' | 'defaultValue'> {
   /** Label of the accept button. */
@@ -72,7 +73,7 @@ export const CookieConsent = forwardRef<HTMLDivElement, CookieConsentProps>(func
       )}
       {...props}
     >
-      <div className="teal-raised-surface teal-u-mx-auto teal-u-flex teal-u-w-full teal-u-max-w-3xl teal-u-flex-col teal-u-gap-4 teal-u-border teal-u-bg-surface teal-u-p-4 teal-u-text-sm teal-u-text-on-surface sm:teal-u-flex-row sm:teal-u-items-center sm:teal-u-p-5">
+      <div className={cn(panelClasses, 'teal-u-mx-auto teal-u-flex teal-u-w-full teal-u-max-w-3xl teal-u-flex-col teal-u-gap-4 teal-u-rounded-2xl teal-u-p-4 teal-u-text-sm sm:teal-u-flex-row sm:teal-u-items-center sm:teal-u-p-5')}>
         <Cookie aria-hidden="true" className="teal-u-hidden teal-u-size-[var(--teal-icon-lg)] teal-u-shrink-0 teal-u-text-on-surface-variant sm:teal-u-block" />
         <div className="teal-u-min-w-0 teal-u-flex-1 teal-u-leading-relaxed teal-u-text-on-surface-variant">
           {message}
@@ -81,7 +82,7 @@ export const CookieConsent = forwardRef<HTMLDivElement, CookieConsentProps>(func
               {' '}
               <a
                 href={manageHref}
-                className="teal-focus-ring teal-u-rounded teal-u-font-medium teal-u-text-primary teal-u-no-underline hover:teal-u-underline"
+                className="teal-focus-ring teal-u-rounded teal-u-font-medium teal-u-text-on-surface teal-u-underline"
               >
                 {manageLabel}
               </a>

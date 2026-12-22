@@ -40,6 +40,7 @@ import {
 } from '@kryv/teal'
 import { bars } from './SurfaceBars'
 import { layers } from './SurfaceLayers'
+import { modals } from './SurfaceModals'
 
 /**
  * Whole-screen scenes that put real components in the situations the surface
@@ -300,7 +301,7 @@ function LayerScene({ layer }) {
     <div className="relative isolate min-h-dvh p-4 text-teal-on-surface sm:p-6">
       <VoxelField />
       <h1 className="sr-only">Layer</h1>
-      <div id="layer" className="w-fit min-w-72 max-w-full">{{ ...layers, ...bars }[layer]}</div>
+      <div id="layer" className="w-fit min-w-72 max-w-full">{{ ...layers, ...bars, ...modals }[layer]}</div>
     </div>
   )
 }
