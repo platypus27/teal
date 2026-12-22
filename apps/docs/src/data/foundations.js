@@ -24,7 +24,32 @@ export const glassRules = [
   'Get legibility from the ink, not from more tint. Inside glass, muted text and clear-glass outlines switch to a stronger tone by themselves.',
   'Do not put bare status colours on glass. Use a Badge, which has a solid base, or ink text beside a coloured icon. Write links in ink with an underline.',
   'Show at most four blurred surfaces at once over a moving scene, and never animate the blur.',
-  "Without a GPU, set data-teal-glass='off' on the root element. Reduced transparency, forced colours, and browsers without backdrop-filter get solid surfaces automatically.",
+  "Reduced transparency, forced colours, and browsers without backdrop-filter get solid surfaces automatically. For anything else, set data-teal-glass='off' on the root element.",
+]
+
+export const glassExample = `<div className="teal-glass rounded-[var(--teal-radius-surface)] p-5">Clear: panels, bars, rails, toasts</div>
+<div className="teal-glass teal-glass-thick rounded-[var(--teal-radius-overlay)] p-5">Thick: menus and dialogs</div>`
+
+export const glassOffNotes = [
+  'The browser draws without a GPU. Blur then costs about 2 milliseconds a frame for each small panel. Teal cannot see this by itself, so the application has to check.',
+  'The page needs more than four blurred surfaces over a moving scene.',
+  'Do not set it for dark mode, for small screens, or to fix contrast. Those already work, and a contrast problem deserves a bug report.',
+]
+
+export const glassOffExample = `const gl = document.createElement('canvas').getContext('webgl')
+const info = gl?.getExtension('WEBGL_debug_renderer_info')
+const renderer = info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : ''
+
+if (!gl || /swiftshader|llvmpipe|software|basic render/i.test(renderer)) {
+  document.documentElement.dataset.tealGlass = 'off'
+}`
+
+export const contentRules = [
+  'A card, table, list or chart is solid. It rests on the page with a soft shadow and a hairline edge.',
+  'Code, logs and raw data sit in a sunken pane that follows the theme.',
+  'Hover is a trace of ink, and selection a trace of the primary colour. Both show on a page and on a card, in both themes.',
+  'A chart never tells values apart by colour alone. Lines have their own marker or dash, bars and slices their own texture, and the legend shows the same mark.',
+  'Charts, code and logs read from left to right in every language. Everything else follows the reading direction.',
 ]
 
 export const shapeNotes = [

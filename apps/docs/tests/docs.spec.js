@@ -37,6 +37,12 @@ test.describe('module accessibility', () => {
         if (moduleId === 'popover') await page.locator('#examples').getByRole('button', { name: 'Filters' }).first().click()
         if (moduleId === 'toast') await page.getByRole('button', { name: 'Show toast' }).click()
         await page.waitForTimeout(250)
+        const layer = { tooltip: '[data-radix-popper-content-wrapper]', menu: '[role="menu"]', popover: '.teal-popper-content[role="dialog"]', toast: 'li[data-state="open"]' }[moduleId]
+        if (layer) {
+          await expect(page.locator(layer).first()).toBeVisible()
+          // A slow host can still be fading the layer in, and axe would measure half-faded text.
+          await expect.poll(() => page.locator(layer).first().evaluate((node) => node.getAnimations({ subtree: true }).filter((item) => item.playState === 'running' && item.effect?.getComputedTiming().iterations !== Infinity).length)).toBe(0)
+        }
       }
 
       // Wait for the related-module cards' padded hit areas before axe measures them.
@@ -127,6 +133,22 @@ test('visual QA typography is locally served and ready before capture', async ({
   expect(typography.externalStylesheet).toBe(false)
   expect(typography.manrope).toBe(true)
   expect(typography.jakarta).toBe(true)
+})
+
+test('the foundations example switches glass off for the page, and back on', async ({ page }) => {
+  await page.goto('/foundations')
+  const panel = page.locator('.teal-glass-thick', { hasText: 'Thick' })
+  const filter = () => panel.evaluate((element) => {
+    const style = getComputedStyle(element)
+    return style.backdropFilter || style.webkitBackdropFilter || 'none'
+  })
+  await expect.poll(filter).toContain('blur')
+  const glass = page.getByRole('switch', { name: 'Glass' })
+  await glass.click()
+  await expect(page.locator('html')).toHaveAttribute('data-teal-glass', 'off')
+  await expect.poll(filter).toBe('none')
+  await glass.click()
+  await expect(page.locator('html')).not.toHaveAttribute('data-teal-glass', 'off')
 })
 
 test('module pages match the approved desktop visual baseline', async ({ page, browserName, isMobile }) => {

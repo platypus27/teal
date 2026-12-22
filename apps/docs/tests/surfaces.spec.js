@@ -597,6 +597,16 @@ test('steps wrap on a phone instead of running into each other', async ({ page }
   }
 })
 
+test('the text of an alert stays beside its icon when a grid stretches the alert', async ({ page }) => {
+  await openContent(page, 'content-feedback', 1440)
+  const alert = page.locator('#content :is([role="status"], [role="alert"]):has(> .teal-icon-tile):has(p)').first()
+  const drop = await alert.evaluate((node) => {
+    node.style.height = '160px'
+    return node.querySelector('p').getBoundingClientRect().top - node.querySelector('.teal-icon-tile').getBoundingClientRect().top
+  })
+  expect(Math.abs(drop)).toBeLessThan(8)
+})
+
 test('controls inside content are big enough to hit', async ({ page }) => {
   for (const id of ['content-feedback', 'content-cards', 'content-text']) {
     await openContent(page, id, 390)

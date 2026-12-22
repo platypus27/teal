@@ -93,7 +93,13 @@ export const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
           {icon ?? <VariantIcon />}
         </span>
       )}
-      <div className="teal-u-min-w-0 teal-u-flex-1 teal-u-self-center teal-u-break-words">
+      <div
+        className={cn(
+          'teal-u-min-w-0 teal-u-flex-1 teal-u-break-words',
+          // One line sits level with the icon tile, and more lines start beside it, however tall the alert gets.
+          resolvedAppearance === 'banner' ? 'teal-u-self-center' : 'teal-u-flex teal-u-min-h-8 teal-u-flex-col teal-u-justify-center',
+        )}
+      >
         {title ? <p className="teal-u-m-0 teal-u-font-semibold">{title}</p> : null}
         {children ? <div className={cn('teal-u-leading-relaxed teal-u-text-on-surface-variant', title && 'teal-u-mt-0.5')}>{children}</div> : null}
       </div>

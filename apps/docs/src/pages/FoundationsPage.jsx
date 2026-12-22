@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Check, Copy } from 'lucide-react'
-import { toast } from '@kryv/teal'
+import { Badge, Button, Card, Switch, toast } from '@kryv/teal'
+import { CodeBlock } from '../components/CodeBlock.jsx'
 import { Page, Section } from '../components/Page.jsx'
-import { colorTokens, depthLevels, glassRules, shapeNotes, typeNotes, typeTokens, visualTokens } from '../data/foundations.js'
+import { colorTokens, contentRules, depthLevels, glassExample, glassOffExample, glassOffNotes, glassRules, shapeNotes, typeNotes, typeTokens, visualTokens } from '../data/foundations.js'
 import { foundationsMarkdown } from '../lib/markdown.js'
 
 const shapeStyles = [
@@ -24,6 +25,39 @@ function useCopyToken() {
     }
   }
   return { copied, copy }
+}
+
+const tone = (name, share) => `color-mix(in srgb, var(--teal-color-${name}) ${share}%, var(--teal-color-surface))`
+const scenery = `linear-gradient(135deg, ${tone('primary', 40)}, ${tone('tertiary', 25)}, ${tone('secondary', 40)})`
+
+/** Glass over something to see through it, with the switch an application would set. */
+function GlassExample() {
+  const [glass, setGlass] = useState(true)
+  useEffect(() => {
+    const root = document.documentElement
+    if (glass) return
+    root.dataset.tealGlass = 'off'
+    return () => { delete root.dataset.tealGlass }
+  }, [glass])
+  return (
+    <div className="grid gap-4">
+      <div className="relative grid gap-5 overflow-hidden rounded-[var(--teal-radius-surface)] p-6 sm:grid-cols-2 sm:p-10" style={{ background: scenery }}>
+        <div aria-hidden="true" className="absolute -bottom-10 start-1/3 size-44 rounded-full bg-teal-primary" />
+        <div aria-hidden="true" className="absolute end-10 top-6 size-20 rounded-full bg-teal-warning/60" />
+        <div className="teal-glass relative grid content-start gap-2 rounded-[var(--teal-radius-surface)] p-5 text-sm">
+          <strong className="font-semibold">Clear</strong>
+          <span className="text-teal-on-surface">Panels, bars, rails and toasts.</span>
+          <Badge variant="success" className="justify-self-start">All photos are safe</Badge>
+        </div>
+        <div className="teal-glass teal-glass-thick relative grid content-start gap-2 rounded-[var(--teal-radius-overlay)] p-5 text-sm">
+          <strong className="font-semibold">Thick</strong>
+          <span className="text-teal-on-surface">Menus and dialogs, which hold dense text.</span>
+          <Button size="sm" className="justify-self-start">Save</Button>
+        </div>
+      </div>
+      <Switch className="max-w-md" label="Glass" description="Off sets data-teal-glass='off' on the root element of this page." checked={glass} onCheckedChange={setGlass} />
+    </div>
+  )
 }
 
 export function FoundationsPage() {
@@ -111,6 +145,22 @@ export function FoundationsPage() {
         <ul className="grid max-w-2xl list-disc gap-2 ps-5 text-sm leading-relaxed text-teal-on-surface-variant">
           {glassRules.map((rule) => <li key={rule}>{rule}</li>)}
         </ul>
+        <div className="mt-6 grid gap-4">
+          <GlassExample />
+          <CodeBlock code={glassExample} lang="jsx" label="glass.jsx" />
+        </div>
+        <h3 className="mb-3 mt-8 font-teal-headline text-lg font-bold">When to switch glass off</h3>
+        <ul className="mb-4 grid max-w-2xl list-disc gap-2 ps-5 text-sm leading-relaxed text-teal-on-surface-variant">
+          {glassOffNotes.map((note) => <li key={note}>{note}</li>)}
+        </ul>
+        <CodeBlock code={glassOffExample} lang="js" label="glass-off.js" />
+      </Section>
+      <Section title="Content" description="Everything that rests on the page is solid, with soft depth.">
+        <Card>
+          <ul className="grid max-w-2xl list-disc gap-2 ps-5 text-sm leading-relaxed text-teal-on-surface-variant">
+            {contentRules.map((rule) => <li key={rule}>{rule}</li>)}
+          </ul>
+        </Card>
       </Section>
       <Section title="Shape, spacing, and motion">
         <div className="grid gap-4 sm:grid-cols-3">

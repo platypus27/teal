@@ -159,6 +159,7 @@ export function useFittedWidth(width: number, ref: Ref<HTMLDivElement>) {
     if (!element) return
     const measure = () => setAvailable(element.clientWidth || width)
     measure()
+    if (typeof ResizeObserver === 'undefined') return
     const observer = new ResizeObserver(measure)
     observer.observe(element)
     return () => observer.disconnect()

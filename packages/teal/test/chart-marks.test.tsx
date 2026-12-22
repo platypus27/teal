@@ -83,6 +83,18 @@ describe('charts stay readable', () => {
     for (const dot of container.querySelectorAll('circle')) expect(Number(dot.getAttribute('cy'))).toBeGreaterThanOrEqual(12)
   })
 
+  it('still draws where ResizeObserver does not exist, such as in the tests of an application', () => {
+    vi.stubGlobal('ResizeObserver', undefined)
+    try {
+      render(<BarChart label="Bars" labels={['Mon']} series={[{ name: 'Gateway', data: [1] }]} />)
+      render(<Heatmap aria-label="Heat" columnLabels={['A']} rows={[{ label: 'Mon', values: [1] }]} />)
+      expect(screen.getByRole('img', { name: 'Bars' })).toBeInTheDocument()
+      expect(screen.getByRole('img', { name: 'Heat' })).toBeInTheDocument()
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+
   it('hides the data table in a box, because a hidden table keeps its width and widens the page', () => {
     render(<BarChart label="Bars" labels={['Mon']} series={[{ name: 'Gateway', data: [1] }]} />)
     const table = screen.getByRole('table', { name: 'Bars' })

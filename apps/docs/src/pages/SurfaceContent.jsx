@@ -64,9 +64,15 @@ const long = 'Nightly backup of the photo library to the second house, with ever
 const word = 'harbour-at-dawn-with-a-rather-long-file-name-that-never-breaks.jpg'
 const at = '2026-12-22T09:30:00Z'
 const time = () => '22 Dec, 09:30'
+/** @type {('neutral' | 'info' | 'success' | 'warning' | 'danger')[]} */
 const variants = ['neutral', 'info', 'success', 'warning', 'danger']
+/** @type {import('@kryv/teal').HealthIndicatorStatus[]} */
+const healthStates = ['healthy', 'degraded', 'down', 'stale', 'unknown', 'loading']
+/** @type {import('@kryv/teal').TimelineTone[]} */
+const tones = ['neutral', 'primary', 'success', 'warning', 'danger']
 const picture = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180"><rect width="320" height="180" fill="#5b8f86"/><circle cx="230" cy="60" r="28" fill="#f3d9b1"/><path d="M0 180V130L90 70L170 140L240 100L320 150V180Z" fill="#1f4d46"/></svg>')}`
 
+/** @returns {import('react').ReactNode} */
 function Broken() {
   throw new Error('Synthetic failure')
 }
@@ -94,7 +100,7 @@ export const content = {
               <Chip label="Plain" /><Chip label="Selected" selected /><Chip label="Removable" onRemove={noop} /><Chip label="Locked" disabled onRemove={noop} />
             </div>
             <div className="flex flex-wrap items-center gap-4">{variants.map((variant) => <StatusDot key={variant} variant={variant} label={variant} />)}<StatusDot pulse label="Live" /></div>
-            <div className="flex flex-wrap gap-3">{['healthy', 'degraded', 'down', 'stale', 'unknown', 'loading'].map((status) => <HealthIndicator key={status} status={status} />)}</div>
+            <div className="flex flex-wrap gap-3">{healthStates.map((status) => <HealthIndicator key={status} status={status} />)}</div>
             <div className="flex flex-wrap gap-4"><SaveStatus status="saved" /><SaveStatus status="saving" /><SaveStatus status="error" /><NetworkStatus /></div>
             <div className="flex items-center gap-4"><Spinner size="sm" /><Spinner /><Progress shape="circle" label="Import" value={64} /><Progress shape="circle" label="Waiting" /></div>
             <Progress label="Copy" value={36} />
@@ -135,7 +141,7 @@ export const content = {
       <div className="grid grid-cols-1 min-w-0 gap-5 md:grid-cols-2">
         <Accordion defaultValue="a" items={[{ value: 'a', title: 'Sign-in messages', content: 'A message when a new device signs in.' }, { value: 'b', title: long, content: 'Hidden' }, { value: 'c', title: 'Recovery keys', content: 'Hidden', disabled: true }]} />
         <Card className="min-w-0" title="History">
-          <Timeline items={['neutral', 'primary', 'success', 'warning', 'danger'].map((tone) => ({ id: tone, tone, title: tone === 'warning' ? word : `Event, ${tone}`, description: 'What happened', timestamp: '09:30' }))} />
+          <Timeline items={tones.map((tone) => ({ id: tone, tone, title: tone === 'warning' ? word : `Event, ${tone}`, description: 'What happened', timestamp: '09:30' }))} />
         </Card>
         <Card className="min-w-0" title="Activity">
           <ActivityFeed groupByDay formatDay={() => 'Tuesday'} formatTime={time} items={[{ id: 'a', actor: 'Robin Vale', action: 'added 12 photos', timestamp: at }, { id: 'b', actor: 'Sam', action: `renamed ${word}`, timestamp: at }]} />

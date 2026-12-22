@@ -15,6 +15,7 @@ export function useOverflowing<Content extends Element>() {
 
     const measure = () => setOverflowing(viewport.scrollWidth - viewport.clientWidth > 1)
     measure()
+    if (typeof ResizeObserver === 'undefined') return
     observerRef.current = new ResizeObserver(measure)
     observerRef.current.observe(viewport)
     if (contentRef.current) observerRef.current.observe(contentRef.current)

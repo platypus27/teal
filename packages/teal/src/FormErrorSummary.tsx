@@ -53,14 +53,14 @@ export const FormErrorSummary = forwardRef<HTMLDivElement, FormErrorSummaryProps
         <CircleAlert />
       </span>
       <div className="teal-u-min-w-0 teal-u-flex-1">
-        <p className="teal-u-font-semibold">{title}</p>
-        <ul className="teal-u-mt-1 teal-u-list-disc teal-u-space-y-1 teal-u-ps-5">
+        <p className="teal-u-m-0 teal-u-font-semibold">{title}</p>
+        <ul className="teal-u-mb-0 teal-u-mt-1 teal-u-list-disc teal-u-space-y-1 teal-u-ps-5">
           {errors.map((error) => (
             <li key={error.fieldId}>
               <a
                 href={`#${error.fieldId}`}
                 onClick={(event) => handleClick(event, error)}
-                className="teal-focus-ring teal-u-rounded-sm teal-u-font-medium teal-u-text-error teal-u-underline teal-u-underline-offset-2 hover:teal-u-text-error-dim"
+                className="teal-focus-ring teal-u-rounded-sm teal-u-font-medium teal-u-text-error teal-u-underline teal-u-underline-offset-2 hover:teal-u-text-on-surface"
               >
                 {error.label ? `${error.label}: ${error.message}` : error.message}
               </a>

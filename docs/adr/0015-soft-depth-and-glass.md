@@ -57,6 +57,18 @@ text readable over a backdrop we do not control, and must stay cheap to draw.
   brings its own blur, scrim or see-through surface.
 - **Floating decides, not the name.** A bar is glass while content scrolls under
   it. The same bar in the flow of the page is solid, and so are form controls.
+- **Content has recipes too.** `packages/teal/src/content-classes.ts` holds the
+  card, the sunken pane for code and logs, the hover and the selection. Hover is a
+  trace of ink, because the old hover colour equals the card colour in dark mode.
+  CodeBlock no longer inverts the theme.
+- **Charts do not rely on colour.** `chart-marks.tsx` gives each series a marker, a
+  dash and a texture beside its colour from ADR 0014. A chart redraws at the width
+  it has, so its text keeps its size on a phone, and its axis ends on a round value
+  past the data.
+- **Charts, code and logs read from left to right** in every language. Arrows,
+  progress and sliding parts follow the reading direction.
+- **A QR code is always dark on white**, because many scanners cannot read an
+  inverted one.
 - **Glass turns solid** for reduced transparency, forced colours, browsers
   without `backdrop-filter`, and `data-teal-glass='off'` on the root element.
 - **The focus ring has two tones**: a 2px gap in the surface colour, then a 2px
