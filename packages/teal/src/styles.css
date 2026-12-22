@@ -27,6 +27,7 @@
   }
 
   .teal-raised-surface {
+    --teal-ground: var(--teal-surface-card);
     --teal-rest-shadow: var(--teal-shadow-raised);
     border-radius: var(--teal-radius-surface);
     box-shadow: var(--teal-rest-shadow);
@@ -560,6 +561,10 @@
 
   .teal-track {
     outline: 1px solid CanvasText;
+  }
+
+  .teal-action.teal-action {
+    border: 1px solid;
   }
 
   .teal-chart.teal-chart * {

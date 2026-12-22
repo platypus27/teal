@@ -122,7 +122,7 @@ export const ActivityFeed = forwardRef<HTMLDivElement, ActivityFeedProps>(functi
           <Avatar size="sm" name={item.actor} {...(item.avatarSrc !== undefined ? { src: item.avatarSrc } : {})} />
         )}
         <div className="teal-u-min-w-0">
-          <p className="teal-u-text-sm teal-u-text-on-surface">
+          <p className="teal-u-m-0 teal-u-text-sm teal-u-text-on-surface">
             <span className="teal-u-font-semibold">{item.actor}</span> {item.action}
           </p>
           <time
@@ -148,7 +148,7 @@ export const ActivityFeed = forwardRef<HTMLDivElement, ActivityFeedProps>(functi
         className="teal-focus-ring teal-u-rounded-lg teal-u-p-2"
       >
         {dayLabel ? (
-          <h3 className="teal-u-mb-1 teal-u-text-xs teal-u-font-semibold teal-u-uppercase teal-u-tracking-wider teal-u-text-on-surface-variant">
+          <h3 className="teal-u-m-0 teal-u-mb-1 teal-u-text-xs teal-u-font-semibold teal-u-uppercase teal-u-tracking-wider teal-u-text-on-surface-variant">
             {dayLabel}
           </h3>
         ) : null}
@@ -167,7 +167,7 @@ export const ActivityFeed = forwardRef<HTMLDivElement, ActivityFeedProps>(functi
       {...props}
     >
       {items.length === 0 ? (
-        <p className="teal-u-text-sm teal-u-text-on-surface-variant">{emptyMessage}</p>
+        <p className="teal-u-m-0 teal-u-text-sm teal-u-text-on-surface-variant">{emptyMessage}</p>
       ) : (
         groups.map((group, groupIndex) => (
           <section key={group.day ? group.day.toDateString() : 'all'} className={cn(groupIndex > 0 && 'teal-u-mt-2')}>

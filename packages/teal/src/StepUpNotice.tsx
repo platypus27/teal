@@ -25,7 +25,7 @@ export const StepUpNotice = forwardRef<HTMLDivElement, StepUpNoticeProps>(functi
       {...(onDismiss !== undefined ? { onDismiss } : {})}
       {...(className !== undefined ? { className } : {})}
     >
-      <p>{children}</p>
+      <p className="teal-u-m-0">{children}</p>
       {action ? <div className="teal-u-mt-3">{action}</div> : null}
     </Alert>
   )

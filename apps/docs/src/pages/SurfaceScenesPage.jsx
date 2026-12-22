@@ -39,6 +39,7 @@ import {
   toast,
 } from '@kryv/teal'
 import { bars } from './SurfaceBars'
+import { content as contentScenes } from './SurfaceContent'
 import { data } from './SurfaceData'
 import { forms } from './SurfaceForms'
 import { layers } from './SurfaceLayers'
@@ -313,7 +314,7 @@ function ContentScene({ content }) {
   return (
     <div className="min-h-dvh bg-[var(--teal-surface-page)] p-4 text-teal-on-surface sm:p-6">
       <h1 className="sr-only">Content</h1>
-      <div id="content">{data[content]}</div>
+      <div id="content">{{ ...data, ...contentScenes }[content]}</div>
     </div>
   )
 }

@@ -2,6 +2,7 @@ import { forwardRef, useState, type HTMLAttributes } from 'react'
 import { ChevronDown, ChevronRight, Reply } from 'lucide-react'
 import { Avatar } from './Avatar'
 import { cn } from './cn'
+import { hoverClasses, plainListClasses } from './content-classes'
 
 export interface CommentThreadComment {
   /** Name shown as the comment author. */
@@ -58,7 +59,7 @@ function CommentNode({ comment, depth, formatTime, onReply }: CommentNodeProps) 
       <div className="teal-u-flex teal-u-items-start teal-u-gap-3">
         <Avatar size="sm" name={comment.author} {...(comment.avatarSrc !== undefined ? { src: comment.avatarSrc } : {})} />
         <div className="teal-u-min-w-0 teal-u-flex-1">
-          <p className="teal-u-flex teal-u-flex-wrap teal-u-items-baseline teal-u-gap-x-2 teal-u-text-sm">
+          <p className="teal-u-m-0 teal-u-flex teal-u-flex-wrap teal-u-items-baseline teal-u-gap-x-2 teal-u-text-sm">
             <span className="teal-u-font-semibold teal-u-text-on-surface">{comment.author}</span>
             {comment.timestamp !== undefined ? (
               <time
@@ -69,14 +70,14 @@ function CommentNode({ comment, depth, formatTime, onReply }: CommentNodeProps) 
               </time>
             ) : null}
           </p>
-          <p className="teal-u-mt-0.5 teal-u-text-sm teal-u-leading-relaxed teal-u-text-on-surface">{comment.body}</p>
-          <div className="teal-u-mt-1 teal-u-flex teal-u-items-center teal-u-gap-1">
+          <p className="teal-u-m-0 teal-u-mt-0.5 teal-u-break-words teal-u-text-sm teal-u-leading-relaxed teal-u-text-on-surface">{comment.body}</p>
+          <div className="-teal-u-ms-1.5 teal-u-mt-1 teal-u-flex teal-u-items-center teal-u-gap-1">
             {onReply ? (
               <button
                 type="button"
                 aria-label={`Reply to ${comment.author}`}
                 onClick={() => onReply(comment)}
-                className="teal-focus-ring teal-u-inline-flex teal-u-items-center teal-u-gap-1 teal-u-rounded-md teal-u-px-1.5 teal-u-py-0.5 teal-u-text-xs teal-u-font-semibold teal-u-text-primary hover:teal-u-bg-surface-container-high"
+                className={cn('teal-focus-ring teal-u-inline-flex teal-u-items-center teal-u-gap-1 teal-u-min-h-6 teal-u-rounded-lg teal-u-px-1.5 teal-u-text-xs teal-u-font-semibold teal-u-text-primary', hoverClasses)}
               >
                 <Reply aria-hidden="true" className="teal-u-size-3.5" />
                 Reply
@@ -88,12 +89,12 @@ function CommentNode({ comment, depth, formatTime, onReply }: CommentNodeProps) 
                 aria-expanded={expanded}
                 aria-label={expanded ? `Collapse replies to ${comment.author}` : `Show replies to ${comment.author}`}
                 onClick={() => setExpanded((value) => !value)}
-                className="teal-focus-ring teal-u-inline-flex teal-u-items-center teal-u-gap-1 teal-u-rounded-md teal-u-px-1.5 teal-u-py-0.5 teal-u-text-xs teal-u-font-semibold teal-u-text-on-surface-variant hover:teal-u-bg-surface-container-high"
+                className={cn('teal-focus-ring teal-u-inline-flex teal-u-items-center teal-u-gap-1 teal-u-min-h-6 teal-u-rounded-lg teal-u-px-1.5 teal-u-text-xs teal-u-font-semibold teal-u-text-on-surface-variant', hoverClasses)}
               >
                 {expanded ? (
                   <ChevronDown aria-hidden="true" className="teal-u-size-3.5" />
                 ) : (
-                  <ChevronRight aria-hidden="true" className="teal-u-size-3.5" />
+                  <ChevronRight aria-hidden="true" className="teal-flip teal-u-size-3.5" />
                 )}
                 {expanded ? 'Collapse' : `${replies.length} ${replies.length === 1 ? 'reply' : 'replies'}`}
               </button>
@@ -102,7 +103,7 @@ function CommentNode({ comment, depth, formatTime, onReply }: CommentNodeProps) 
         </div>
       </div>
       {hasReplies && expanded ? (
-        <ul className="teal-u-mt-3 teal-u-flex teal-u-flex-col teal-u-gap-3">
+        <ul className={cn(plainListClasses, 'teal-u-mt-3 teal-u-flex teal-u-flex-col teal-u-gap-3')}>
           {replies.map((reply) => (
             <CommentNode key={reply.id} comment={reply} depth={depth + 1} formatTime={formatTime} onReply={onReply} />
           ))}
@@ -118,7 +119,7 @@ export const CommentThread = forwardRef<HTMLDivElement, CommentThreadProps>(func
 ) {
   return (
     <div ref={ref} aria-label={label} className={cn('teal-u-flex teal-u-flex-col', className)} {...props}>
-      <ul className="teal-u-flex teal-u-flex-col teal-u-gap-4">
+      <ul className={cn(plainListClasses, 'teal-u-flex teal-u-flex-col teal-u-gap-4')}>
         {comments.map((comment) => (
           <CommentNode key={comment.id} comment={comment} depth={0} formatTime={formatTime} onReply={onReply} />
         ))}

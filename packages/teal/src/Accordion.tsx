@@ -2,6 +2,7 @@ import { forwardRef, type ReactNode } from 'react'
 import * as AccordionPrimitive from '@radix-ui/react-accordion'
 import { ChevronDown } from 'lucide-react'
 import { cn } from './cn'
+import { cardClasses, ruledRowClasses } from './content-classes'
 
 export interface AccordionItem {
   /** Panel content rendered while the item is open. */
@@ -59,7 +60,7 @@ export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Acc
   return (
     <AccordionPrimitive.Root
       ref={ref}
-      className={cn('teal-raised-surface teal-u-divide-y teal-u-divide-outline-variant/40 teal-u-border teal-u-bg-surface-container', className)}
+      className={cn(cardClasses, className)}
       {...modeProps}
     >
       {items.map((item) => (
@@ -67,9 +68,9 @@ export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Acc
           key={item.value}
           value={item.value}
           {...(item.disabled !== undefined ? { disabled: item.disabled } : {})}
-          className="teal-u-px-4"
+          className={cn(ruledRowClasses, 'teal-u-px-4')}
         >
-          <AccordionPrimitive.Header className="teal-u-flex">
+          <AccordionPrimitive.Header className="teal-u-m-0 teal-u-flex">
             <AccordionPrimitive.Trigger className="teal-focus-ring teal-u-group teal-u-flex teal-u-flex-1 teal-u-items-center teal-u-justify-between teal-u-gap-2 teal-u-rounded-lg teal-u-py-4 teal-u-text-start teal-u-text-sm teal-u-font-semibold teal-u-text-on-surface hover:teal-u-text-primary disabled:teal-u-pointer-events-none disabled:teal-u-opacity-45">
               {item.title}
               <ChevronDown

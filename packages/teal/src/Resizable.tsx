@@ -14,6 +14,7 @@ import {
   type RefAttributes,
 } from 'react'
 import { cn } from './cn'
+import { isRtl } from './is-rtl'
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value))
 
@@ -142,7 +143,8 @@ const ResizableHandleImpl = forwardRef<HTMLDivElement, InternalHandleProps>(func
         const containerSize = _getContainerSize()
         if (containerSize <= 0) return
         const position = horizontal ? event.clientX : event.clientY
-        _resize(_index, ((position - drag.position) / containerSize) * 100)
+        const travel = position - drag.position
+        _resize(_index, ((horizontal && isRtl(event.currentTarget) ? -travel : travel) / containerSize) * 100)
         drag.position = position
       }}
       onPointerUp={endDrag}
@@ -150,10 +152,10 @@ const ResizableHandleImpl = forwardRef<HTMLDivElement, InternalHandleProps>(func
       onKeyDown={(event: KeyboardEvent<HTMLDivElement>) => {
         onKeyDown?.(event)
         if (disabled || event.defaultPrevented || !_resize) return
-        if (event.key === (horizontal ? 'ArrowLeft' : 'ArrowUp')) {
+        if (event.key === (horizontal ? (isRtl(event.currentTarget) ? 'ArrowRight' : 'ArrowLeft') : 'ArrowUp')) {
           event.preventDefault()
           _resize(_index, -step)
-        } else if (event.key === (horizontal ? 'ArrowRight' : 'ArrowDown')) {
+        } else if (event.key === (horizontal ? (isRtl(event.currentTarget) ? 'ArrowLeft' : 'ArrowRight') : 'ArrowDown')) {
           event.preventDefault()
           _resize(_index, step)
         }
@@ -164,7 +166,9 @@ const ResizableHandleImpl = forwardRef<HTMLDivElement, InternalHandleProps>(func
         _reset?.()
       }}
       className={cn(
-        'teal-focus-ring teal-u-flex teal-u-touch-none teal-u-items-center teal-u-justify-center teal-u-bg-outline-variant/40 hover:teal-u-bg-primary/40',
+        'teal-focus-ring teal-u-flex teal-u-touch-none teal-u-items-center teal-u-justify-center teal-u-bg-on-surface/10 hover:teal-u-bg-primary/40',
+        // A thin line to see, a wide one to grab.
+        'teal-u-relative teal-u-z-[1] before:teal-u-absolute before:-teal-u-inset-2 before:teal-u-content-[""]',
         horizontal ? 'teal-u-w-1 teal-u-cursor-col-resize' : 'teal-u-h-1 teal-u-cursor-row-resize',
         disabled && 'teal-u-pointer-events-none teal-u-opacity-55',
         className,
@@ -174,7 +178,7 @@ const ResizableHandleImpl = forwardRef<HTMLDivElement, InternalHandleProps>(func
       <div
         aria-hidden="true"
         className={cn(
-          'teal-u-rounded-full teal-u-bg-outline',
+          'teal-fill teal-u-rounded-full teal-u-bg-outline',
           horizontal ? 'teal-u-h-6 teal-u-w-0.5' : 'teal-u-h-0.5 teal-u-w-6',
         )}
       />

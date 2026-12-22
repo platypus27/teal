@@ -23,7 +23,7 @@ describe('Chip', () => {
   it('uses neutral styling by default', () => {
     render(<Chip label="Plain" />)
     const chip = screen.getByText('Plain')
-    expect(chip.className).toContain('teal-u-bg-surface-container-high')
+    expect(chip.className).toContain('teal-u-bg-on-surface/[0.06]')
     expect(chip.className).not.toContain('teal-u-bg-primary/10')
   })
 

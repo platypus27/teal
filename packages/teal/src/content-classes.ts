@@ -24,3 +24,12 @@ export const ruledRowClasses = `${layerRuleClasses} teal-u-border-b last:teal-u-
 
 /** Column headers of every table. */
 export const tableHeadClasses = 'teal-table-head teal-u-text-[0.8125rem] teal-u-text-on-surface-variant'
+
+/** Marks found text. The words keep their own colour. */
+export const markClasses = 'teal-u-rounded-sm teal-u-bg-primary/20 teal-u-text-inherit'
+
+/** A thin line that joins or divides content. */
+export const lineClasses = 'teal-fill teal-u-bg-on-surface/[0.16]'
+
+/** Text and lists carry the margins of the browser unless the application resets them. */
+export const plainListClasses = 'teal-u-m-0 teal-u-list-none teal-u-p-0'

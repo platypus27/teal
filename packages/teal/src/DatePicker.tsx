@@ -29,6 +29,7 @@ import {
 	useFormSemantics,
 } from "./form-semantics";
 import { Input } from "./Input";
+import { isRtl } from "./is-rtl";
 import { MonthGrid } from "./MonthGrid";
 import { TimePicker } from "./TimePicker";
 
@@ -543,10 +544,7 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(
 			// focused day the way the grid is actually drawn. The dir attribute is
 			// how RTL is declared in practice; computed direction catches the rest.
 			if (delta === -1 || delta === 1) {
-				const rtl =
-					event.currentTarget.closest('[dir="rtl"]') !== null ||
-					event.currentTarget.ownerDocument?.defaultView?.getComputedStyle(event.currentTarget).direction === "rtl";
-				if (rtl) delta = -delta;
+				if (isRtl(event.currentTarget)) delta = -delta;
 			}
 			event.preventDefault();
 			const next = addDays(focusedDate, delta);

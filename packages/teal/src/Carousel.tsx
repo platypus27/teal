@@ -12,6 +12,7 @@ import {
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { IconButton } from "./Button";
 import { cn } from "./cn";
+import { isRtl } from "./is-rtl";
 
 const clamp = (value: number, min: number, max: number) =>
 	Math.min(max, Math.max(min, value));
@@ -130,13 +131,11 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
 		};
 
 		const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-			if (event.key === "ArrowLeft") {
-				event.preventDefault();
-				goPrev();
-			} else if (event.key === "ArrowRight") {
-				event.preventDefault();
-				goNext();
-			}
+			if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+			event.preventDefault();
+			// The arrow points the way the slides move, so it follows the reading direction.
+			if ((event.key === "ArrowRight") !== isRtl(event.currentTarget)) goNext();
+			else goPrev();
 		};
 
 		return (
@@ -148,6 +147,7 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
 				className={cn("teal-u-relative", className)}
 				{...props}
 			>
+				<div className="teal-u-relative">
 				<div
 					ref={trackRef}
 					tabIndex={0}
@@ -170,7 +170,7 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
 					onClick={goPrev}
 					className="teal-u-absolute teal-u-start-2 teal-u-top-1/2 -teal-u-translate-y-1/2"
 				>
-					<ChevronLeft aria-hidden="true" />
+					<ChevronLeft aria-hidden="true" className="teal-flip" />
 				</IconButton>
 				<IconButton
 					variant="secondary"
@@ -180,10 +180,11 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
 					onClick={goNext}
 					className="teal-u-absolute teal-u-end-2 teal-u-top-1/2 -teal-u-translate-y-1/2"
 				>
-					<ChevronRight aria-hidden="true" />
+					<ChevronRight aria-hidden="true" className="teal-flip" />
 				</IconButton>
+				</div>
 				{count > 1 ? (
-					<div className="teal-u-mt-3 teal-u-flex teal-u-justify-center teal-u-gap-2">
+					<div className="teal-u-mt-3 teal-u-flex teal-u-justify-center">
 						{slides.map((_, index) => (
 							<button
 								key={index}
@@ -196,10 +197,10 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
 								<span
 									aria-hidden="true"
 									className={cn(
-										"teal-u-block teal-u-size-2 teal-u-rounded-full teal-u-transition-colors teal-u-duration-[var(--teal-motion-standard)] motion-reduce:teal-u-transition-none",
+										"teal-u-block teal-u-h-2 teal-u-rounded-full teal-u-transition-[width,background-color] teal-u-duration-[var(--teal-motion-standard)] motion-reduce:teal-u-transition-none",
 										index === active
-											? "teal-u-bg-primary"
-											: "teal-u-bg-outline-variant group-hover:teal-u-bg-outline",
+											? "teal-fill teal-u-w-5 teal-u-bg-primary"
+											: "teal-fill teal-u-w-2 teal-u-bg-outline group-hover:teal-u-bg-on-surface-variant",
 									)}
 								/>
 							</button>

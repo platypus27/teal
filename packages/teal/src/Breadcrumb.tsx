@@ -1,6 +1,8 @@
 import { forwardRef, type ElementType, type ReactNode } from 'react'
 import { ChevronRight, MoreHorizontal } from 'lucide-react'
 import { IconButton } from './Button'
+import { cn } from './cn'
+import { hoverClasses, plainListClasses } from './content-classes'
 import { Menu } from './Menu'
 
 export interface BreadcrumbItem {
@@ -24,7 +26,7 @@ export interface BreadcrumbProps {
   label?: string
 }
 
-const separator = <ChevronRight aria-hidden="true" className="teal-u-size-[var(--teal-icon-sm)] teal-u-shrink-0 teal-u-text-on-surface-variant" />
+const separator = <ChevronRight aria-hidden="true" className="teal-flip teal-u-size-[var(--teal-icon-sm)] teal-u-shrink-0 teal-u-text-on-surface-variant" />
 
 export const Breadcrumb = forwardRef<HTMLElement, BreadcrumbProps>(function Breadcrumb(
   { className, collapseAfter = 5, items, label = 'Breadcrumb' },
@@ -37,14 +39,14 @@ export const Breadcrumb = forwardRef<HTMLElement, BreadcrumbProps>(function Brea
 
   return (
     <nav ref={ref} aria-label={label} className={className}>
-      <ol className="teal-u-flex teal-u-flex-wrap teal-u-items-center teal-u-gap-1 teal-u-text-sm">
+      <ol className={cn(plainListClasses, 'teal-u-flex teal-u-flex-wrap teal-u-items-center teal-u-gap-1 teal-u-text-sm')}>
         {visible.map((item, index) => {
           const LinkComponent = item.as ?? 'a'
           return (
             <li key={index} className="teal-u-flex teal-u-items-center teal-u-gap-1">
               <LinkComponent
                 href={item.href}
-                className="teal-focus-ring teal-u-rounded teal-u-px-1 teal-u-text-on-surface-variant hover:teal-u-bg-surface-container-high hover:teal-u-text-on-surface"
+                className={cn('teal-focus-ring teal-u-rounded-lg teal-u-px-1.5 teal-u-py-0.5 teal-u-text-on-surface-variant teal-u-no-underline hover:teal-u-text-on-surface', hoverClasses)}
               >
                 {item.label}
               </LinkComponent>
@@ -70,7 +72,7 @@ export const Breadcrumb = forwardRef<HTMLElement, BreadcrumbProps>(function Brea
         ) : null}
         {current ? (
           <li className="teal-u-flex teal-u-items-center teal-u-gap-1">
-            <span aria-current="page" className="teal-u-font-semibold teal-u-text-on-surface">
+            <span aria-current="page" className="teal-u-px-1.5 teal-u-font-semibold teal-u-text-on-surface">
               {current.label}
             </span>
           </li>

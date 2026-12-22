@@ -37,7 +37,9 @@ describe("Carousel", () => {
 		const firstDot = screen.getByRole("button", { name: "Go to slide 1" });
 		expect(firstDot).toHaveAttribute("aria-current", "true");
 		expect(firstDot).toHaveClass("teal-u-size-6");
-		expect(firstDot.firstElementChild).toHaveClass("teal-u-size-2");
+		// The current dot is wider, so it does not rely on colour.
+		expect(firstDot.firstElementChild).toHaveClass("teal-u-w-5");
+		expect(screen.getByRole("button", { name: "Go to slide 2" }).firstElementChild).toHaveClass("teal-u-w-2");
 		expect(
 			screen.getByRole("button", { name: "Previous slide" }),
 		).toBeDisabled();
@@ -102,6 +104,22 @@ describe("Carousel", () => {
 		expect(
 			screen.getByRole("button", { name: "Go to slide 1" }),
 		).toHaveAttribute("aria-current", "true");
+	});
+
+	it("follows the reading direction with the arrow keys", () => {
+		render(
+			<div dir="rtl">
+				<Carousel label="Albums">
+					<p>One</p>
+					<p>Two</p>
+				</Carousel>
+			</div>,
+		);
+		const track = screen.getByRole("region", { name: "Albums" }).querySelector('[tabindex="0"]') as HTMLElement;
+		fireEvent.keyDown(track, { key: "ArrowLeft" });
+		expect(screen.getByRole("button", { name: "Go to slide 2" })).toHaveAttribute("aria-current", "true");
+		fireEvent.keyDown(track, { key: "ArrowRight" });
+		expect(screen.getByRole("button", { name: "Go to slide 1" })).toHaveAttribute("aria-current", "true");
 	});
 
 	it("wraps around at the ends when loop is enabled", () => {

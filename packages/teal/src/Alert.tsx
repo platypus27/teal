@@ -4,7 +4,7 @@ import { CheckCircle2, CircleAlert, Info, TriangleAlert, X } from 'lucide-react'
 import { IconButton } from './Button'
 import { cn } from './cn'
 
-const alertVariants = cva('teal-u-flex teal-u-items-start teal-u-gap-3 teal-u-border teal-u-border-solid teal-u-text-sm teal-u-text-on-surface', {
+const alertVariants = cva('teal-u-box-border teal-u-flex teal-u-items-start teal-u-gap-3 teal-u-border teal-u-border-solid teal-u-text-sm teal-u-text-on-surface', {
   variants: {
     variant: {
       neutral: '',
@@ -49,7 +49,7 @@ const variantIconClasses: Record<AlertVariant, string> = {
 }
 
 const variantAccentClasses: Record<AlertVariant, string> = {
-  neutral: 'teal-u-border-s-outline-variant',
+  neutral: 'teal-u-border-s-outline',
   info: 'teal-u-border-s-secondary',
   success: 'teal-u-border-s-tertiary',
   warning: 'teal-u-border-s-warning',
@@ -93,8 +93,8 @@ export const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
           {icon ?? <VariantIcon />}
         </span>
       )}
-      <div className="teal-u-min-w-0 teal-u-flex-1 teal-u-self-center">
-        {title ? <p className="teal-u-font-semibold">{title}</p> : null}
+      <div className="teal-u-min-w-0 teal-u-flex-1 teal-u-self-center teal-u-break-words">
+        {title ? <p className="teal-u-m-0 teal-u-font-semibold">{title}</p> : null}
         {children ? <div className={cn('teal-u-leading-relaxed teal-u-text-on-surface-variant', title && 'teal-u-mt-0.5')}>{children}</div> : null}
       </div>
       {action ? <div className="teal-u-shrink-0">{action}</div> : null}

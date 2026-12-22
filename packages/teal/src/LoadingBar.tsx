@@ -29,7 +29,7 @@ export const LoadingBar = forwardRef<HTMLDivElement, LoadingBarProps>(function L
     >
       <div
         className={cn(
-          'teal-u-h-full teal-u-rounded-full teal-u-bg-primary',
+          'teal-fill teal-u-h-full teal-u-rounded-full teal-u-bg-primary',
           determinate
             ? 'teal-u-transition-[width] teal-u-duration-[var(--teal-motion-standard)] motion-reduce:teal-u-transition-none'
             : 'teal-u-w-1/3 teal-u-animate-pulse motion-reduce:teal-u-animate-none',

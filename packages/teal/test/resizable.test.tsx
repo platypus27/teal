@@ -124,4 +124,21 @@ describe('Resizable', () => {
     fireEvent.keyDown(handle, { key: 'ArrowRight' })
     expect(flexBasis(screen.getByTestId('panel-a'))).toBeCloseTo(50)
   })
+
+  it('moves the handle the way the arrow points in a right-to-left page', () => {
+    render(
+      <div dir="rtl">
+        <ResizablePanelGroup>
+          <ResizablePanel defaultSize={30} />
+          <ResizableHandle />
+          <ResizablePanel defaultSize={70} />
+        </ResizablePanelGroup>
+      </div>,
+    )
+    const handle = screen.getByRole('separator')
+    fireEvent.keyDown(handle, { key: 'ArrowLeft' })
+    expect(handle).toHaveAttribute('aria-valuenow', '35')
+    fireEvent.keyDown(handle, { key: 'ArrowRight' })
+    expect(handle).toHaveAttribute('aria-valuenow', '30')
+  })
 })

@@ -61,6 +61,7 @@ const CardImpl = forwardRef<HTMLElement, CardProps<ElementType>>(function Card(
       className={cn(
         // ElementType makes own props any; variant is 'default' | 'glass' per the public type.
         cardVariantClasses[variant as keyof typeof cardVariantClasses],
+        isButton && 'teal-u-text-start',
         disabled && 'teal-u-pointer-events-none teal-u-opacity-55',
         className,
       )}
@@ -69,7 +70,7 @@ const CardImpl = forwardRef<HTMLElement, CardProps<ElementType>>(function Card(
       {hasHeader || actions ? (
         <div className="teal-u-mb-3 teal-u-flex teal-u-items-center teal-u-justify-between teal-u-gap-3">
           {hasHeader ? (
-            <TitleTag className="teal-u-font-headline teal-u-text-base teal-u-font-semibold teal-u-text-on-surface">
+            <TitleTag className="teal-u-m-0 teal-u-font-headline teal-u-text-base teal-u-font-semibold teal-u-text-on-surface">
               {title}
             </TitleTag>
           ) : null}

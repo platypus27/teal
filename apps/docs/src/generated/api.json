@@ -644,7 +644,7 @@
     ]
   },
   {
-    "description": "An overlapping stack of avatars with a `+N` overflow bubble. The group\nexposes the full name list as its accessible label.",
+    "description": "",
     "displayName": "AvatarGroup",
     "props": [
       {

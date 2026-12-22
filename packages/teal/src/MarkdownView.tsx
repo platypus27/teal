@@ -1,5 +1,6 @@
 import { forwardRef, useMemo, type HTMLAttributes, type ReactNode } from 'react'
 import { cn } from './cn'
+import { wellClasses } from './content-classes'
 import { isExternalUrl, sanitizeHref, type MarkdownLinkOptions } from './url-safety'
 
 export interface MarkdownViewProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
@@ -134,7 +135,7 @@ function renderInline(text: string, options?: MarkdownLinkOptions): Array<ReactN
       nodes.push(
         <code
           key={key++}
-          className="teal-u-rounded teal-u-bg-surface-container-high teal-u-px-1 teal-u-py-0.5 teal-u-font-mono teal-u-text-[0.9em]"
+          className="teal-u-rounded teal-u-bg-on-surface/[0.06] teal-u-px-1 teal-u-py-0.5 teal-u-font-mono teal-u-text-[0.9em]"
         >
           {code}
         </code>,
@@ -147,7 +148,7 @@ function renderInline(text: string, options?: MarkdownLinkOptions): Array<ReactN
             key={key++}
             href={href}
             {...(isExternalUrl(linkUrl) ? { rel: 'noreferrer' } : {})}
-            className="teal-u-font-medium teal-u-text-primary teal-u-underline teal-u-underline-offset-2"
+            className="teal-focus-ring teal-u-rounded teal-u-font-medium teal-u-text-primary teal-u-underline teal-u-underline-offset-2"
           >
             {linkText}
           </a>,
@@ -179,7 +180,7 @@ function renderBlock(block: Block, index: number, options?: MarkdownLinkOptions)
       const level = Math.min(6, Math.max(1, block.level))
       const Tag = `h${level}` as 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'
       return (
-        <Tag key={index} className={cn('teal-u-font-headline teal-u-text-on-surface', headingClasses[level])}>
+        <Tag key={index} className={cn('teal-u-m-0 teal-u-font-headline teal-u-text-on-surface', headingClasses[level])}>
           {renderInline(block.text, options)}
         </Tag>
       )
@@ -188,7 +189,8 @@ function renderBlock(block: Block, index: number, options?: MarkdownLinkOptions)
       return (
         <pre
           key={index}
-          className="teal-u-overflow-x-auto teal-u-rounded-lg teal-u-bg-surface-container-high teal-u-p-3 teal-u-font-mono teal-u-text-[0.9em] teal-u-text-on-surface"
+          dir="ltr"
+          className={cn(wellClasses, 'teal-u-m-0 teal-u-overflow-x-auto teal-u-p-3 teal-u-font-mono teal-u-text-[0.9em] teal-u-text-on-surface')}
         >
           <code>{block.text}</code>
         </pre>
@@ -197,14 +199,14 @@ function renderBlock(block: Block, index: number, options?: MarkdownLinkOptions)
       return (
         <blockquote
           key={index}
-          className="teal-u-border-0 teal-u-border-s-4 teal-u-border-solid teal-u-border-primary/40 teal-u-ps-3 teal-u-italic teal-u-text-on-surface-variant"
+          className="teal-u-m-0 teal-u-border-0 teal-u-border-s-4 teal-u-border-solid teal-u-border-primary/40 teal-u-ps-3 teal-u-italic teal-u-text-on-surface-variant"
         >
           {renderInline(block.text, options)}
         </blockquote>
       )
     case 'ul':
       return (
-        <ul key={index} className="teal-u-list-disc teal-u-ps-6">
+        <ul key={index} className="teal-u-m-0 teal-u-list-disc teal-u-ps-6">
           {block.items.map((item, itemIndex) => (
             <li key={itemIndex}>{renderInline(item, options)}</li>
           ))}
@@ -212,16 +214,16 @@ function renderBlock(block: Block, index: number, options?: MarkdownLinkOptions)
       )
     case 'ol':
       return (
-        <ol key={index} className="teal-u-list-decimal teal-u-ps-6">
+        <ol key={index} className="teal-u-m-0 teal-u-list-decimal teal-u-ps-6">
           {block.items.map((item, itemIndex) => (
             <li key={itemIndex}>{renderInline(item, options)}</li>
           ))}
         </ol>
       )
     case 'hr':
-      return <hr key={index} className="teal-u-border-0 teal-u-border-t teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)]" />
+      return <hr key={index} className="teal-u-m-0 teal-u-border-0 teal-u-border-t teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)]" />
     case 'p':
-      return <p key={index}>{renderInline(block.text, options)}</p>
+      return <p key={index} className="teal-u-m-0">{renderInline(block.text, options)}</p>
   }
 }
 
@@ -245,7 +247,7 @@ export const MarkdownView = forwardRef<HTMLDivElement, MarkdownViewProps>(functi
   return (
     <div
       ref={ref}
-      className={cn('teal-u-flex teal-u-flex-col teal-u-gap-3 teal-u-text-sm teal-u-leading-relaxed teal-u-text-on-surface', className)}
+      className={cn('teal-u-flex teal-u-min-w-0 teal-u-flex-col teal-u-gap-3 teal-u-break-words teal-u-text-sm teal-u-leading-relaxed teal-u-text-on-surface', className)}
       {...props}
     >
       {blocks}

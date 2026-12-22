@@ -5,6 +5,8 @@ import {
 import { Check, Copy } from "lucide-react";
 import { IconButton } from "./Button";
 import { cn } from "./cn";
+import { wellClasses } from "./content-classes";
+import { layerRuleClasses } from "./layer-classes";
 import { useCopied } from "./use-copied";
 
 export interface CodeBlockProps
@@ -39,20 +41,20 @@ export const CodeBlock = forwardRef<HTMLDivElement, CodeBlockProps>(
 			<div
 				ref={ref}
 				className={cn(
-					"teal-u-overflow-hidden teal-u-rounded-xl teal-u-border teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)] teal-u-bg-[color:var(--teal-color-inverse-surface)] teal-u-text-[color:var(--teal-color-inverse-on-surface)]",
+					wellClasses,
+					"teal-u-overflow-hidden teal-u-text-on-surface",
 					className,
 				)}
 				{...props}
 			>
-				<div className="teal-u-flex teal-u-items-center teal-u-justify-between teal-u-gap-2 teal-u-border-0 teal-u-border-b teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)] teal-u-py-1 teal-u-ps-4 teal-u-pe-2">
-					<span className="teal-u-text-xs teal-u-font-semibold teal-u-uppercase teal-u-tracking-wider teal-u-opacity-70">
+				<div className={cn(layerRuleClasses, "teal-u-flex teal-u-items-center teal-u-justify-between teal-u-gap-2 teal-u-border-b teal-u-py-1 teal-u-ps-4 teal-u-pe-1.5")}>
+					<span className="teal-u-text-xs teal-u-font-semibold teal-u-uppercase teal-u-tracking-wider teal-u-text-on-surface-variant">
 						{language ?? "code"}
 					</span>
 					<IconButton
 						size="sm"
 						label={copied ? "Copied" : "Copy code"}
 						onClick={copyCode}
-						className="teal-u-text-inherit teal-u-opacity-80 hover:teal-u-bg-inverse-on-surface/10 hover:teal-u-text-inherit hover:teal-u-opacity-100"
 					>
 						{copied ? (
 							<Check aria-hidden="true" />
@@ -63,14 +65,16 @@ export const CodeBlock = forwardRef<HTMLDivElement, CodeBlockProps>(
 				</div>
 				<pre
 					tabIndex={0}
-					className="teal-focus-ring teal-u-overflow-x-auto teal-u-p-4 teal-u-font-mono teal-u-text-sm teal-u-leading-relaxed"
+					// Code reads from left to right in every language.
+					dir="ltr"
+					className="teal-focus-ring teal-focus-inset teal-u-overflow-x-auto teal-u-rounded-b-xl teal-u-p-4 teal-u-font-mono teal-u-text-sm teal-u-leading-relaxed"
 				>
 					{showLineNumbers ? (
 						lines.map((line, index) => (
 							<div key={index} className="teal-u-flex teal-u-min-w-max">
 								<span
 									aria-hidden="true"
-									className="teal-u-w-8 teal-u-shrink-0 teal-u-select-none teal-u-pe-4 teal-u-text-end teal-u-opacity-40"
+									className="teal-u-w-8 teal-u-shrink-0 teal-u-select-none teal-u-pe-4 teal-u-text-end teal-u-text-on-surface-variant"
 								>
 									{index + 1}
 								</span>

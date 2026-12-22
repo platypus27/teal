@@ -2,6 +2,8 @@ import { LoaderCircle } from 'lucide-react'
 import { forwardRef, type HTMLAttributes } from 'react'
 import * as ProgressPrimitive from '@radix-ui/react-progress'
 import { cn } from './cn'
+import { cardClasses } from './content-classes'
+import { trackClasses } from './control-classes'
 
 export interface SpinnerProps extends HTMLAttributes<HTMLSpanElement> {
   /** Accessible label announced by screen readers. */
@@ -44,7 +46,8 @@ export const LoadingState = forwardRef<HTMLDivElement, LoadingStateProps>(functi
       role="status"
       aria-label={label}
       className={cn(
-        'teal-raised-surface teal-u-flex teal-u-min-h-60 teal-u-items-center teal-u-justify-center teal-u-border teal-u-bg-surface-container',
+        cardClasses,
+        'teal-u-flex teal-u-min-h-60 teal-u-items-center teal-u-justify-center',
         className,
       )}
       {...props}
@@ -105,7 +108,7 @@ export const Progress = forwardRef<React.ElementRef<typeof ProgressPrimitive.Roo
           width={size}
           height={size}
           viewBox={`0 0 ${size} ${size}`}
-          className={cn('-teal-u-rotate-90', !determinate && 'teal-progress-spin')}
+          className={cn('teal-chart -teal-u-rotate-90', !determinate && 'teal-progress-spin')}
           aria-hidden="true"
         >
           <circle
@@ -114,7 +117,7 @@ export const Progress = forwardRef<React.ElementRef<typeof ProgressPrimitive.Roo
             r={radius}
             fill="none"
             strokeWidth={strokeWidth}
-            className="teal-u-stroke-outline-variant/40"
+            className="teal-u-stroke-on-surface/[0.16]"
           />
           <circle
             cx={size / 2}
@@ -152,11 +155,12 @@ export const Progress = forwardRef<React.ElementRef<typeof ProgressPrimitive.Roo
       aria-label={label}
       max={max}
       value={value ?? 0}
-      className={cn('teal-u-relative teal-u-h-2 teal-u-w-full teal-u-overflow-hidden teal-u-rounded-full teal-u-bg-surface-container-high', className)}
+      // The bar fills from the side where reading starts.
+      className={cn('teal-flip teal-u-relative teal-u-h-2 teal-u-w-full teal-u-overflow-hidden teal-u-rounded-full', trackClasses, className)}
       {...props}
     >
       <ProgressPrimitive.Indicator
-        className="teal-u-h-full teal-u-w-full teal-u-bg-primary teal-u-transition-transform teal-u-duration-[var(--teal-motion-standard)] motion-reduce:teal-u-transition-none"
+        className="teal-fill teal-u-h-full teal-u-w-full teal-u-bg-primary teal-u-transition-transform teal-u-duration-[var(--teal-motion-standard)] motion-reduce:teal-u-transition-none"
         style={{ transform: `translateX(-${100 - percentage}%)` }}
       />
     </ProgressPrimitive.Root>

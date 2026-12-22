@@ -519,8 +519,8 @@ for (const theme of ['light', 'dark']) {
   })
 }
 
-/** Solid content: tables, lists, charts and viewers. The scenes live in src/pages/SurfaceData.jsx. */
-const content = ['data-tables', 'data-lists', 'data-charts', 'data-more-charts', 'data-viewers']
+/** Solid content: tables, lists, charts and viewers. The scenes live in src/pages/SurfaceData.jsx and SurfaceContent.jsx. */
+const content = ['data-tables', 'data-lists', 'data-charts', 'data-more-charts', 'data-viewers', 'content-feedback', 'content-cards', 'content-text']
 
 /** Opens a content scene in a window as high as the scene, so all of it is painted. */
 async function openContent(page, id, width) {
@@ -565,11 +565,13 @@ test('content is solid: it never blurs what is behind it', async ({ page }) => {
 test('forced colours keep the values that a fill shows', async ({ browserName, page }) => {
   test.skip(browserName !== 'chromium', 'only Chromium can emulate forced colours')
   await page.emulateMedia({ forcedColors: 'active' })
-  await openContent(page, 'data-more-charts', 1280)
-  const canvas = await page.evaluate(() => getComputedStyle(document.body).backgroundColor)
-  const fills = page.locator('#content .teal-fill')
-  expect(await fills.count()).toBeGreaterThan(1)
-  for (const fill of await fills.all()) expect(await fill.evaluate((element) => getComputedStyle(element).backgroundColor)).not.toBe(canvas)
+  for (const id of ['data-more-charts', 'content-feedback', 'content-cards']) {
+    await openContent(page, id, 1280)
+    const canvas = await page.evaluate(() => getComputedStyle(document.body).backgroundColor)
+    const fills = await page.locator('#content .teal-fill').evaluateAll((elements) => elements.map((element) => getComputedStyle(element).backgroundColor))
+    expect(fills.length, id).toBeGreaterThan(1)
+    expect(fills, id).not.toContain(canvas)
+  }
   await openContent(page, 'data-lists', 1280)
   expect(await page.locator('[aria-current="page"]').evaluate((element) => parseFloat(getComputedStyle(element).borderTopWidth))).toBeGreaterThan(0)
 })
@@ -584,4 +586,21 @@ test('charts and code start at their left end in a right-to-left page', async ({
   await openContent(page, 'data-viewers', 390)
   await page.evaluate(() => { document.documentElement.dir = 'rtl' })
   expect(await page.getByText('/srv/library', { exact: false }).last().evaluate((element) => getComputedStyle(element).direction)).toBe('ltr')
+})
+
+test('steps wrap on a phone instead of running into each other', async ({ page }) => {
+  await openContent(page, 'content-cards', 390)
+  const steps = page.locator('ol:has(> [aria-current="step"])')
+  const boxes = await steps.locator('> li').evaluateAll((items) => items.map((item) => Array.from(item.querySelectorAll('span'), (part) => part.getBoundingClientRect()).reduce((all, box) => ({ left: Math.min(all.left, box.left), right: Math.max(all.right, box.right), top: Math.min(all.top, box.top), bottom: Math.max(all.bottom, box.bottom) }))))
+  for (const [index, a] of boxes.entries()) {
+    for (const b of boxes.slice(index + 1)) expect(a.right <= b.left || a.bottom <= b.top, `step ${index + 1}`).toBe(true)
+  }
+})
+
+test('controls inside content are big enough to hit', async ({ page }) => {
+  for (const id of ['content-feedback', 'content-cards', 'content-text']) {
+    await openContent(page, id, 390)
+    const small = await page.locator('#content button').evaluateAll((buttons) => buttons.map((button) => ({ label: button.getAttribute('aria-label') ?? button.textContent, box: button.getBoundingClientRect() })).filter(({ box }) => Math.min(box.width, box.height) < 24).map(({ label, box }) => `${label} ${box.width}x${box.height}`))
+    expect(small, id).toEqual([])
+  }
 })

@@ -1,5 +1,6 @@
 import { forwardRef, useMemo, type HTMLAttributes } from 'react'
 import { cn } from './cn'
+import { markClasses } from './content-classes'
 
 export interface HighlightTextProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'children'> {
   /** Class applied to each `<mark>` around a match. */
@@ -43,7 +44,7 @@ export const HighlightText = forwardRef<HTMLSpanElement, HighlightTextProps>(fun
         part.match ? (
           <mark
             key={index}
-            className={cn('teal-u-rounded-sm teal-u-bg-secondary-container teal-u-text-on-secondary-container', highlightClassName)}
+            className={cn(markClasses, highlightClassName)}
           >
             {part.text}
           </mark>

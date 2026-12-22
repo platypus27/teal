@@ -2,7 +2,7 @@ import { forwardRef, type HTMLAttributes, type ReactNode } from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from './cn'
 
-const statusDotVariants = cva('teal-u-inline-block teal-u-shrink-0 teal-u-rounded-full', {
+const statusDotVariants = cva('teal-fill teal-u-inline-block teal-u-shrink-0 teal-u-rounded-full', {
   variants: {
     variant: {
       success: 'teal-u-bg-tertiary',
@@ -65,7 +65,7 @@ export const StatusDot = forwardRef<HTMLSpanElement, StatusDotProps>(function St
         />
         <span
           aria-hidden="true"
-          className={cn('teal-u-relative teal-u-inline-flex teal-u-h-full teal-u-w-full teal-u-rounded-full', variantClasses[pulseVariant])}
+          className={cn('teal-fill teal-u-relative teal-u-inline-flex teal-u-h-full teal-u-w-full teal-u-rounded-full', variantClasses[pulseVariant])}
         />
       </span>
     )

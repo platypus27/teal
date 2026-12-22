@@ -1,7 +1,7 @@
 import { forwardRef, useEffect, useRef, useState, type HTMLAttributes, type ReactNode } from 'react'
 import { ArrowDownToLine, Pause } from 'lucide-react'
 import { cn } from './cn'
-import { hoverClasses, wellClasses } from './content-classes'
+import { hoverClasses, markClasses, wellClasses } from './content-classes'
 import { layerRuleClasses } from './layer-classes'
 
 export type LogLevel = 'debug' | 'info' | 'warn' | 'error'
@@ -51,7 +51,7 @@ function highlight(message: string, query: string | undefined): ReactNode {
   while (match !== -1) {
     if (match > index) parts.push(message.slice(index, match))
     parts.push(
-      <mark key={match} className="teal-u-rounded-sm teal-u-bg-warning/30 teal-u-text-inherit">
+      <mark key={match} className={markClasses}>
         {message.slice(match, match + query.length)}
       </mark>,
     )
@@ -130,7 +130,7 @@ export const LogViewer = forwardRef<HTMLDivElement, LogViewerProps>(function Log
         className="teal-focus-ring teal-focus-inset teal-u-max-h-64 teal-u-overflow-y-auto teal-u-rounded-b-xl teal-u-p-3 teal-u-font-mono teal-u-text-sm teal-u-leading-relaxed"
       >
         {lines.length === 0 ? (
-          <p className="teal-u-text-on-surface-variant">{emptyMessage}</p>
+          <p className="teal-u-m-0 teal-u-text-on-surface-variant">{emptyMessage}</p>
         ) : (
           lines.map((line, index) => {
             const level = line.level ?? 'info'

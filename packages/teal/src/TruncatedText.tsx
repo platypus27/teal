@@ -71,7 +71,7 @@ export const TruncatedText = forwardRef<HTMLDivElement, TruncatedTextProps>(func
           type="button"
           aria-expanded={expanded}
           onClick={() => setExpanded((value) => !value)}
-          className="teal-focus-ring teal-u-mt-1 teal-u-inline-block teal-u-rounded-lg teal-u-text-sm teal-u-font-bold teal-u-text-primary hover:teal-u-underline"
+          className="teal-focus-ring teal-u-mt-1 teal-u-inline-block teal-u-min-h-6 teal-u-rounded-lg teal-u-text-sm teal-u-font-bold teal-u-text-primary hover:teal-u-underline"
         >
           {expanded ? showLessLabel : showMoreLabel}
         </button>
