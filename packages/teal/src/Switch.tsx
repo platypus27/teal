@@ -51,7 +51,7 @@ export const Switch = forwardRef<React.ComponentRef<typeof SwitchPrimitive.Root>
         aria-invalid={invalid ?? (semantics.invalid || undefined)}
         required={semantics.required}
         className={cn(
-          'teal-focus-ring teal-switch-root teal-u-box-border teal-u-relative teal-u-flex teal-u-items-center teal-u-shrink-0 teal-u-rounded-full teal-u-border teal-u-border-solid teal-u-border-outline teal-u-bg-surface-container-highest hover:enabled:teal-u-bg-track-hover disabled:teal-u-cursor-not-allowed disabled:teal-u-opacity-50 data-[state=checked]:teal-u-border-primary data-[state=checked]:teal-u-bg-primary hover:enabled:data-[state=checked]:teal-u-bg-[color:color-mix(in_srgb,var(--teal-color-on-primary)_8%,var(--teal-color-primary))]',
+          'teal-focus-ring teal-switch-root teal-u-box-border teal-u-relative teal-u-flex teal-u-items-center teal-u-shrink-0 teal-u-rounded-full teal-u-border teal-u-border-solid teal-u-border-outline teal-u-bg-surface-container-highest hover:enabled:teal-u-bg-track-hover disabled:teal-u-cursor-not-allowed disabled:teal-u-opacity-50 data-[state=checked]:teal-u-border-primary data-[state=checked]:teal-u-bg-primary hover:enabled:data-[state=checked]:teal-u-bg-primary-hover',
           size === 'sm' ? 'teal-u-h-5 teal-u-w-9' : 'teal-u-h-6 teal-u-w-11',
           className,
         )}

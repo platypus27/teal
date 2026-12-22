@@ -75,6 +75,12 @@
     box-sizing: border-box;
   }
 
+  /* Bare red text fails AA over art. Thick glass mixes it towards ink, and clear
+     glass uses plain ink. Icons sit in a span and stay red. */
+  .teal-glass .teal-u-text-error:not(.teal-tint, span) {
+    color: color-mix(in srgb, var(--teal-color-error) var(--teal-glass-red, 60%), var(--teal-color-on-surface));
+  }
+
   /* Fields are solid, so a placeholder stays quieter than a typed value. */
   .teal-glass ::placeholder {
     opacity: 0.75;
@@ -83,6 +89,7 @@
   /* Control outlines need 3:1 on clear glass too. */
   .teal-glass:not(.teal-glass-thick) {
     --teal-color-outline: var(--teal-glass-muted);
+    --teal-glass-red: 0%;
   }
 
   /* Bars and thick layers are tuned for content rather than art. */
@@ -509,7 +516,7 @@
     outline-color: Highlight;
   }
 
-  /* !important keeps the system colors authoritative over the state and hover
+  /* Uses !important to keep the system colors authoritative over the state and hover
      utilities, whose selectors can reach higher specificity. */
   .teal-switch-root.teal-switch-root.teal-switch-root {
     forced-color-adjust: none;

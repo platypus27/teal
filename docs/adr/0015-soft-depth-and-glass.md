@@ -22,8 +22,8 @@ text readable over a backdrop we do not control, and must stay cheap to draw.
   tokens. Only layers that float use it. Content stays solid.
 - **Glass must show what is behind it**, in two strengths. Clear (62% tint by
   day, 60% by night) is for panels, bars, rails, and toasts. Thick (70% and 66%)
-  is for menus and dialogs. For comparison, Apple's published thin and regular
-  materials use 70% and 82% tints after a step that intensifies the backdrop.
+  is for menus and dialogs. Measured the same way, clear glass by day lets a
+  little more of the backdrop's colour through than Apple's thin material.
 - **Legibility comes from ink, not tint.** Inside glass, muted text uses
   `--teal-glass-muted`, and control outlines on clear glass follow it. The
   active item of a rail or sidebar has a solid base.
@@ -33,8 +33,9 @@ text readable over a backdrop we do not control, and must stay cheap to draw.
 - **Light glass stays cool.** A mist tint and low saturation cancel warm light.
   Over Home's strongest sand, the panel's CIELAB b* stays below 2.5.
 - **No bare status colour on glass.** Status goes in a Badge, or in ink beside a
-  coloured icon. Two cases keep red text because they have no icon, and both
-  sit on thick glass: a danger menu item without an icon, and a field error.
+  coloured icon. Where a component has only red text, such as a field error or a
+  danger menu item without an icon, thick glass mixes the red towards ink and
+  clear glass uses plain ink.
 - `apps/docs/tests/surfaces.spec.js` checks all of this in painted pixels: 4.5:1
   for text over art and content, 4.5:1 for main text over pure black and white,
   3:1 for icons, the share of the backdrop that comes through, and b* over sand.

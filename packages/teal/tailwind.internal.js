@@ -21,6 +21,7 @@ export default {
         field: 'var(--teal-surface-field)',
         control: 'var(--teal-surface-control)',
         thumb: 'var(--teal-surface-thumb)',
+        'primary-hover': 'color-mix(in srgb, var(--teal-color-on-primary) 8%, var(--teal-color-primary))',
         'track-hover': 'color-mix(in srgb, var(--teal-color-on-surface) 4%, var(--teal-color-surface-container-highest))',
         'control-hover': 'color-mix(in srgb, var(--teal-color-on-surface) 4%, var(--teal-surface-control))',
       },

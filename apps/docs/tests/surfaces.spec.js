@@ -154,9 +154,16 @@ for (const theme of ['light', 'dark']) {
         await rail.focus()
         await expect(page.getByRole('tooltip')).toBeAttached()
       }
+      // Red text without an icon, as in a field error.
+      await page.locator('.teal-glass h1').evaluate((heading) => heading.insertAdjacentHTML('afterend', '<p class="teal-u-text-error">Enter a name</p>'))
       await expectReadable(page, '.teal-glass', { where: 'voxel art' })
       const art = page.locator('[data-scene-art]')
       await art.evaluate((element) => element.replaceChildren())
+      // Home's darkest blurred patch by day. Everything on glass still meets AA over it.
+      if (theme === 'light') {
+        await art.evaluate((element) => { element.style.background = 'rgb(32 32 32)' })
+        await expectReadable(page, '.teal-glass', { where: 'the darkest day art' })
+      }
       for (const paint of ['#000', '#fff']) {
         await art.evaluate((element, paint) => { element.style.background = paint }, paint)
         // No real scene is this extreme. Main text still meets AA; muted text keeps 3:1.
