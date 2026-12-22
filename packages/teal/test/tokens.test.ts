@@ -141,7 +141,7 @@ describe('garden palette', () => {
 
   test('generated blocks contain exactly the intended overrides', () => {
     expect(variables(lightBlock)).toEqual({
-      'teal-color-surface': [250, 249, 244],
+      'teal-color-surface': [242, 249, 245],
       'teal-color-primary': [27, 94, 32],
     })
     expect(variables(darkBlock)).toEqual({

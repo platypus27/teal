@@ -10,7 +10,7 @@ export interface VoxelCube {
   x: number
   y: number
   z: number
-  /** Face color as a lowercase hex string, e.g. `#0f6a6c`. */
+  /** Face color as a lowercase hex string, e.g. `#025c3f`. */
   c: string
   /** Render the cube with a drop-shadow glow in its own color. */
   glow?: boolean
@@ -19,8 +19,8 @@ export interface VoxelCube {
 /** The six approved product motif identifiers. */
 export type VoxelMotifId = 'home' | 'photos-tree' | 'photos-windmill' | 'yang' | 'trict' | 'twinkle'
 
-/** Ground plate of grass/sand cubes, shared by every motif. */
-export function plate(size: number, { grass = '#7cb25c', sand = '#e0cf9e' } = {}): VoxelCube[] {
+/** Ground plate of grass and mist-grey cubes, shared by every motif. */
+export function plate(size: number, { grass = '#72b38e', sand = '#becdd0' } = {}): VoxelCube[] {
   const cubes: VoxelCube[] = []
   for (let x = 0; x < size; x++)
     for (let y = 0; y < size; y++) {
@@ -37,15 +37,15 @@ export const voxelMotifs: Record<VoxelMotifId, VoxelCube[]> = {
     ...plate(4),
     { x: 1, y: 1, z: 1, c: '#8a8f96' }, { x: 2, y: 1, z: 1, c: '#8a8f96' },
     { x: 1, y: 2, z: 1, c: '#8a8f96' }, { x: 2, y: 2, z: 1, c: '#8a8f96' },
-    { x: 1, y: 1, z: 2, c: '#f2ede0' }, { x: 1, y: 1, z: 3, c: '#0f6a6c' },
-    { x: 1, y: 1, z: 4, c: '#f2ede0' }, { x: 1, y: 1, z: 5, c: '#0f6a6c' },
-    { x: 1, y: 1, z: 6, c: '#ffd66b', glow: true },
+    { x: 1, y: 1, z: 2, c: '#edf4f5' }, { x: 1, y: 1, z: 3, c: '#025c3f' },
+    { x: 1, y: 1, z: 4, c: '#edf4f5' }, { x: 1, y: 1, z: 5, c: '#025c3f' },
+    { x: 1, y: 1, z: 6, c: '#9cead8', glow: true },
   ],
 
   // Photos — option A: cherry spirit tree
   'photos-tree': [
     ...plate(4),
-    { x: 1, y: 1, z: 1, c: '#6d4a2f' }, { x: 1, y: 1, z: 2, c: '#6d4a2f' },
+    { x: 1, y: 1, z: 1, c: '#536263' }, { x: 1, y: 1, z: 2, c: '#536263' },
     { x: 1, y: 1, z: 3, c: '#e89bb4' }, { x: 2, y: 1, z: 3, c: '#e89bb4' },
     { x: 1, y: 2, z: 3, c: '#e89bb4' }, { x: 0, y: 1, z: 3, c: '#d16a8f' },
     { x: 1, y: 0, z: 3, c: '#d16a8f' }, { x: 2, y: 2, z: 3, c: '#d16a8f' },
@@ -55,20 +55,20 @@ export const voxelMotifs: Record<VoxelMotifId, VoxelCube[]> = {
   // Photos — option B: windmill
   'photos-windmill': [
     ...plate(4),
-    { x: 1, y: 1, z: 1, c: '#e8dfc8' }, { x: 1, y: 1, z: 2, c: '#e8dfc8' },
-    { x: 1, y: 1, z: 3, c: '#8a5a3b' },
+    { x: 1, y: 1, z: 1, c: '#e8eeef' }, { x: 1, y: 1, z: 2, c: '#e8eeef' },
+    { x: 1, y: 1, z: 3, c: '#63797a' },
     { x: 1, y: 1, z: 4, c: '#c25e7e' }, { x: 2, y: 1, z: 3, c: '#c25e7e' },
     { x: 0, y: 1, z: 3, c: '#c25e7e' }, { x: 1, y: 0, z: 3, c: '#c25e7e' },
     { x: 1, y: 2, z: 3, c: '#c25e7e' },
   ],
 
-  // Yang — beacon tripod, amber light
+  // Yang beacon tripod with a cool blue light.
   yang: [
     ...plate(4),
     { x: 0, y: 1, z: 1, c: '#4c565e' }, { x: 2, y: 1, z: 1, c: '#4c565e' },
     { x: 1, y: 0, z: 1, c: '#4c565e' }, { x: 1, y: 2, z: 1, c: '#4c565e' },
     { x: 1, y: 1, z: 1, c: '#5d686f' }, { x: 1, y: 1, z: 2, c: '#5d686f' },
-    { x: 1, y: 1, z: 3, c: '#f5b14c', glow: true },
+    { x: 1, y: 1, z: 3, c: '#9ad0e9', glow: true },
   ],
 
   // Trict — candlestick chart on a plinth
@@ -78,7 +78,7 @@ export const voxelMotifs: Record<VoxelMotifId, VoxelCube[]> = {
     { x: 1, y: 2, z: 1, c: '#c2503c' }, { x: 1, y: 2, z: 2, c: '#c2503c' },
     { x: 2, y: 2, z: 1, c: '#2e7d4f' }, { x: 2, y: 2, z: 2, c: '#2e7d4f' }, { x: 2, y: 2, z: 3, c: '#2e7d4f' },
     { x: 3, y: 2, z: 1, c: '#2e7d4f' }, { x: 3, y: 2, z: 2, c: '#2e7d4f' },
-    { x: 3, y: 2, z: 3, c: '#ffd66b', glow: true },
+    { x: 3, y: 2, z: 3, c: '#9cead8', glow: true },
   ],
 
   // Twinkle — floating firefly star cluster
@@ -89,6 +89,6 @@ export const voxelMotifs: Record<VoxelMotifId, VoxelCube[]> = {
     { x: 2, y: 1, z: 2, c: '#a78bfa', glow: true },
     { x: 0, y: 2, z: 3, c: '#a78bfa', glow: true },
     { x: 1, y: 0, z: 2, c: '#8b76e8' },
-    { x: 2, y: 2, z: 4, c: '#ffd66b', glow: true },
+    { x: 2, y: 2, z: 4, c: '#9cead8', glow: true },
   ],
 }

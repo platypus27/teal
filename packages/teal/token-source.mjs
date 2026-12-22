@@ -1,77 +1,72 @@
 /**
- * Canonical semantic token source. Generated consumers are tokens.css,
- * tailwind.preset.js, and the documentation token metadata.
+ * Canonical semantic token source. The generator emits the CSS, Tailwind
+ * preset, JSON, types for tests, and docs metadata.
  *
- * Palette: Voxel World (ADR 0007) — day is warm cream glass over sky, night
- * is deep teal glass. Source of truth: the approved redesign-2026 mockups.
+ * Mist and forest light, deeper green dark.
  */
 export const colorTokens = {
-  /* Ink: soft green-black day, pale mint night. */
-  'teal-color-on-surface': { light: [34, 66, 58], dark: [220, 239, 230] },
-  'teal-color-primary-dim': { light: [0, 94, 96], dark: [45, 212, 191] },
-  'teal-color-secondary-fixed-dim': { light: [6, 90, 96], dark: [45, 212, 191] },
-  'teal-color-on-error-container': { light: [122, 41, 32], dark: [255, 200, 204] },
-  'teal-color-on-tertiary-fixed-variant': { light: [2, 54, 54], dark: [0, 0, 0] },
-  'teal-color-on-tertiary-fixed': { light: [2, 54, 54], dark: [0, 0, 0] },
-  'teal-color-on-tertiary-container': { light: [2, 54, 54], dark: [255, 255, 255] },
-  'teal-color-inverse-on-surface': { light: [220, 239, 230], dark: [34, 66, 58] },
-  'teal-color-on-tertiary': { light: [255, 255, 255], dark: [0, 0, 0] },
-  /* Surfaces: warm cream glass day, deep teal glass night. */
-  'teal-color-surface': { light: [252, 247, 234], dark: [13, 30, 38] },
-  'teal-color-on-primary-container': { light: [2, 54, 54], dark: [255, 255, 255] },
-  'teal-color-error-container': { light: [255, 228, 230], dark: [127, 29, 29] },
-  'teal-color-secondary-fixed': { light: [224, 245, 244], dark: [10, 46, 46] },
-  /* Status: success / warning / error / stale per the redesign brief. The
-     warning and success day values are darkened from the mockup hues to keep
-     AA text contrast on tinted chips (see test/tokens.test.ts). */
-  'teal-color-tertiary': { light: [40, 110, 70], dark: [74, 222, 128] },
-  'teal-color-error-dim': { light: [148, 44, 34], dark: [235, 105, 90] },
-  'teal-color-surface-bright': { light: [255, 255, 255], dark: [38, 68, 80] },
-  'teal-color-tertiary-container': { light: [209, 250, 229], dark: [6, 78, 59] },
-  'teal-color-primary': { light: [15, 106, 108], dark: [45, 212, 191] },
-  'teal-color-background': { light: [247, 237, 212], dark: [6, 16, 21] },
-  'teal-color-surface-container': { light: [247, 240, 222], dark: [18, 38, 48] },
-  'teal-color-tertiary-fixed': { light: [167, 243, 208], dark: [45, 212, 191] },
-  'teal-color-surface-dim': { light: [238, 226, 200], dark: [8, 20, 26] },
-  'teal-color-secondary': { light: [6, 90, 96], dark: [45, 212, 191] },
-  'teal-color-surface-variant': { light: [240, 231, 208], dark: [26, 50, 61] },
-  'teal-color-on-primary': { light: [255, 255, 255], dark: [0, 0, 0] },
-  'teal-color-error': { light: [179, 55, 43], dark: [255, 122, 107] },
-  'teal-color-warning': { light: [134, 89, 20], dark: [245, 177, 76] },
-  'teal-color-stale': { light: [113, 125, 111], dark: [107, 122, 112] },
-  'teal-color-on-primary-fixed': { light: [255, 255, 255], dark: [0, 0, 0] },
-  'teal-color-primary-fixed': { light: [15, 106, 108], dark: [45, 212, 191] },
-  'teal-color-inverse-primary': { light: [224, 245, 244], dark: [0, 100, 102] },
-  'teal-color-tertiary-fixed-dim': { light: [52, 211, 153], dark: [45, 212, 191] },
-  'teal-color-surface-container-highest': { light: [238, 227, 203], dark: [29, 53, 65] },
-  'teal-color-surface-container-lowest': { light: [252, 250, 240], dark: [10, 24, 31] },
-  'teal-color-on-secondary-fixed': { light: [2, 54, 54], dark: [255, 255, 255] },
-  'teal-color-on-primary-fixed-variant': { light: [255, 255, 255], dark: [0, 0, 0] },
-  'teal-color-secondary-dim': { light: [11, 82, 87], dark: [45, 212, 191] },
-  'teal-color-on-secondary-fixed-variant': { light: [255, 255, 255], dark: [0, 0, 0] },
-  'teal-color-on-secondary-container': { light: [2, 54, 54], dark: [255, 255, 255] },
-  'teal-color-on-secondary': { light: [255, 255, 255], dark: [0, 0, 0] },
-  'teal-color-inverse-surface': { light: [34, 66, 58], dark: [220, 239, 230] },
-  'teal-color-primary-fixed-dim': { light: [15, 106, 108], dark: [45, 212, 191] },
-  /* Borders: warm umber day, cool sea-glass night. */
-  'teal-color-outline-variant': { light: [206, 186, 156], dark: [61, 94, 105] },
-  'teal-color-on-background': { light: [34, 66, 58], dark: [220, 239, 230] },
-  'teal-color-surface-container-high': { light: [243, 234, 214], dark: [23, 45, 56] },
-  'teal-color-secondary-container': { light: [224, 245, 244], dark: [0, 100, 102] },
-  'teal-color-on-surface-variant': { light: [76, 106, 96], dark: [147, 179, 168] },
-  'teal-color-outline': { light: [122, 90, 48], dark: [148, 196, 210] },
-  'teal-color-surface-container-low': { light: [250, 245, 232], dark: [15, 33, 42] },
-  'teal-color-surface-tint': { light: [15, 106, 108], dark: [45, 212, 191] },
-  'teal-color-primary-container': { light: [224, 245, 244], dark: [0, 100, 102] },
-  'teal-color-on-error': { light: [255, 255, 255], dark: [0, 0, 0] },
-  /* Per-product accents (home teal / photos blossom / yang amber / trict
-     coral / twinkle violet). Decorative roles; pair with on-primary-style
-     foregrounds when used behind text. */
-  'teal-color-product-home': { light: [15, 106, 108], dark: [45, 212, 191] },
-  'teal-color-product-photos': { light: [194, 94, 126], dark: [240, 166, 192] },
-  'teal-color-product-yang': { light: [185, 123, 30], dark: [245, 177, 76] },
-  'teal-color-product-trict': { light: [194, 80, 60], dark: [255, 138, 107] },
-  'teal-color-product-twinkle': { light: [109, 91, 208], dark: [167, 139, 250] },
+  /* Main and supporting ink for both themes. */
+  'teal-color-on-surface': { light: [19, 30, 32], dark: [227, 241, 235] },
+  'teal-color-primary-dim': { light: [0, 70, 47], dark: [34, 193, 174] },
+  'teal-color-secondary-fixed-dim': { light: [34, 88, 122], dark: [140, 199, 230] },
+  'teal-color-on-error-container': { light: [118, 22, 21], dark: [255, 223, 222] },
+  'teal-color-on-tertiary-fixed-variant': { light: [5, 62, 33], dark: [0, 20, 12] },
+  'teal-color-on-tertiary-fixed': { light: [5, 62, 33], dark: [0, 20, 12] },
+  'teal-color-on-tertiary-container': { light: [5, 62, 33], dark: [213, 245, 222] },
+  'teal-color-inverse-on-surface': { light: [237, 243, 245], dark: [8, 40, 30] },
+  'teal-color-on-tertiary': { light: [255, 255, 255], dark: [0, 20, 12] },
+  /* Cool mist by day and graduated forest surfaces at night. */
+  'teal-color-surface': { light: [249, 252, 253], dark: [9, 27, 21] },
+  'teal-color-on-primary-container': { light: [0, 59, 38], dark: [221, 244, 240] },
+  'teal-color-error-container': { light: [254, 230, 230], dark: [106, 32, 32] },
+  'teal-color-secondary-fixed': { light: [218, 235, 244], dark: [31, 64, 59] },
+  /* Status: secondary for info, tertiary for success, warning, error and stale. */
+  'teal-color-tertiary': { light: [2, 118, 36], dark: [106, 216, 149] },
+  'teal-color-error-dim': { light: [133, 6, 13], dark: [231, 103, 97] },
+  'teal-color-surface-bright': { light: [255, 255, 255], dark: [46, 70, 60] },
+  'teal-color-tertiary-container': { light: [214, 246, 224], dark: [17, 68, 42] },
+  'teal-color-primary': { light: [2, 92, 63], dark: [70, 216, 196] },
+  'teal-color-background': { light: [237, 244, 245], dark: [2, 17, 11] },
+  'teal-color-surface-container': { light: [248, 251, 251], dark: [17, 37, 30] },
+  'teal-color-tertiary-fixed': { light: [180, 238, 199], dark: [106, 216, 149] },
+  'teal-color-surface-dim': { light: [219, 225, 226], dark: [3, 19, 13] },
+  'teal-color-secondary': { light: [34, 88, 122], dark: [140, 199, 230] },
+  'teal-color-surface-variant': { light: [230, 236, 237], dark: [28, 50, 42] },
+  'teal-color-on-primary': { light: [255, 255, 255], dark: [0, 20, 12] },
+  'teal-color-error': { light: [162, 7, 17], dark: [249, 127, 122] },
+  'teal-color-warning': { light: [162, 78, 16], dark: [240, 186, 95] },
+  'teal-color-stale': { light: [106, 114, 116], dark: [128, 153, 142] },
+  'teal-color-on-primary-fixed': { light: [255, 255, 255], dark: [0, 20, 12] },
+  'teal-color-primary-fixed': { light: [2, 92, 63], dark: [70, 216, 196] },
+  'teal-color-inverse-primary': { light: [167, 224, 196], dark: [0, 100, 95] },
+  'teal-color-tertiary-fixed-dim': { light: [92, 203, 137], dark: [106, 216, 149] },
+  'teal-color-surface-container-highest': { light: [225, 231, 233], dark: [31, 54, 45] },
+  'teal-color-surface-container-lowest': { light: [255, 255, 255], dark: [5, 22, 16] },
+  'teal-color-on-secondary-fixed': { light: [12, 46, 68], dark: [222, 240, 236] },
+  'teal-color-on-primary-fixed-variant': { light: [255, 255, 255], dark: [0, 20, 12] },
+  'teal-color-secondary-dim': { light: [19, 71, 102], dark: [118, 177, 207] },
+  'teal-color-on-secondary-fixed-variant': { light: [255, 255, 255], dark: [0, 20, 12] },
+  'teal-color-on-secondary-container': { light: [12, 46, 68], dark: [222, 240, 236] },
+  'teal-color-on-secondary': { light: [255, 255, 255], dark: [0, 20, 12] },
+  'teal-color-inverse-surface': { light: [26, 35, 38], dark: [219, 237, 229] },
+  'teal-color-primary-fixed-dim': { light: [2, 92, 63], dark: [70, 216, 196] },
+  /* Borders: neutral control outlines and quiet decorative dividers. */
+  'teal-color-outline-variant': { light: [196, 206, 209], dark: [48, 79, 67] },
+  'teal-color-on-background': { light: [19, 30, 32], dark: [227, 241, 235] },
+  'teal-color-surface-container-high': { light: [232, 238, 239], dark: [23, 45, 37] },
+  'teal-color-secondary-container': { light: [218, 235, 244], dark: [31, 64, 59] },
+  'teal-color-on-surface-variant': { light: [76, 89, 93], dark: [156, 187, 174] },
+  'teal-color-outline': { light: [110, 124, 127], dark: [116, 149, 135] },
+  'teal-color-surface-container-low': { light: [250, 253, 254], dark: [13, 32, 25] },
+  'teal-color-surface-tint': { light: [2, 92, 63], dark: [70, 216, 196] },
+  'teal-color-primary-container': { light: [212, 240, 225], dark: [3, 75, 66] },
+  'teal-color-on-error': { light: [255, 255, 255], dark: [0, 20, 12] },
+  /* Per-product accents for identities and categorical charts. */
+  'teal-color-product-home': { light: [2, 92, 63], dark: [70, 216, 196] },
+  'teal-color-product-photos': { light: [180, 64, 137], dark: [224, 98, 160] },
+  'teal-color-product-yang': { light: [184, 98, 27], dark: [248, 191, 108] },
+  'teal-color-product-trict': { light: [191, 59, 53], dark: [246, 130, 95] },
+  'teal-color-product-twinkle': { light: [101, 74, 187], dark: [164, 148, 246] },
 }
 
 // Named palettes override a subset of colorTokens. Tokens not listed inherit
@@ -81,7 +76,7 @@ export const colorTokens = {
 export const palettes = {
   garden: {
     light: {
-      'teal-color-surface': [250, 249, 244],
+      'teal-color-surface': [242, 249, 245],
       // Darkened from the mockup's #2e7d32 (46, 125, 50) so primary keeps AA
       // contrast when it is text on surfaces and on primary/10 or /15 tints
       // (Badge, Sidebar, TreeSelect, Command); see test/tokens.test.ts.
@@ -111,14 +106,14 @@ export const sharedTokens = {
   '--teal-border-strong': 'var(--teal-color-outline)',
   /* Flush focus ring: no gap between the control border and the highlight. */
   '--teal-focus-ring': '0 0 0 2px var(--teal-color-primary)',
-  '--teal-shadow-raised': '0 1px 2px rgba(0, 35, 36, 0.04), 0 10px 28px -18px rgba(0, 84, 84, 0.22)',
+  '--teal-shadow-raised': '0 1px 2px rgb(0 0 0 / 0.04), 0 10px 28px -18px rgb(0 0 0 / 0.22)',
   '--teal-shadow-card': 'var(--teal-shadow-raised)',
-  '--teal-shadow-overlay': '0 2px 6px rgba(0, 20, 21, 0.1), 0 20px 56px -20px rgba(0, 20, 21, 0.38)',
+  '--teal-shadow-overlay': '0 2px 6px rgb(0 0 0 / 0.1), 0 20px 56px -20px rgb(0 0 0 / 0.38)',
   /* Voxel bevel: inset top highlight plus a deep ambient drop. Theme-aware
      (light value in :root, dark value in html.dark). */
   '--teal-shadow-voxel': {
-    light: '0 1px 0 rgb(255 255 255 / 0.55) inset, 0 18px 50px rgb(31 64 44 / 0.22)',
-    dark: '0 1px 0 rgb(255 255 255 / 0.06) inset, 0 18px 50px rgb(2 10 14 / 0.55)',
+    light: '0 1px 0 rgb(255 255 255 / 0.7) inset, 0 18px 50px rgb(26 35 38 / 0.20)',
+    dark: '0 1px 0 rgb(255 255 255 / 0.06) inset, 0 18px 50px rgb(0 0 0 / 0.55)',
   },
   '--teal-icon-xs': '0.875rem',
   '--teal-icon-sm': '1rem',
@@ -143,13 +138,14 @@ export const sharedTokens = {
 
 export const documentationColors = [
   { name: 'Primary', token: '--teal-color-primary', bg: 'bg-teal-primary', fg: 'text-teal-on-primary' },
+  { name: 'Information', token: '--teal-color-secondary', bg: 'bg-teal-secondary', fg: 'text-teal-on-secondary' },
   { name: 'Success', token: '--teal-color-tertiary', bg: 'bg-teal-tertiary', fg: 'text-teal-on-tertiary' },
   { name: 'Warning', token: '--teal-color-warning', bg: 'bg-teal-warning', fg: 'text-teal-on-primary' },
   { name: 'Danger', token: '--teal-color-error', bg: 'bg-teal-error', fg: 'text-teal-on-error' },
   { name: 'Stale', token: '--teal-color-stale', bg: 'bg-teal-stale', fg: 'text-teal-on-primary' },
   { name: 'Home accent', token: '--teal-color-product-home', bg: 'bg-teal-product-home', fg: 'text-teal-on-primary' },
   { name: 'Photos accent', token: '--teal-color-product-photos', bg: 'bg-teal-product-photos', fg: 'text-teal-on-primary' },
-  { name: 'Yang accent', token: '--teal-color-product-yang', bg: 'bg-teal-product-yang', fg: 'text-teal-on-primary' },
+  { name: 'Yang accent', token: '--teal-color-product-yang', bg: 'bg-teal-product-yang', fg: 'text-black' },
   { name: 'Trict accent', token: '--teal-color-product-trict', bg: 'bg-teal-product-trict', fg: 'text-teal-on-primary' },
   { name: 'Twinkle accent', token: '--teal-color-product-twinkle', bg: 'bg-teal-product-twinkle', fg: 'text-teal-on-primary' },
   { name: 'Surface', token: '--teal-color-surface-container', bg: 'bg-teal-surface-container', fg: 'text-teal-on-surface' },

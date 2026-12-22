@@ -28,7 +28,7 @@ const alertVariants = cva('teal-u-flex teal-u-items-start teal-u-gap-3 teal-u-bo
     {
       appearance: ['surface', 'banner'],
       variant: 'info',
-      class: 'teal-u-border-[color:color-mix(in_srgb,var(--teal-color-primary)_40%,var(--teal-color-surface))] teal-u-bg-[color:color-mix(in_srgb,var(--teal-color-primary)_12%,var(--teal-color-surface))] teal-u-text-on-surface',
+      class: 'teal-u-border-[color:color-mix(in_srgb,var(--teal-color-secondary)_40%,var(--teal-color-surface))] teal-u-bg-[color:color-mix(in_srgb,var(--teal-color-secondary)_12%,var(--teal-color-surface))] teal-u-text-on-surface',
     },
     {
       appearance: ['surface', 'banner'],
@@ -53,7 +53,7 @@ const alertVariants = cva('teal-u-flex teal-u-items-start teal-u-gap-3 teal-u-bo
     {
       appearance: 'callout',
       variant: 'info',
-      class: 'teal-u-border-[color:color-mix(in_srgb,var(--teal-color-primary)_25%,var(--teal-color-surface))] teal-u-bg-[color:color-mix(in_srgb,var(--teal-color-primary)_8%,var(--teal-color-surface))]',
+      class: 'teal-u-border-[color:color-mix(in_srgb,var(--teal-color-secondary)_25%,var(--teal-color-surface))] teal-u-bg-[color:color-mix(in_srgb,var(--teal-color-secondary)_8%,var(--teal-color-surface))]',
     },
     {
       appearance: 'callout',
@@ -86,7 +86,7 @@ const variantIcons: Record<AlertVariant, typeof Info> = {
 
 const variantIconClasses: Record<AlertVariant, string> = {
   neutral: 'teal-u-text-on-surface-variant',
-  info: 'teal-u-text-primary',
+  info: 'teal-u-text-secondary',
   success: 'teal-u-text-tertiary',
   warning: 'teal-u-text-warning',
   danger: 'teal-u-text-error',
@@ -94,7 +94,7 @@ const variantIconClasses: Record<AlertVariant, string> = {
 
 const variantAccentClasses: Record<AlertVariant, string> = {
   neutral: 'teal-u-border-s-outline-variant',
-  info: 'teal-u-border-s-primary',
+  info: 'teal-u-border-s-secondary',
   success: 'teal-u-border-s-tertiary',
   warning: 'teal-u-border-s-warning',
   danger: 'teal-u-border-s-error',

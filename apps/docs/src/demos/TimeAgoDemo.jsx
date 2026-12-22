@@ -15,7 +15,7 @@ const events = [
 export function TimeAgoDemo({ exampleIndex = 0 }) {
   if (exampleIndex === 1) {
     return (
-      <p className="text-sm text-gray-700">
+      <p className="text-sm text-teal-on-surface">
         Next status sync <TimeAgo date={now + 12 * minute} updateInterval={10000} className="font-medium" />.
       </p>
     )
@@ -26,7 +26,7 @@ export function TimeAgoDemo({ exampleIndex = 0 }) {
       {events.map((event) => (
         <li key={event.label} className="flex items-center justify-between gap-8">
           <span>{event.label}</span>
-          <TimeAgo date={now - event.offset} className="text-gray-500" />
+          <TimeAgo date={now - event.offset} className="text-teal-on-surface-variant" />
         </li>
       ))}
     </ul>

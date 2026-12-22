@@ -5,7 +5,7 @@ import { LoaderCircle } from 'lucide-react'
 import { cn } from './cn'
 
 const secondaryActionClasses =
-  'teal-u-box-border teal-u-border teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)] teal-u-bg-surface teal-u-shadow-sm [&:not(:disabled)]:hover:teal-u-border-[color:var(--teal-border-strong)] [&:not(:disabled)]:hover:teal-u-bg-surface-container-low'
+  'teal-u-box-border teal-u-border teal-u-border-solid teal-u-border-[color:var(--teal-border-strong)] teal-u-bg-surface teal-u-shadow-sm [&:not(:disabled)]:hover:teal-u-border-[color:var(--teal-border-strong)] [&:not(:disabled)]:hover:teal-u-bg-surface-container-low'
 
 const buttonVariants = cva(
   'teal-focus-ring teal-button teal-u-inline-flex teal-u-items-center teal-u-justify-center teal-u-gap-2 teal-u-whitespace-nowrap teal-u-rounded-xl teal-u-font-bold [&:not(:disabled)]:active:teal-u-scale-[0.98] disabled:teal-u-cursor-not-allowed disabled:teal-u-border-transparent disabled:teal-u-bg-on-surface/[0.12] disabled:teal-u-text-on-surface/[0.38] disabled:teal-u-shadow-none motion-reduce:teal-u-transform-none',

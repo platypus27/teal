@@ -8,7 +8,7 @@ const badgeVariants = cva(
     variants: {
       variant: {
         neutral: 'teal-u-border-outline-variant/55 teal-u-bg-surface-container-high teal-u-text-on-surface-variant',
-        info: 'teal-u-border-primary/25 teal-u-bg-primary/10 teal-u-text-primary',
+        info: 'teal-u-border-secondary/25 teal-u-bg-secondary/10 teal-u-text-secondary',
         success: 'teal-u-border-tertiary/25 teal-u-bg-tertiary/10 teal-u-text-tertiary',
         warning: 'teal-u-border-warning/25 teal-u-bg-warning/10 teal-u-text-warning',
         danger: 'teal-u-border-error/25 teal-u-bg-error/10 teal-u-text-error',

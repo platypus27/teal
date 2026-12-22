@@ -33,7 +33,7 @@ describe('EmptyState status', () => {
     expect(container.querySelector('svg')?.closest('[aria-hidden="true"]')).toHaveClass('teal-u-text-warning')
 
     rerender(<EmptyState status="info" title="FYI" />)
-    expect(container.querySelector('svg')?.closest('[aria-hidden="true"]')).toHaveClass('teal-u-text-primary')
+    expect(container.querySelector('svg')?.closest('[aria-hidden="true"]')).toHaveClass('teal-u-text-secondary')
   })
 
   it('renders distinct icons for the HTTP statuses', () => {

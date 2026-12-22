@@ -22,7 +22,7 @@ describe('LogViewer', () => {
 
     expect(screen.getByText('error')).toHaveClass('teal-u-text-error')
     expect(screen.getByText('warn')).toHaveClass('teal-u-text-warning')
-    expect(screen.getByText('info')).toHaveClass('teal-u-text-primary')
+    expect(screen.getByText('info')).toHaveClass('teal-u-text-secondary')
   })
 
   it('defaults missing levels to info', () => {

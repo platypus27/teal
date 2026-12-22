@@ -1,4 +1,5 @@
 import { forwardRef, type SVGAttributes } from 'react'
+import { chartColorAt } from './ChartContainer'
 import { cn } from './cn'
 
 export interface RadarSeries {
@@ -24,13 +25,6 @@ export interface RadarChartProps extends Omit<SVGAttributes<SVGSVGElement>, 'ari
   /** Number of concentric grid rings. */
   rings?: number
 }
-
-const PALETTE = [
-  'var(--teal-color-primary)',
-  'var(--teal-color-tertiary)',
-  'var(--teal-color-error)',
-  'var(--teal-color-secondary)',
-]
 
 const GRID_COLOR = 'var(--teal-color-outline-variant)'
 const TEXT_COLOR = 'var(--teal-color-on-surface-variant)'
@@ -102,7 +96,7 @@ export const RadarChart = forwardRef<SVGSVGElement, RadarChartProps>(function Ra
           return <line key={index} x1={center} y1={center} x2={end.x} y2={end.y} stroke={GRID_COLOR} />
         })}
         {series.map((entry, seriesIndex) => {
-          const color = entry.color ?? PALETTE[seriesIndex % PALETTE.length]
+          const color = entry.color ?? chartColorAt(seriesIndex)
           return (
             <polygon
               key={seriesIndex}

@@ -15,9 +15,9 @@ export function CountdownTimerDemo({ exampleIndex = 0 }) {
               [parts.minutes, 'min'],
               [parts.seconds, 'sec'],
             ].map(([value, unit]) => (
-              <span key={unit} className="grid justify-items-center rounded-lg border border-gray-200 px-3 py-2">
+              <span key={unit} className="grid justify-items-center rounded-lg border border-teal-outline-variant px-3 py-2">
                 <span className="text-xl font-semibold tabular-nums">{String(value).padStart(2, '0')}</span>
-                <span className="text-xs text-gray-500">{unit}</span>
+                <span className="text-xs text-teal-on-surface-variant">{unit}</span>
               </span>
             ))}
           </span>
@@ -28,7 +28,7 @@ export function CountdownTimerDemo({ exampleIndex = 0 }) {
 
   return (
     <div className="flex items-center gap-2 text-sm">
-      <span className="text-gray-600">Maintenance starts in</span>
+      <span className="text-teal-on-surface-variant">Maintenance starts in</span>
       <CountdownTimer targetDate={maintenance} className="font-semibold" />
     </div>
   )

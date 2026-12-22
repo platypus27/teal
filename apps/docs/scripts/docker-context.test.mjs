@@ -59,20 +59,20 @@ test('no tracked file contains a secret-shaped string', () => {
   assert.deepEqual(hits, [])
 })
 
-// The runtime stage carries fixed system packages that the digest-pinned base
-// does not yet include. Each pin is exact, so a version that disappears from
-// the mirror fails the build instead of silently falling back, and nothing
-// else in the image is upgraded.
-test('runtime stage pins only the fixed busybox packages, at exact versions', () => {
+// Alpine replaces package revisions in the live index. Require the reviewed
+// minimum for each BusyBox package and preserve the digest-pinned runtime base.
+test('runtime stage upgrades only the BusyBox packages and enforces the patched minimum', () => {
   const dockerfile = readFileSync(join(ROOT, 'apps/docs/Dockerfile'), 'utf8')
-  const serve = dockerfile.slice(dockerfile.indexOf('AS serve'))
+  const serve = dockerfile.match(/^FROM \S+@sha256:[a-f0-9]{64} AS serve\n[\s\S]*$/m)?.[0]
+  assert.ok(serve, 'the serve stage pins its base image by digest')
   assert.doesNotMatch(serve, /apk\s+(upgrade|update)\b/, 'no blanket upgrade')
-  const add = serve.match(/apk add\b[^\n]*(\\\n[^\n]*)*/)
-  assert.ok(add, 'the serve stage runs apk add')
-  const packages = add[0].replace(/\\\n/g, ' ').split(/\s+/).filter((t) => /^[a-z_-]+=/.test(t))
+  const installs = [...serve.replace(/\\\n/g, '').matchAll(/^RUN apk add\b(.*)$/gm)]
+  assert.equal(installs.length, 1, 'the serve stage has one package install')
+  const [cache, upgrade, ...packages] = installs[0][1].trim().split(/\s+/)
+  assert.equal(cache, '--no-cache')
+  assert.equal(upgrade, '--upgrade')
   assert.deepEqual(
     packages.sort(),
-    ['busybox-binsh=1.37.0-r32', 'busybox=1.37.0-r32', 'ssl_client=1.37.0-r32'],
+    ["'busybox-binsh>=1.37.0-r35'", "'busybox>=1.37.0-r35'", "'ssl_client>=1.37.0-r35'"],
   )
-  assert.match(add[0], /--no-cache/)
 })

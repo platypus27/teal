@@ -16,7 +16,7 @@ export function ActivityFeedDemo({ exampleIndex = 0 }) {
         label="Release activity"
         groupByDay
         items={[
-          { id: 'a', actor: 'Deploy bot', action: 'shipped v2.4.0 to production', timestamp: new Date(now - 30 * 60_000), icon: <Rocket aria-hidden="true" className="size-8 rounded-full bg-emerald-100 p-1.5 text-emerald-700" /> },
+          { id: 'a', actor: 'Deploy bot', action: 'shipped v2.4.0 to production', timestamp: new Date(now - 30 * 60_000), icon: <Rocket aria-hidden="true" className="size-8 rounded-full bg-teal-tertiary-container p-1.5 text-teal-on-tertiary-container" /> },
           { id: 'b', actor: 'Ada Lovelace', action: 'merged the parser rewrite', timestamp: new Date(now - 2 * 3_600_000), icon: <GitMerge aria-hidden="true" className="size-8 rounded-full bg-violet-100 p-1.5 text-violet-700" /> },
           { id: 'c', actor: 'Grace Hopper', action: 'tagged the v2.4.0 release', timestamp: new Date(now - 26 * 3_600_000) },
         ]}

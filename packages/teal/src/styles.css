@@ -36,13 +36,15 @@
   }
 }
 
-.teal-focus-ring:focus-visible {
+.teal-focus-ring:focus-visible,
+.teal-focus-ring[aria-invalid='true']:focus-visible {
   box-shadow: var(--teal-focus-ring);
   outline: 2px solid transparent;
   outline-offset: 2px;
 }
 
 /* The group owns the flush focus ring for its borderless inner input. */
+.teal-input-group:has(input[aria-invalid='true']):focus-within,
 .teal-input-group:focus-within {
   box-shadow: var(--teal-focus-ring);
   outline: 2px solid transparent;
@@ -254,22 +256,19 @@
        inset, so the floating 1rem-top/1rem-bottom geometry is pinned
        explicitly. */
     height: calc(100% - 2rem);
-    /* Home's glass surface recipe (home apps/web/src/index.css): the rail shares
-       one skin with home's panels/chips/scene pills — 2px primary border at 25%,
-       a 1px primary outer ring at 10% (outline, so hover shadows never erase
-       it), 16px radius, translucent background over a 12px backdrop blur, and a
-       deep drop shadow. */
+    /* Retain the Home rail geometry. Use a denser theme surface so the rail
+       holds its contrast over colorful scene layers. */
     border: 2px solid color-mix(in srgb, var(--teal-color-primary) 25%, transparent);
     border-radius: 16px;
     outline: 1px solid color-mix(in srgb, var(--teal-color-primary) 10%, transparent);
-    background-color: rgb(255 255 255 / 62%);
+    background-color: color-mix(in srgb, var(--teal-color-surface) 82%, transparent);
     box-shadow: 0 30px 80px -28px rgb(0 0 0 / 38%);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
   }
 
   .dark .ecosystem-shell > nav {
-    background-color: rgb(0 0 0 / 55%);
+    background-color: color-mix(in srgb, var(--teal-color-surface) 88%, transparent);
   }
 
   /* Home narrows the teal rail expansion from the default 18rem to 14rem. */
@@ -364,7 +363,9 @@
    and a forced button background would make disabled buttons look enabled. */
 @media (forced-colors: active) {
   .teal-focus-ring:focus-visible,
-  .teal-input-group:focus-within {
+  .teal-focus-ring[aria-invalid='true']:focus-visible,
+  .teal-input-group:focus-within,
+  .teal-input-group:has(input[aria-invalid='true']):focus-within {
     box-shadow: none;
     outline-color: Highlight;
   }

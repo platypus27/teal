@@ -70,7 +70,7 @@ export const Checkbox = forwardRef<React.ComponentRef<typeof CheckboxPrimitive.R
             'teal-focus-ring teal-u-flex teal-u-min-w-40 teal-u-items-start teal-u-justify-between teal-u-gap-3 teal-u-rounded-2xl teal-u-border teal-u-border-solid teal-u-p-4 teal-u-text-start teal-u-transition-colors',
             isChecked
               ? 'teal-u-border-primary teal-u-bg-primary/5'
-              : 'teal-u-border-[color:var(--teal-border-subtle)] teal-u-bg-surface-container hover:teal-u-border-[color:var(--teal-border-strong)]',
+              : 'teal-u-border-[color:var(--teal-border-strong)] teal-u-bg-surface-container hover:teal-u-border-[color:var(--teal-border-strong)]',
             disabled ? 'teal-u-cursor-not-allowed teal-u-opacity-50' : 'teal-u-cursor-pointer',
             className,
           )}
@@ -99,7 +99,7 @@ export const Checkbox = forwardRef<React.ComponentRef<typeof CheckboxPrimitive.R
               'teal-u-mt-0.5 teal-u-flex teal-u-size-5 teal-u-shrink-0 teal-u-items-center teal-u-justify-center teal-u-rounded teal-u-border teal-u-border-solid',
               isChecked
                 ? 'teal-u-border-primary teal-u-bg-primary teal-u-text-on-primary'
-                : 'teal-u-border-[color:var(--teal-border-subtle)] teal-u-bg-surface teal-u-text-transparent',
+                : 'teal-u-border-[color:var(--teal-border-strong)] teal-u-bg-surface teal-u-text-transparent',
             )}
           >
             <Check className="teal-u-size-[var(--teal-icon-xs)]" strokeWidth={3} />
@@ -120,7 +120,7 @@ export const Checkbox = forwardRef<React.ComponentRef<typeof CheckboxPrimitive.R
           aria-invalid={invalid ?? (semantics.invalid || undefined)}
           required={semantics.required}
           className={cn(
-            'teal-focus-ring teal-u-box-border teal-u-group teal-u-mt-0.5 teal-u-flex teal-u-size-5 teal-u-shrink-0 teal-u-items-center teal-u-justify-center teal-u-rounded teal-u-border teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)] teal-u-bg-surface teal-u-text-on-primary hover:teal-u-border-primary disabled:teal-u-cursor-not-allowed disabled:teal-u-bg-surface-container-high disabled:teal-u-opacity-50 data-[state=checked]:teal-u-border-primary data-[state=checked]:teal-u-bg-primary data-[state=indeterminate]:teal-u-border-primary data-[state=indeterminate]:teal-u-bg-primary',
+            'teal-focus-ring teal-u-box-border teal-u-group teal-u-mt-0.5 teal-u-flex teal-u-size-5 teal-u-shrink-0 teal-u-items-center teal-u-justify-center teal-u-rounded teal-u-border teal-u-border-solid teal-u-border-[color:var(--teal-border-strong)] teal-u-bg-surface teal-u-text-on-primary hover:teal-u-border-primary disabled:teal-u-cursor-not-allowed disabled:teal-u-bg-surface-container-high disabled:teal-u-opacity-50 data-[state=checked]:teal-u-border-primary data-[state=checked]:teal-u-bg-primary data-[state=indeterminate]:teal-u-border-primary data-[state=indeterminate]:teal-u-bg-primary',
             className,
           )}
           {...props}

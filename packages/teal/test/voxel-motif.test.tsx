@@ -56,20 +56,20 @@ describe('VoxelMotif', () => {
   })
 
   it('shades the top, left, and right faces by 1.2, 0.82, and 0.62', () => {
-    // Home lighthouse tower teal cube #0f6a6c at (1, 1, 3): painted after the
+    // Home lighthouse tower teal cube #025c3f at (1, 1, 3): painted after the
     // (1, 1) ground/rock stack and the (1, 1, 2) stripe, before any x+y > 2 cube.
     const svg = renderMotif('home')
     const fills = [...svg.querySelectorAll('polygon')].map((face) => face.getAttribute('fill'))
-    const topIndex = fills.indexOf(shade('#0f6a6c', 1.2))
+    const topIndex = fills.indexOf(shade('#025c3f', 1.2))
     expect(topIndex).toBeGreaterThan(-1)
-    expect(fills[topIndex + 1]).toBe(shade('#0f6a6c', 0.82))
-    expect(fills[topIndex + 2]).toBe(shade('#0f6a6c', 0.62))
+    expect(fills[topIndex + 1]).toBe(shade('#025c3f', 0.82))
+    expect(fills[topIndex + 2]).toBe(shade('#025c3f', 0.62))
   })
 
   it('gives glowing cubes a drop-shadow in their own color', () => {
     const svg = renderMotif('home')
     const glow = [...svg.querySelectorAll('g')].find((g) => g.style.filter.includes('drop-shadow'))
-    expect(glow).toHaveStyle({ filter: 'drop-shadow(0 0 8px #ffd66b)' })
+    expect(glow).toHaveStyle({ filter: 'drop-shadow(0 0 8px #9cead8)' })
   })
 
   it('is hidden from assistive technology without a label', () => {

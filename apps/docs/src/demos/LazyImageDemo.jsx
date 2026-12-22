@@ -22,7 +22,7 @@ export function LazyImageDemo({ exampleIndex = 0 }) {
         height={180}
         className="rounded-xl"
         placeholder={
-          <span className="flex h-[180px] w-[320px] items-center justify-center rounded-xl bg-gray-100 text-sm text-gray-600">
+          <span className="flex h-[180px] w-[320px] items-center justify-center rounded-xl bg-teal-surface-container-high text-sm text-teal-on-surface-variant">
             Map loads when scrolled into view
           </span>
         }

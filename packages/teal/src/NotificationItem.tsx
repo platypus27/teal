@@ -8,7 +8,7 @@ const notificationItemVariants = cva('teal-u-size-2 teal-u-rounded-full', {
   variants: {
     severity: {
       neutral: 'teal-u-bg-on-surface-variant',
-      info: 'teal-u-bg-primary',
+      info: 'teal-u-bg-secondary',
       success: 'teal-u-bg-tertiary',
       warning: 'teal-u-bg-warning',
       danger: 'teal-u-bg-error',

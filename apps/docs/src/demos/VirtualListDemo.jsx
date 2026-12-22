@@ -13,11 +13,11 @@ export function VirtualListDemo({ exampleIndex = 0 }) {
         itemHeight={48}
         height={240}
         label="Teammates with detail"
-        className="w-80 rounded-xl border border-gray-200"
+        className="w-80 rounded-xl border border-teal-outline-variant"
         renderItem={(person, index) => (
-          <div className="flex h-full items-center justify-between px-4 odd:bg-gray-50">
+          <div className="flex h-full items-center justify-between px-4 odd:bg-teal-surface-container-low">
             <span className="text-sm font-medium">{person.name}</span>
-            <span className="text-xs text-gray-500">
+            <span className="text-xs text-teal-on-surface-variant">
               {person.role} · #{index + 1}
             </span>
           </div>
@@ -32,7 +32,7 @@ export function VirtualListDemo({ exampleIndex = 0 }) {
       itemHeight={32}
       height={224}
       label="Teammates"
-      className="w-72 rounded-xl border border-gray-200"
+      className="w-72 rounded-xl border border-teal-outline-variant"
       renderItem={(person) => <div className="flex h-full items-center px-4 text-sm">{person.name}</div>}
     />
   )

@@ -15,7 +15,7 @@ export function NumberTickerDemo({ exampleIndex = 0 }) {
           formatter={(value) => currency.format(value)}
           className="text-2xl font-semibold"
         />
-        <span className="text-sm text-gray-500">Projected annual recurring revenue</span>
+        <span className="text-sm text-teal-on-surface-variant">Projected annual recurring revenue</span>
       </div>
     )
   }
@@ -26,7 +26,7 @@ export function NumberTickerDemo({ exampleIndex = 0 }) {
       <button
         type="button"
         onClick={() => setSignups((value) => value + Math.floor(Math.random() * 400) + 50)}
-        className="rounded-full bg-teal-700 px-4 py-1.5 text-sm font-medium text-white"
+        className="rounded-full bg-teal-primary px-4 py-1.5 text-sm font-medium text-teal-on-primary"
       >
         Simulate new signups
       </button>

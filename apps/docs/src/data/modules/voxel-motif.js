@@ -12,7 +12,7 @@ export default {
   "anatomy": [
     {
       "part": "Ground plate",
-      "description": "The grass and sand base every build stands on."
+      "description": "The grass and mist-grey base every build stands on."
     },
     {
       "part": "Build",
