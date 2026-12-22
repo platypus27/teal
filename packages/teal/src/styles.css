@@ -1,32 +1,22 @@
 @import './tokens.css';
 
-/* Tailwind's utilities read these variables, and one that is missing voids the
-   whole declaration. Tailwind's base would set them on every element of the page.
-   Teal sets them only on its own elements, so an app needs no Tailwind, and in a
-   layer without specificity, so an app that has it keeps its own values. */
-@layer teal-defaults {
-  :where([class*='teal-u-']) {
-    --tw-content: '';
-    --tw-numeric-figure: ;
-    --tw-numeric-fraction: ;
-    --tw-numeric-spacing: ;
-    --tw-ordinal: ;
-    --tw-ring-color: transparent;
-    --tw-ring-inset: ;
-    --tw-ring-offset-color: transparent;
-    --tw-ring-offset-width: 0px;
-    --tw-rotate: 0;
-    --tw-scale-x: 1;
-    --tw-scale-y: 1;
-    --tw-scroll-snap-strictness: proximity;
-    --tw-shadow-color: initial;
-    --tw-skew-x: 0;
-    --tw-skew-y: 0;
-    --tw-slashed-zero: ;
-    --tw-translate-x: 0;
-    --tw-translate-y: 0;
-  }
-}
+/* Tailwind's transforms, rings and shadows read these variables. Here they stop inheriting, so a shifted
+   parent does not shift its children again. The registrations equal Tailwind 4's own,
+   because the last one on the page wins. scripts/variable-fallbacks.mjs gives each
+   read its default, so an app needs no Tailwind and one that has it keeps its values. */
+@property --tw-ring-color { syntax: "*"; inherits: false; }
+@property --tw-ring-inset { syntax: "*"; inherits: false; }
+@property --tw-ring-offset-color { syntax: "*"; inherits: false; initial-value: #fff; }
+@property --tw-ring-offset-shadow { syntax: "*"; inherits: false; initial-value: 0 0 #0000; }
+@property --tw-ring-offset-width { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --tw-ring-shadow { syntax: "*"; inherits: false; initial-value: 0 0 #0000; }
+@property --tw-rotate { syntax: "*"; inherits: false; }
+@property --tw-scale-x { syntax: "*"; inherits: false; initial-value: 1; }
+@property --tw-scale-y { syntax: "*"; inherits: false; initial-value: 1; }
+@property --tw-scroll-snap-strictness { syntax: "*"; inherits: false; initial-value: proximity; }
+@property --tw-shadow { syntax: "*"; inherits: false; initial-value: 0 0 #0000; }
+@property --tw-translate-x { syntax: "*"; inherits: false; initial-value: 0; }
+@property --tw-translate-y { syntax: "*"; inherits: false; initial-value: 0; }
 
 @tailwind components;
 @tailwind utilities;
@@ -151,8 +141,14 @@
 
   /* The second strength, for layers that hold dense text: menus and dialogs. */
   .teal-glass-thick {
-    --teal-glass-blur: var(--teal-glass-blur-thick);
     --teal-glass-clear: var(--teal-glass-thick);
+  }
+
+  /* Dialogs and popups open over whatever the page has there, so they blur it away.
+     Panels, toolbars and tooltips keep the narrow blur. */
+  .teal-glass-modal,
+  .teal-popper-content:not(.teal-glass-inverse) {
+    --teal-glass-blur: var(--teal-glass-blur-wide);
   }
 
   .teal-glass-modal {

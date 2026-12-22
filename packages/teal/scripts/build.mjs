@@ -1,8 +1,10 @@
-import { copyFile, mkdir, rm } from 'node:fs/promises'
+import { copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
 import { spawn } from 'node:child_process'
+import postcss from 'postcss'
 import { build as viteBuild } from 'vite'
+import { variableFallbacks } from './variable-fallbacks.mjs'
 
 const require = createRequire(import.meta.url)
 const root = resolve(import.meta.dirname, '..')
@@ -35,6 +37,9 @@ await runNode(require.resolve('tailwindcss/lib/cli.js'), [
   resolve(dist, 'styles.css'),
   '--minify',
 ])
+const stylesheet = resolve(dist, 'styles.css')
+const { css } = await postcss([variableFallbacks]).process(await readFile(stylesheet, 'utf8'), { from: stylesheet })
+await writeFile(stylesheet, css)
 
 await mkdir(dist, { recursive: true })
 await Promise.all([

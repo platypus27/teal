@@ -554,6 +554,7 @@ test('a dialog opens in the middle of an app that has only the package styles', 
 test('a bar in the flow of the page is solid, and shows its parent inside glass', async ({ page }) => {
   await openScene(page, 'scene=layer&layer=flow-bars')
   for (const id of ['top-bar', 'sidebar', 'action-bar', 'sticky-header']) await expectSolid(page.getByTestId(id))
+  await expect(page.getByTestId('sidebar')).toHaveCSS('border-inline-end-width', '1px')
   await openScene(page, 'scene=dashboard')
   const nested = page.locator('header.teal-glass .teal-flow-bar')
   expect(await alphaOf(nested)).toBe(0)

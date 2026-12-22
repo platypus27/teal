@@ -31,7 +31,7 @@ export const glassExample = `<div className="teal-glass rounded-[var(--teal-radi
 <div className="teal-glass teal-glass-thick rounded-[var(--teal-radius-overlay)] p-5">Thick: menus and dialogs</div>`
 
 export const glassOffNotes = [
-  'The browser draws without a GPU. Blur then costs about 2 milliseconds a frame for each small panel. Teal cannot see this by itself, so the application has to check.',
+  'The browser draws without a GPU. Blur then costs about 2 milliseconds a frame for each small panel, and about 19 for a dialog. Teal cannot see this by itself, so the application has to check.',
   'The page needs more than four blurred surfaces over a moving scene.',
   'Do not set it for dark mode, for small screens, or to fix contrast. Those already work, and a contrast problem deserves a bug report.',
 ]

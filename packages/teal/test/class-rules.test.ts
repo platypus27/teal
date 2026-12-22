@@ -1,9 +1,10 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import postcss, { type Root } from 'postcss'
+import postcss, { type Root, type Rule } from 'postcss'
 import selectorParser from 'postcss-selector-parser'
 import tailwindcss from 'tailwindcss'
 import ts from 'typescript'
+import { variableFallbacks } from '../scripts/variable-fallbacks.mjs'
 
 const root = join(import.meta.dirname, '..')
 const source = join(root, 'src')
@@ -24,10 +25,10 @@ function classesIn(file: string) {
   return new Set(stringsIn(file).flatMap((text) => text.split(/\s+/)).filter((word) => word.includes('teal-u-')))
 }
 
-/** The stylesheet, made from the same input and config as the package build. */
+/** The stylesheet, made from the same input, config and last step as the package build. */
 async function builtCss() {
   const input = join(source, 'styles.css')
-  return (await postcss([tailwindcss(join(root, 'tailwind.internal.js'))]).process(readFileSync(input, 'utf8'), { from: input })).root
+  return (await postcss([tailwindcss(join(root, 'tailwind.internal.js')), variableFallbacks]).process(readFileSync(input, 'utf8'), { from: input })).root
 }
 
 let css: Root
@@ -48,20 +49,70 @@ test('every teal-u- class in the source has a rule in the built CSS', () => {
   expect(dead).toEqual([])
 })
 
-// Tailwind utilities read --tw-* variables that Tailwind's own base sets. An app without
-// Tailwind has no such base, and then one missing variable voids the whole declaration.
-test('every Tailwind variable a rule reads has a default in the built CSS', () => {
-  const defaults = new Set<string>()
-  css.walkAtRules('layer', (layer) => layer.walkDecls(/^--tw-/, (declaration) => { defaults.add(declaration.prop) }))
-  const missing = new Set<string>()
+/** Tailwind variables that a rule reads without setting them itself. */
+function variablesFromOutside() {
+  const reads: { name: string, value: string, hasFallback: boolean }[] = []
   css.walkDecls((declaration) => {
     const inRule = new Set<string>()
     declaration.parent?.each((node) => { if (node.type === 'decl') inRule.add(node.prop) })
-    for (const [, name = ''] of declaration.value.matchAll(/var\((--tw-[\w-]+)\)/g)) {
-      if (!defaults.has(name) && !inRule.has(name)) missing.add(name)
+    // Read only by a shadow colour utility, which sets the colour first.
+    if (declaration.prop === '--tw-shadow-colored') return
+    for (const [, name = '', comma] of declaration.value.matchAll(/var\((--tw-[\w-]+)(,)?/g)) {
+      if (!inRule.has(name)) reads.push({ name, value: declaration.toString(), hasFallback: Boolean(comma) })
     }
   })
-  expect([...missing].sort()).toEqual([])
+  return reads
+}
+
+// Tailwind utilities read --tw-* variables that Tailwind's own base sets. An app without
+// Tailwind has no such base, and then one missing variable voids the whole declaration.
+test('every Tailwind variable a rule reads has a fallback', () => {
+  const reads = variablesFromOutside()
+  expect(reads.length).toBeGreaterThan(0)
+  expect(reads.filter(({ hasFallback }) => !hasFallback).map(({ value }) => value)).toEqual([])
+})
+
+// Without this a shifted parent would shift its children again. A registration is global
+// and the last one wins, so it must equal the one in Tailwind 4 or it breaks an app's own classes.
+test('transform, ring and shadow variables do not inherit, and are registered as Tailwind 4 registers them', () => {
+  const star = { syntax: '"*"', inherits: 'false' }
+  const none = { ...star, 'initial-value': '0 0 #0000' }
+  const registered: Record<string, Record<string, string>> = {}
+  css.walkAtRules('property', (rule) => {
+    const found: Record<string, string> = {}
+    rule.walkDecls((declaration) => { found[declaration.prop] = declaration.value })
+    registered[rule.params] = found
+  })
+  expect(registered).toEqual({
+    '--tw-ring-color': star,
+    '--tw-ring-inset': star,
+    '--tw-ring-offset-color': { ...star, 'initial-value': '#fff' },
+    '--tw-ring-offset-shadow': none,
+    '--tw-ring-offset-width': { syntax: '"<length>"', inherits: 'false', 'initial-value': '0px' },
+    '--tw-ring-shadow': none,
+    '--tw-rotate': star,
+    '--tw-scale-x': { ...star, 'initial-value': '1' },
+    '--tw-scale-y': { ...star, 'initial-value': '1' },
+    '--tw-scroll-snap-strictness': { ...star, 'initial-value': 'proximity' },
+    '--tw-shadow': none,
+    '--tw-translate-x': { ...star, 'initial-value': '0' },
+    '--tw-translate-y': { ...star, 'initial-value': '0' },
+  })
+  // Numerals inherit through font-variant-numeric anyway, and content is always empty.
+  const set = new Set<string>()
+  css.walkDecls(/^--tw-/, ({ prop }) => { set.add(prop) })
+  const open = variablesFromOutside().map(({ name }) => name).filter((name) => set.has(name) && !registered[name] && !/numeric|ordinal|slashed|content/.test(name))
+  expect([...new Set(open)]).toEqual([])
+})
+
+test('no rule sets a Tailwind variable for an element that has no utility for it', () => {
+  const broad: string[] = []
+  css.walkDecls(/^--tw-/, ({ parent }) => {
+    if (parent?.type !== 'rule') return
+    const { selector } = parent as Rule
+    if (!selector.includes('teal-u-') || selector.includes('[class')) broad.push(selector)
+  })
+  expect([...new Set(broad)]).toEqual([])
 })
 
 // A border style without a width paints the browser's 3px on every side that is not named.
