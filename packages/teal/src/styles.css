@@ -37,28 +37,19 @@
     transition-timing-function: ease-out;
   }
 
-  .teal-raised-surface,
-  .teal-overlay-surface {
-    border-color: var(--teal-surface-edge);
-    border-style: solid;
-    box-sizing: border-box;
-  }
-
   .teal-raised-surface {
     --teal-ground: var(--teal-surface-card);
     --teal-rest-shadow: var(--teal-shadow-raised);
+    border-color: var(--teal-surface-edge);
     border-radius: var(--teal-radius-surface);
+    border-style: solid;
     box-shadow: var(--teal-rest-shadow);
+    box-sizing: border-box;
   }
 
   /* A card inside a card or column. */
   .teal-card-sm {
     border-radius: var(--teal-radius-control);
-  }
-
-  .teal-overlay-surface {
-    border-radius: var(--teal-radius-overlay);
-    box-shadow: var(--teal-shadow-overlay);
   }
 
   /* By day filled buttons glow in their own colour, set by --teal-action. */
@@ -121,13 +112,15 @@
     opacity: 0.75;
   }
 
-  /* Control outlines need 3:1 on clear glass too. */
+  /* Control outlines need 3:1 on glass too. The strong border got its value on the
+     root element, so it has to be set again here. */
   .teal-glass:not(.teal-glass-thick) {
+    --teal-border-strong: var(--teal-glass-muted);
     --teal-color-outline: var(--teal-glass-muted);
     --teal-glass-red: 0%;
   }
 
-  /* Bars and thick layers are tuned for content rather than art. */
+  /* Bars and thick layers have their own brightness, because they also sit over content. */
   .teal-glass-bar,
   .teal-glass-thick {
     --teal-glass-brightness: var(--teal-glass-brightness-content);
@@ -141,6 +134,7 @@
 
   /* The second strength, for layers that hold dense text: menus and dialogs. */
   .teal-glass-thick {
+    --teal-border-strong: color-mix(in srgb, var(--teal-glass-muted) 35%, var(--teal-color-outline));
     --teal-glass-clear: var(--teal-glass-thick);
   }
 

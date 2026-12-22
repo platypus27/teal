@@ -307,6 +307,32 @@ for (const theme of ['light', 'dark']) {
       }
     })
 
+    test('the strong outline of controls on glass stands out from the glass', async ({ page, browserName }) => {
+      for (const [scene, open] of [['scene=art', opened], ['scene=layer&layer=popover', floating.popover], ['scene=layer&layer=dialog', opened], ['scene=layer&layer=cookie-consent', opened]]) {
+        await openGlassScene(page, scene, browserName)
+        await open(page)
+        const glass = page.locator('.teal-glass:not(.teal-glass .teal-glass):visible')
+        // The scene has no field on clear glass, so add one with the classes of Input.
+        if (scene === 'scene=art') await glass.filter({ has: page.locator('h1') }).evaluate((panel) => panel.insertAdjacentHTML('beforeend', '<input class="teal-u-border teal-u-border-solid teal-u-border-strong" style="display:block;width:120px;height:12px">'))
+        const outlines = await glass.locator('.teal-u-border-strong:enabled:not([aria-invalid="true"])').evaluateAll((controls) => {
+          const canvas = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
+          return controls.map((control) => {
+            canvas.fillStyle = getComputedStyle(control).borderTopColor
+            canvas.fillRect(0, 0, 1, 1)
+            const box = control.getBoundingClientRect()
+            return { label: control.textContent || control.tagName, colour: Array.from(canvas.getImageData(0, 0, 1, 1).data.slice(0, 3)), left: box.left, top: box.top, width: box.width, height: box.height }
+          })
+        })
+        expect(outlines.length, `controls in ${scene}`).toBeGreaterThan(0)
+        await page.addStyleTag({ content: '.teal-glass * { visibility: hidden !important; }' })
+        const art = page.locator('[data-scene-art]')
+        for (const paint of ['voxel art', '#000', '#fff']) {
+          if (paint !== 'voxel art') await art.evaluate((element, paint) => { element.replaceChildren(); element.style.background = paint }, paint)
+          expect((await worstContrast(page, outlines)).filter(({ contrast }) => contrast < 3), `${scene} over ${paint}`).toEqual([])
+        }
+      }
+    })
+
     test('status colour never sits bare on clear glass', async ({ page }) => {
       await openScene(page, 'scene=art')
       const bare = (await glassInk(page, '.teal-glass:not(.teal-glass-thick)')).filter(({ kind, bare }) => kind === 'status' && bare)
@@ -412,6 +438,22 @@ test('by day a dialog is as white as a menu, although it sits on the scrim', asy
     }
     // Still glass: shade behind it shows.
     if (modal.painted) expect(lightnessOf(modal.colours[0]) - lightnessOf(modal.colours[3])).toBeGreaterThan(8)
+  }
+})
+
+test('by day a layer stands out from a pale or white page', async ({ page, browserName }) => {
+  await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' })
+  for (const layer of ['menu', 'popover', 'floating-panel', 'dialog']) {
+    await openGlassScene(page, `scene=layer&layer=${layer}`, browserName)
+    await (floating[layer] ?? opened)(page)
+    const box = await page.locator('.teal-glass-thick').last().boundingBox()
+    for (const paint of ['rgb(237 244 245)', '#fff']) {
+      await page.locator('[data-scene-art]').evaluate((element, paint) => { element.replaceChildren(); element.style.background = paint }, paint)
+      const strip = (y, height) => paintedColour(page, { x: Math.round(box.x + box.width / 2), y: Math.round(y), width: 40, height })
+      const [inside, outside] = [await strip(box.y + box.height - 6, 3), await strip(box.y + box.height + 1, 2)]
+      expect(lightnessOf(inside), `${layer} is white over ${paint}`).toBeGreaterThan(97)
+      expect(lightnessOf(inside) - lightnessOf(outside), `shade under the edge of ${layer} over ${paint}`).toBeGreaterThan(8)
+    }
   }
 })
 
@@ -569,10 +611,12 @@ for (const theme of ['light', 'dark']) {
       const panel = page.locator('.teal-glass-thick').last()
       const box = await panel.boundingBox()
       const steps = {}
-      for (const behind of ['page', 'button', 'table']) {
+      const shades = {}
+      for (const behind of ['page', 'button', 'table', 'shade']) {
         await page.locator('[data-scene-art]').evaluate((art, { behind, box }) => {
           const shapes = {
             page: [],
+            shade: ['inset:0;background:rgb(70 80 60)'],
             button: [`left:${box.x - 40}px;width:${box.width + 80}px;top:${box.y + box.height / 2 - 22}px;height:44px;border-radius:11px;background:var(--teal-color-primary)`],
             table: Array.from({ length: 20 }, (_, row) => `left:0;right:0;top:${row * 80}px;height:40px;background:var(--teal-color-surface-container-highest)`),
           }
@@ -583,9 +627,11 @@ for (const theme of ['light', 'dark']) {
         // A column of 8px spots down the middle, away from the edges.
         const spots = await paintedColumn(page, { x: Math.round(box.x + box.width / 2), y: Math.round(box.y) + 8, height: Math.floor(Math.min(box.height, 900) - 16) })
         await hidden.evaluate((node) => node.remove())
+        shades[behind] = spots[Math.floor(spots.length / 2)]
         steps[behind] = Math.max(...spots.map((_, start) => { const near = spots.slice(start, start + 6); return Math.max(...near) - Math.min(...near) }))
       }
-      if (painted) expect(steps.button, `${layer}: the button behind it reaches the panel`).toBeGreaterThan(steps.page)
+      // A button may dissolve completely, so a shade behind the whole panel proves that this measures glass.
+      if (painted) expect(Math.abs(shades.page - shades.shade), `${layer}: the shade behind it reaches the panel`).toBeGreaterThan(3)
       // Largest change of CIELAB lightness over 40px. At 12px of blur it was 11 to 19.
       expect(steps.button, `${layer} over a button`).toBeLessThanOrEqual(2)
       expect(steps.table, `${layer} over a striped table`).toBeLessThanOrEqual(2)
