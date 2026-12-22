@@ -207,6 +207,7 @@ for (const theme of ['light', 'dark']) {
       if (theme === 'dark') return
       // The ground and the pale sky of Home's day scene.
       expectNeutral(await over('rgb(165 138 84)'), 'over sand')
+      expectNeutral(await over('rgb(176 146 84)'), 'over the strongest sand')
       expectNeutral(await over('rgb(233 223 186)'), 'over haze')
       await openGlassScene(page, 'scene=dashboard', browserName)
       expectNeutral(await paintedColour(page, { x: 180, y: 4, width: 40, height: 8 }), 'on the app bar')
