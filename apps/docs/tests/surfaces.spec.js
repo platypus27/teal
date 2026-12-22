@@ -6,7 +6,7 @@ import { expect, test } from '@playwright/test'
 
 const STILL = '*, *::before, *::after { transition: none !important; animation: none !important; }'
 // Hides glyphs but not the surfaces under them, so a screenshot holds backdrops only.
-const backdropOnly = (scope) => `${scope}, ${scope} * { -webkit-text-fill-color: transparent !important; text-decoration: none !important; } ${scope} svg, ${scope} span[aria-hidden="true"]:empty { visibility: hidden !important; }`
+const backdropOnly = (scope) => `${scope}, ${scope} * { -webkit-text-fill-color: transparent !important; text-decoration: none !important; } ${scope} .teal-chart text { fill: transparent !important; } ${scope} svg:not(.teal-chart), ${scope} span[aria-hidden="true"]:empty { visibility: hidden !important; }`
 
 async function openScene(page, query) {
   await page.goto(`/surface-scenes?${query}`)
@@ -47,7 +47,8 @@ function glassInk(page, scope) {
     const status = ['error', 'warning', 'tertiary'].map(token)
     const ink = token('on-surface')
     return Array.from(document.querySelectorAll(`${scope}, ${scope} *`)).flatMap((element) => {
-      const icon = element.tagName === 'svg'
+      const icon = element.matches('svg:not(.teal-chart)')
+      const drawn = element.matches('.teal-chart text')
       const texts = Array.from(element.childNodes).filter((node) => node.nodeType === Node.TEXT_NODE && node.data.trim())
       if ((!icon && !texts.length) || element.closest(':disabled, [aria-disabled="true"], [data-disabled]')) return []
       const range = document.createRange()
@@ -71,10 +72,10 @@ function glassInk(page, scope) {
       const width = Math.floor(clip.right) - left
       const height = Math.floor(clip.bottom) - top
       if (width < 2 || height < 2 || !element.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return []
-      const colour = rgb(getComputedStyle(element).color)
+      const colour = rgb(getComputedStyle(element)[drawn ? 'fill' : 'color'])
       const own = element.closest('.teal-tint, button:not([role="menuitem"])')
       const kind = icon ? 'icon' : status.includes(colour.join()) ? 'status' : colour.join() === ink ? 'ink' : 'text'
-      return [{ label: element.textContent.trim() || element.getAttribute('class'), kind, bare: !own, colour, left, top, width, height }]
+      return [{ label: element.textContent.trim() || element.getAttribute('class'), kind, bare: !own, drawn, colour, left, top, width, height }]
     })
   }, scope)
 }
@@ -93,14 +94,16 @@ async function worstContrast(page, inks) {
     context.drawImage(image, 0, 0)
     const linear = (channel) => (channel / 255 <= 0.04045 ? channel / 255 / 12.92 : ((channel / 255 + 0.055) / 1.055) ** 2.4)
     const luminance = (r, g, b) => 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b)
-    return inks.map(({ colour, left, top, width, height, label, kind }) => {
+    return inks.map(({ colour, drawn, left, top, width, height, label, kind }) => {
       const ink = luminance(...colour)
       const { data } = context.getImageData(left, top, width, height)
-      let contrast = 21
+      const contrasts = []
       for (let i = 0; i < data.length; i += 4) {
         const under = luminance(data[i], data[i + 1], data[i + 2])
-        contrast = Math.min(contrast, (Math.max(ink, under) + 0.05) / (Math.min(ink, under) + 0.05))
+        contrasts.push((Math.max(ink, under) + 0.05) / (Math.min(ink, under) + 0.05))
       }
+      // The box of a label in a chart may touch the mark beside it, so its worst tenth does not count.
+      const contrast = contrasts.sort((a, b) => a - b)[drawn ? Math.floor(contrasts.length / 10) : 0] ?? 21
       return { label, kind, contrast: Number(contrast.toFixed(2)) }
     })
   }, { inks, shot })
@@ -515,3 +518,70 @@ for (const theme of ['light', 'dark']) {
     }
   })
 }
+
+/** Solid content: tables, lists, charts and viewers. The scenes live in src/pages/SurfaceData.jsx. */
+const content = ['data-tables', 'data-lists', 'data-charts', 'data-more-charts', 'data-viewers']
+
+/** Opens a content scene in a window as high as the scene, so all of it is painted. */
+async function openContent(page, id, width) {
+  await page.setViewportSize({ width, height: 900 })
+  await openScene(page, `scene=content&content=${id}`)
+  const height = await page.locator('#content').evaluate((scene) => Math.ceil(scene.getBoundingClientRect().bottom) + 40)
+  await page.setViewportSize({ width, height })
+}
+
+for (const theme of ['light', 'dark']) {
+  test(`content stays readable on a phone and never widens the page, ${theme}`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' })
+    for (const id of content) {
+      await openContent(page, id, 390)
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${id} scrolls sideways`).toBeLessThanOrEqual(0)
+      await expectReadable(page, '#content', { where: id })
+    }
+  })
+}
+
+test('chart text keeps its size on a phone', async ({ page }) => {
+  for (const id of ['data-charts', 'data-more-charts']) {
+    await openContent(page, id, 390)
+    const small = await page.locator('#content .teal-chart text').evaluateAll((texts) => texts
+      .map((text) => ({ label: text.textContent, size: parseFloat(getComputedStyle(text).fontSize) * Math.hypot(text.getScreenCTM().a, text.getScreenCTM().b) }))
+      .filter(({ size }) => size < 10.5))
+    expect(small, id).toEqual([])
+  }
+})
+
+test('content is solid: it never blurs what is behind it', async ({ page }) => {
+  for (const id of content) {
+    await openContent(page, id, 1280)
+    const blurred = await page.locator('#content').evaluate((scene) => Array.from(scene.querySelectorAll('*')).filter((element) => {
+      const style = getComputedStyle(element)
+      return (style.backdropFilter || style.webkitBackdropFilter || 'none') !== 'none'
+    }).length)
+    expect(blurred, id).toBe(0)
+  }
+})
+
+test('forced colours keep the values that a fill shows', async ({ browserName, page }) => {
+  test.skip(browserName !== 'chromium', 'only Chromium can emulate forced colours')
+  await page.emulateMedia({ forcedColors: 'active' })
+  await openContent(page, 'data-more-charts', 1280)
+  const canvas = await page.evaluate(() => getComputedStyle(document.body).backgroundColor)
+  const fills = page.locator('#content .teal-fill')
+  expect(await fills.count()).toBeGreaterThan(1)
+  for (const fill of await fills.all()) expect(await fill.evaluate((element) => getComputedStyle(element).backgroundColor)).not.toBe(canvas)
+  await openContent(page, 'data-lists', 1280)
+  expect(await page.locator('[aria-current="page"]').evaluate((element) => parseFloat(getComputedStyle(element).borderTopWidth))).toBeGreaterThan(0)
+})
+
+test('charts and code start at their left end in a right-to-left page', async ({ page }) => {
+  await openContent(page, 'data-more-charts', 390)
+  await page.evaluate(() => { document.documentElement.dir = 'rtl' })
+  for (const text of ['Move the photos', 'Jan']) {
+    const box = await page.locator('#content text', { hasText: text }).first().boundingBox()
+    expect(box.x, text).toBeGreaterThan(0)
+  }
+  await openContent(page, 'data-viewers', 390)
+  await page.evaluate(() => { document.documentElement.dir = 'rtl' })
+  expect(await page.getByText('/srv/library', { exact: false }).last().evaluate((element) => getComputedStyle(element).direction)).toBe('ltr')
+})

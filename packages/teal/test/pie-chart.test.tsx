@@ -60,7 +60,7 @@ describe('PieChart', () => {
     const { container } = render(<PieChart label="Traffic by device" data={data} innerRadius={0.6} />)
 
     // Donut segments draw an outer and an inner arc: two arc commands per path.
-    const segment = container.querySelector('path')
+    const segment = container.querySelector('path[role="img"]')
     expect(segment?.getAttribute('d')?.match(/A/g)).toHaveLength(2)
   })
 

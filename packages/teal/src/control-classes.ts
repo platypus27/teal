@@ -10,4 +10,4 @@ export function toggleClasses(size: 'sm' | 'md', className?: string) {
 }
 
 /** The empty part of a track, for sliders and meters. It shows on a card and on a page, light and dark. */
-export const trackClasses = 'teal-u-bg-on-surface/[0.16]'
+export const trackClasses = 'teal-track teal-u-bg-on-surface/[0.16]'

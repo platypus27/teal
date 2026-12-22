@@ -32,6 +32,11 @@
     box-shadow: var(--teal-rest-shadow);
   }
 
+  /* A card inside a card or column. */
+  .teal-card-sm {
+    border-radius: var(--teal-radius-control);
+  }
+
   .teal-overlay-surface {
     border-radius: var(--teal-radius-overlay);
     box-shadow: var(--teal-shadow-overlay);
@@ -202,6 +207,11 @@
   .teal-glass {
     background: var(--teal-glass-solid);
   }
+}
+
+/* Arrows that point along the reading direction. */
+[dir='rtl'] .teal-flip {
+  scale: -1 1;
 }
 
 @media (prefers-reduced-transparency: reduce) {
@@ -539,6 +549,33 @@
     --teal-glass-filter: none;
     background: Canvas;
     border-color: CanvasText;
+  }
+
+  /* Fills and chart marks carry data, so they stay visible. A chart takes one
+     ink, and its markers, dashes and textures tell the series apart. */
+  .teal-fill.teal-fill {
+    forced-color-adjust: none;
+    background-color: CanvasText !important;
+  }
+
+  .teal-track {
+    outline: 1px solid CanvasText;
+  }
+
+  .teal-chart.teal-chart * {
+    --teal-surface-card: Canvas;
+    --teal-color-on-surface: CanvasText;
+    --teal-color-on-surface-variant: CanvasText;
+    --teal-color-primary: CanvasText;
+    --teal-color-on-primary: Canvas;
+    --teal-color-error: CanvasText;
+    --teal-color-warning: CanvasText;
+    --teal-color-tertiary: CanvasText;
+    --teal-color-product-home: CanvasText;
+    --teal-color-product-photos: CanvasText;
+    --teal-color-product-yang: CanvasText;
+    --teal-color-product-trict: CanvasText;
+    --teal-color-product-twinkle: CanvasText;
   }
 
   .teal-button.teal-button:disabled,

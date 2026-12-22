@@ -62,7 +62,7 @@ export const Skeleton = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement
     <div
       ref={ref}
       aria-hidden="true"
-      className={cn('teal-u-animate-pulse teal-u-rounded-lg teal-u-bg-surface-container-highest motion-reduce:teal-u-animate-none', className)}
+      className={cn('teal-u-animate-pulse teal-track teal-u-rounded-lg teal-u-bg-on-surface/10 motion-reduce:teal-u-animate-none', className)}
       {...props}
     />
   )

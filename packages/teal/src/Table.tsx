@@ -1,8 +1,10 @@
-import { forwardRef, useCallback, useRef, useState, type ReactElement, type ReactNode, type Ref } from 'react'
+import { forwardRef, type ReactElement, type ReactNode, type Ref } from 'react'
 import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react'
 import { Checkbox } from './Checkbox'
 import { Skeleton } from './LoadingState'
 import { cn } from './cn'
+import { cardClasses, hoverClasses, selectedClasses, tableHeadClasses } from './content-classes'
+import { useOverflowing } from './use-overflowing'
 
 export interface TableColumn<Row> {
   /** Horizontal alignment of the header and cells. Use 'end' for numbers, which also makes the digits tabular. */
@@ -26,7 +28,7 @@ export interface TableColumn<Row> {
 const alignClasses = {
   start: 'teal-u-text-start',
   center: 'teal-u-text-center',
-  end: 'teal-u-text-end teal-u-tabular-nums',
+  end: 'teal-u-whitespace-nowrap teal-u-text-end teal-u-tabular-nums',
 } as const
 
 export interface TableSort {
@@ -64,38 +66,6 @@ export interface TableProps<Row> {
   sort?: TableSort
 }
 
-/** Reports when the observed element's content overflows horizontally. */
-function useOverflowing() {
-  const [overflowing, setOverflowing] = useState(false)
-  const observerRef = useRef<ResizeObserver | null>(null)
-  const viewportRef = useRef<HTMLDivElement | null>(null)
-  const contentRef = useRef<HTMLTableElement | null>(null)
-
-  const observe = useCallback(() => {
-    observerRef.current?.disconnect()
-    observerRef.current = null
-    const viewport = viewportRef.current
-    if (!viewport) return
-
-    const measure = () => setOverflowing(viewport.scrollWidth - viewport.clientWidth > 1)
-    measure()
-    observerRef.current = new ResizeObserver(measure)
-    observerRef.current.observe(viewport)
-    if (contentRef.current) observerRef.current.observe(contentRef.current)
-  }, [])
-
-  const setViewportRef = useCallback((node: HTMLDivElement | null) => {
-    viewportRef.current = node
-    observe()
-  }, [observe])
-  const setContentRef = useCallback((node: HTMLTableElement | null) => {
-    contentRef.current = node
-    observe()
-  }, [observe])
-
-  return [overflowing, setViewportRef, setContentRef] as const
-}
-
 function TableRender<Row>(
   {
     caption,
@@ -115,7 +85,7 @@ function TableRender<Row>(
   }: TableProps<Row>,
   ref: Ref<HTMLDivElement>,
 ) {
-  const [overflowing, overflowRef, contentRef] = useOverflowing()
+  const [overflowing, overflowRef, contentRef] = useOverflowing<HTMLTableElement>()
   const setRefs = (node: HTMLDivElement | null) => {
     overflowRef(node)
     if (typeof ref === 'function') ref(node)
@@ -152,10 +122,7 @@ function TableRender<Row>(
       aria-label={`${caption} table`}
       aria-busy={loading || undefined}
       tabIndex={overflowing ? 0 : undefined}
-      className={cn(
-        'teal-raised-surface teal-focus-ring teal-u-overflow-x-auto teal-u-border teal-u-bg-card',
-        className,
-      )}
+      className={cn('teal-focus-ring', cardClasses, 'teal-u-overflow-x-auto', className)}
     >
       {loading ? (
         <span role="status" className="teal-u-sr-only">
@@ -164,7 +131,7 @@ function TableRender<Row>(
       ) : null}
       <table ref={contentRef} className="teal-u-w-full teal-u-border-collapse teal-u-text-start teal-u-text-sm">
         <caption className="teal-u-sr-only">{caption}</caption>
-        <thead className="teal-table-head teal-u-text-[0.8125rem] teal-u-text-on-surface-variant">
+        <thead className={tableHeadClasses}>
           <tr>
             {selectable ? (
               <th scope="col" className={cn(cellPadding, 'teal-u-w-10')}>
@@ -191,7 +158,7 @@ function TableRender<Row>(
                     <button
                       type="button"
                       onClick={() => handleSort(column)}
-                      className="teal-focus-ring teal-u-inline-flex teal-u-items-center teal-u-gap-1 teal-u-rounded teal-u-font-semibold teal-u-text-inherit hover:teal-u-text-on-surface"
+                      className={cn('teal-focus-ring teal-u-inline-flex teal-u-items-center teal-u-gap-1 teal-u-rounded teal-u-font-semibold hover:teal-u-text-on-surface', sorted && 'teal-u-text-on-surface')}
                     >
                       {column.header}
                       {sorted === 'asc' ? (
@@ -233,10 +200,7 @@ function TableRender<Row>(
                   <tr
                     key={rowKey}
                     aria-selected={selectable ? selected : undefined}
-                    className={cn(
-                      'teal-u-transition-colors teal-u-duration-[var(--teal-motion-fast)] hover:teal-u-bg-surface-container-high/70',
-                      selected && 'teal-u-bg-primary/5',
-                    )}
+                    className={cn('teal-u-transition-colors teal-u-duration-[var(--teal-motion-fast)]', selected ? selectedClasses : hoverClasses)}
                   >
                     {selectable ? (
                       <td className={cellPadding}>

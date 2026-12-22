@@ -1,5 +1,6 @@
 import { forwardRef, useId, type HTMLAttributes } from 'react'
 import { cn } from './cn'
+import { trackClasses } from './control-classes'
 
 type MeterZone = 'neutral' | 'success' | 'warning' | 'danger'
 
@@ -71,11 +72,11 @@ export const Meter = forwardRef<HTMLDivElement, MeterProps>(function Meter(
         aria-valuemax={max}
         aria-valuenow={clamped}
         aria-valuetext={formatted}
-        className="teal-u-h-2 teal-u-overflow-hidden teal-u-rounded-full teal-u-bg-surface-container-high"
+        className={cn('teal-u-h-2 teal-u-overflow-hidden teal-u-rounded-full', trackClasses)}
       >
         <div
           className={cn(
-            'teal-u-h-full teal-u-rounded-full teal-u-transition-[width] teal-u-duration-[var(--teal-motion-standard)] motion-reduce:teal-u-transition-none',
+            'teal-fill teal-u-h-full teal-u-rounded-full teal-u-transition-[width] teal-u-duration-[var(--teal-motion-standard)] motion-reduce:teal-u-transition-none',
             zoneClasses[zone],
           )}
           style={{ width: `${percentage}%` }}

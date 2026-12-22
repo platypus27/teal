@@ -1143,6 +1143,13 @@
         "name": "cellGap",
         "required": false,
         "type": "number"
+      },
+      {
+        "defaultValue": "['Less', 'More']",
+        "description": "Words at the two ends of the scale under the calendar.",
+        "name": "legendLabels",
+        "required": false,
+        "type": "[string, string]"
       }
     ]
   },
@@ -6357,6 +6364,13 @@
         "name": "rings",
         "required": false,
         "type": "number"
+      },
+      {
+        "defaultValue": "series.length > 1",
+        "description": "Names each series under the chart. On by default when there is more than one.",
+        "name": "showLegend",
+        "required": false,
+        "type": "boolean"
       }
     ]
   },
@@ -6703,6 +6717,13 @@
         "defaultValue": "false",
         "description": "Maps each point's `size` value to the dot radius.",
         "name": "sizeEncoding",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "defaultValue": "series.length > 1",
+        "description": "Names each series under the chart. On by default when there is more than one.",
+        "name": "showLegend",
         "required": false,
         "type": "boolean"
       }
@@ -8705,6 +8726,112 @@
   {
     "description": "The canonical rail glyph for each contract icon name — the icons Home's\nproduction rail renders, promoted to the ecosystem standard (ADR-0008).\nNote the deliberate divergences from the catalog names: `images` renders\nCamera and `candlestick-chart` renders LineChart, matching Home.",
     "displayName": "CATALOG_ICONS",
+    "props": []
+  },
+  {
+    "description": "The marker of a series: circle, square, diamond, triangle or cross, all about the same size to the eye.",
+    "displayName": "SeriesMarker",
+    "props": [
+      {
+        "defaultValue": "",
+        "description": "",
+        "name": "index",
+        "required": true,
+        "type": "number"
+      },
+      {
+        "defaultValue": "",
+        "description": "",
+        "name": "r",
+        "required": true,
+        "type": "number"
+      },
+      {
+        "defaultValue": "",
+        "description": "",
+        "name": "x",
+        "required": true,
+        "type": "number"
+      },
+      {
+        "defaultValue": "",
+        "description": "",
+        "name": "y",
+        "required": true,
+        "type": "number"
+      }
+    ]
+  },
+  {
+    "description": "Legend key of a line or point series: its marker on a piece of its line.",
+    "displayName": "LineKey",
+    "props": [
+      {
+        "defaultValue": "",
+        "description": "",
+        "name": "color",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "defaultValue": "",
+        "description": "",
+        "name": "dash",
+        "required": false,
+        "type": "boolean"
+      },
+      {
+        "defaultValue": "",
+        "description": "",
+        "name": "index",
+        "required": true,
+        "type": "number"
+      },
+      {
+        "defaultValue": "true",
+        "description": "",
+        "name": "line",
+        "required": false,
+        "type": "boolean"
+      }
+    ]
+  },
+  {
+    "description": "Legend key of a filled series: a tile of its colour and texture.",
+    "displayName": "FillKey",
+    "props": [
+      {
+        "defaultValue": "",
+        "description": "",
+        "name": "color",
+        "required": true,
+        "type": "string"
+      },
+      {
+        "defaultValue": "",
+        "description": "",
+        "name": "texture",
+        "required": true,
+        "type": "string | undefined"
+      }
+    ]
+  },
+  {
+    "description": "Lets a grid that cannot get narrower scroll by itself, also with the keyboard, so the page never does.",
+    "displayName": "ChartScroll",
+    "props": [
+      {
+        "defaultValue": "",
+        "description": "",
+        "name": "label",
+        "required": true,
+        "type": "string | undefined"
+      }
+    ]
+  },
+  {
+    "description": "Natural width of a chart that redraws itself to fit. ChartContainer reads it.",
+    "displayName": "NaturalWidthContext",
     "props": []
   },
   {

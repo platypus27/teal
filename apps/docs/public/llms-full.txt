@@ -30990,6 +30990,7 @@ export function CalendarHeatmapDemo({ exampleIndex = 0 }) {
 | `data` | `CalendarHeatmapDay[]` | `[]` | Activity entries keyed by date; missing dates render as level 0. |
 | `cellSize` | `number` | `12` | Cell edge length in pixels. |
 | `cellGap` | `number` | `3` | Gap between cells in pixels. |
+| `legendLabels` | `[string, string]` | `['Less', 'More']` | Words at the two ends of the scale under the calendar. |
 
 ## Accessibility
 
@@ -33025,6 +33026,7 @@ export function RadarChartDemo({ exampleIndex = 0 }) {
 | `max` | `number` | - | Scale maximum; defaults to the largest value across all series. |
 | `size` | `number` | `280` | Chart edge length in pixels. |
 | `rings` | `number` | `4` | Number of concentric grid rings. |
+| `showLegend` | `boolean` | `series.length > 1` | Names each series under the chart. On by default when there is more than one. |
 
 ## Accessibility
 
@@ -33250,6 +33252,7 @@ export function ScatterChartDemo({ exampleIndex = 0 }) {
 | `xAxisLabel` | `string` | - | Caption rendered under the x axis. |
 | `yAxisLabel` | `string` | - | Caption rendered alongside the y axis. |
 | `sizeEncoding` | `boolean` | `false` | Maps each point's `size` value to the dot radius. |
+| `showLegend` | `boolean` | `series.length > 1` | Names each series under the chart. On by default when there is more than one. |
 
 ## Accessibility
 

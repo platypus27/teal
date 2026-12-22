@@ -1,6 +1,8 @@
 import { forwardRef, useEffect, useRef, useState, type HTMLAttributes, type ReactNode } from 'react'
 import { ArrowDownToLine, Pause } from 'lucide-react'
 import { cn } from './cn'
+import { hoverClasses, wellClasses } from './content-classes'
+import { layerRuleClasses } from './layer-classes'
 
 export type LogLevel = 'debug' | 'info' | 'warn' | 'error'
 
@@ -92,13 +94,14 @@ export const LogViewer = forwardRef<HTMLDivElement, LogViewerProps>(function Log
     <div
       ref={ref}
       className={cn(
-        'teal-u-overflow-hidden teal-u-rounded-lg teal-u-border teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)] teal-u-bg-surface-container-lowest',
+        wellClasses,
+        'teal-u-overflow-hidden',
         className,
       )}
       {...props}
     >
-      <div className="teal-u-flex teal-u-items-center teal-u-justify-between teal-u-gap-2 teal-u-border-0 teal-u-border-b teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)] teal-u-py-1 teal-u-ps-3 teal-u-pe-1.5">
-        <span className="teal-u-text-xs teal-u-font-semibold teal-u-uppercase teal-u-tracking-wider teal-u-text-on-surface-variant">
+      <div className={cn(layerRuleClasses, 'teal-u-flex teal-u-items-center teal-u-justify-between teal-u-gap-2 teal-u-border-b teal-u-py-1.5 teal-u-ps-3 teal-u-pe-1.5')}>
+        <span className="teal-u-text-xs teal-u-font-semibold teal-u-text-on-surface-variant">
           {label} · {lines.length} {lines.length === 1 ? 'line' : 'lines'}
         </span>
         <button
@@ -106,9 +109,9 @@ export const LogViewer = forwardRef<HTMLDivElement, LogViewerProps>(function Log
           aria-pressed={following}
           onClick={toggleFollow}
           className={cn(
-            'teal-focus-ring teal-u-inline-flex teal-u-items-center teal-u-gap-1 teal-u-rounded-md teal-u-px-1.5 teal-u-py-0.5 teal-u-text-xs teal-u-font-semibold',
+            'teal-focus-ring teal-u-inline-flex teal-u-items-center teal-u-gap-1 teal-u-min-h-6 teal-u-rounded-lg teal-u-px-2 teal-u-text-xs teal-u-font-semibold',
             following ? 'teal-u-text-primary' : 'teal-u-text-on-surface-variant',
-            'hover:teal-u-bg-surface-container-high',
+            hoverClasses,
           )}
         >
           {following ? (
@@ -124,7 +127,7 @@ export const LogViewer = forwardRef<HTMLDivElement, LogViewerProps>(function Log
         role="log"
         aria-label={label}
         tabIndex={0}
-        className="teal-focus-ring teal-u-max-h-64 teal-u-overflow-y-auto teal-u-p-3 teal-u-font-mono teal-u-text-sm teal-u-leading-relaxed"
+        className="teal-focus-ring teal-focus-inset teal-u-max-h-64 teal-u-overflow-y-auto teal-u-rounded-b-xl teal-u-p-3 teal-u-font-mono teal-u-text-sm teal-u-leading-relaxed"
       >
         {lines.length === 0 ? (
           <p className="teal-u-text-on-surface-variant">{emptyMessage}</p>
@@ -132,14 +135,14 @@ export const LogViewer = forwardRef<HTMLDivElement, LogViewerProps>(function Log
           lines.map((line, index) => {
             const level = line.level ?? 'info'
             return (
-              <div key={line.id ?? index} className="teal-u-flex teal-u-items-baseline teal-u-gap-2">
+              <div key={line.id ?? index} dir="ltr" className="teal-u-flex max-sm:teal-u-flex-wrap teal-u-items-baseline teal-u-gap-x-2">
                 {line.timestamp !== undefined ? (
                   <span className="teal-u-shrink-0 teal-u-text-on-surface-variant">{line.timestamp}</span>
                 ) : null}
                 <span className={cn('teal-u-w-12 teal-u-shrink-0 teal-u-font-semibold teal-u-uppercase', levelClasses[level])}>
                   {level}
                 </span>
-                <span className="teal-u-min-w-0 teal-u-whitespace-pre-wrap teal-u-text-on-surface">{highlight(line.message, search)}</span>
+                <span className="teal-u-min-w-0 teal-u-whitespace-pre-wrap teal-u-break-words teal-u-text-on-surface">{highlight(line.message, search)}</span>
               </div>
             )
           })

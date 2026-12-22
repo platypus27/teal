@@ -435,10 +435,10 @@ export const QrCode = forwardRef<HTMLDivElement, QrCodeProps>(function QrCode(
         width={size}
         height={size}
         viewBox={`0 0 ${dimension} ${dimension}`}
-        className="teal-u-block teal-u-text-on-surface"
+        className="teal-u-block teal-u-rounded-lg"
       >
-        <rect width={dimension} height={dimension} className="teal-u-fill-surface-container-lowest" />
-        <path d={path} fill="currentColor" />
+        <rect width={dimension} height={dimension} fill="#fff" />
+        <path d={path} fill="#131e20" />
       </svg>
     </div>
   )

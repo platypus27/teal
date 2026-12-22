@@ -39,6 +39,7 @@ import {
   toast,
 } from '@kryv/teal'
 import { bars } from './SurfaceBars'
+import { data } from './SurfaceData'
 import { forms } from './SurfaceForms'
 import { layers } from './SurfaceLayers'
 import { modals } from './SurfaceModals'
@@ -48,7 +49,7 @@ import { modals } from './SurfaceModals'
  * rules are about: solid content on a page, and glass over content or art.
  * The browser tests measure rendered contrast here. All data is made up.
  * Pick one with ?scene=dashboard|form|dialog|art, or one floating component with
- * ?scene=layer&layer=menu, and add &wash=1 for the page wash.
+ * ?scene=layer&layer=menu, or solid content with ?scene=content&content=data-tables, and add &wash=1 for the page wash.
  */
 
 /** @type {{ name: string, status: string, tone: 'success' | 'danger' | 'neutral' | 'info' | 'warning', uptime: string, response: string }[]} */
@@ -307,14 +308,24 @@ function LayerScene({ layer }) {
   )
 }
 
-const scenes = { dashboard: DashboardScene, form: FormScene, dialog: DialogScene, art: ArtScene, layer: LayerScene }
+/** Solid content on a plain page, picked with &content=. */
+function ContentScene({ content }) {
+  return (
+    <div className="min-h-dvh bg-[var(--teal-surface-page)] p-4 text-teal-on-surface sm:p-6">
+      <h1 className="sr-only">Content</h1>
+      <div id="content">{data[content]}</div>
+    </div>
+  )
+}
+
+const scenes = { content: ContentScene, dashboard: DashboardScene, form: FormScene, dialog: DialogScene, art: ArtScene, layer: LayerScene }
 
 export function SurfaceScenesPage() {
   const [params] = useSearchParams()
   const Scene = scenes[params.get('scene')] ?? DashboardScene
   return (
     <TooltipProvider delayDuration={0}>
-      <Scene wash={params.get('wash') === '1'} layer={params.get('layer')} />
+      <Scene wash={params.get('wash') === '1'} layer={params.get('layer')} content={params.get('content')} />
       {params.get('toast') === '1' ? (
         <button type="button" className="sr-only" onClick={() => toast({ title: 'Backup started', description: 'We will tell you when it finishes.', duration: Infinity, variant: 'success' })}>
           Show toast

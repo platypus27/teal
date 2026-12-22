@@ -1,5 +1,6 @@
 import { forwardRef, type SVGAttributes } from 'react'
-import { chartColorAt } from './ChartContainer'
+import { ChartAxis, chartColorAt, ChartGrid, ChartLegend, niceTicks } from './ChartContainer'
+import { axisRoom, chartText, coverTicks, LineKey, SeriesMarker, spreadTicks, useFittedWidth } from './chart-marks'
 import { cn } from './cn'
 
 export interface ScatterPoint {
@@ -37,12 +38,10 @@ export interface ScatterChartProps extends Omit<SVGAttributes<SVGSVGElement>, 'a
   yAxisLabel?: string
   /** Maps each point's `size` value to the dot radius. */
   sizeEncoding?: boolean
+  /** Names each series under the chart. On by default when there is more than one. */
+  showLegend?: boolean
 }
 
-const AXIS_COLOR = 'var(--teal-color-outline-variant)'
-const TEXT_COLOR = 'var(--teal-color-on-surface-variant)'
-
-const PAD = { top: 12, right: 12, bottom: 32, left: 44 }
 
 function formatNumber(value: number) {
   return Number.isInteger(value) ? String(value) : value.toFixed(2).replace(/\.?0+$/, '')
@@ -53,25 +52,35 @@ export const ScatterChart = forwardRef<SVGSVGElement, ScatterChartProps>(functio
     'aria-label': ariaLabel,
     className,
     series,
-    width = 360,
+    width: naturalWidth = 360,
     height = 240,
     xAxisLabel,
     yAxisLabel,
+    showLegend = series.length > 1,
     sizeEncoding = false,
     ...props
   },
   ref,
 ) {
+  const [width, fitRef] = useFittedWidth(naturalWidth, null)
   const allPoints = series.flatMap((entry) => entry.data)
   const xs = allPoints.map((point) => point.x)
   const ys = allPoints.map((point) => point.y)
-  const xMin = xs.length > 0 ? Math.min(...xs) : 0
-  const xMax = xs.length > 0 ? Math.max(...xs) : 1
-  const yMin = ys.length > 0 ? Math.min(...ys) : 0
-  const yMax = ys.length > 0 ? Math.max(...ys) : 1
+  // The axes run from round value to round value, so every point lies inside them.
+  const ticksOf = (values: number[]) => {
+    if (values.length === 0) return []
+    const min = Math.min(...values)
+    const max = Math.max(...values)
+    return coverTicks(niceTicks(min, max, 4), min, max)
+  }
+  const xTicks = ticksOf(xs)
+  const yTicks = ticksOf(ys)
+  const [xMin, xMax] = [xTicks[0] ?? 0, xTicks[xTicks.length - 1] ?? 1]
+  const [yMin, yMax] = [yTicks[0] ?? 0, yTicks[yTicks.length - 1] ?? 1]
   const xRange = xMax - xMin || 1
   const yRange = yMax - yMin || 1
 
+  const PAD = { top: 12, right: 12, bottom: xAxisLabel ? 44 : 28, left: axisRoom(yTicks.map(formatNumber), width) + (yAxisLabel ? 20 : 0) }
   const plotWidth = width - PAD.left - PAD.right
   const plotHeight = height - PAD.top - PAD.bottom
 
@@ -89,8 +98,8 @@ export const ScatterChart = forwardRef<SVGSVGElement, ScatterChartProps>(functio
   const sizeRange = sizeMax - sizeMin || 1
 
   function radiusOf(point: ScatterPoint) {
-    if (!sizeEncoding) return 4
-    return 2 + ((point.size ?? 0) - sizeMin) / sizeRange * 8
+    if (!sizeEncoding) return 5
+    return 4 + ((point.size ?? 0) - sizeMin) / sizeRange * 8
   }
 
   const summary =
@@ -99,39 +108,35 @@ export const ScatterChart = forwardRef<SVGSVGElement, ScatterChartProps>(functio
       : series.map((entry) => `${entry.name}: ${entry.data.length} points`).join(', ')
 
   return (
-    <>
+    <div ref={fitRef} className="teal-u-relative teal-u-min-w-0">
       <svg
         ref={ref}
         role="img"
         aria-label={ariaLabel}
-        width={width}
+        width={naturalWidth}
         height={height}
         viewBox={`0 0 ${width} ${height}`}
-        className={cn('teal-u-block', className)}
+        direction="ltr"
+        className={cn('teal-chart teal-u-block teal-u-max-w-full teal-u-overflow-visible', className)}
         {...props}
       >
-        <line
-          x1={PAD.left}
-          y1={height - PAD.bottom}
-          x2={width - PAD.right}
-          y2={height - PAD.bottom}
-          stroke={AXIS_COLOR}
+        <ChartGrid positions={yTicks.map(yAt)} start={PAD.left} end={width - PAD.right} />
+        <ChartAxis
+          orientation="y"
+          offset={PAD.left}
+          start={PAD.top}
+          end={height - PAD.bottom}
+          ticks={yTicks.map((tick) => ({ position: yAt(tick), label: formatNumber(tick) }))}
         />
-        <line x1={PAD.left} y1={PAD.top} x2={PAD.left} y2={height - PAD.bottom} stroke={AXIS_COLOR} />
-        <text x={PAD.left - 6} y={yAt(yMax)} textAnchor="end" dominantBaseline="middle" fontSize={10} fill={TEXT_COLOR}>
-          {formatNumber(yMax)}
-        </text>
-        <text x={PAD.left - 6} y={yAt(yMin)} textAnchor="end" dominantBaseline="middle" fontSize={10} fill={TEXT_COLOR}>
-          {formatNumber(yMin)}
-        </text>
-        <text x={xAt(xMin)} y={height - PAD.bottom + 14} textAnchor="middle" fontSize={10} fill={TEXT_COLOR}>
-          {formatNumber(xMin)}
-        </text>
-        <text x={xAt(xMax)} y={height - PAD.bottom + 14} textAnchor="middle" fontSize={10} fill={TEXT_COLOR}>
-          {formatNumber(xMax)}
-        </text>
+        <ChartAxis
+          orientation="x"
+          offset={height - PAD.bottom}
+          start={PAD.left}
+          end={width - PAD.right}
+          ticks={spreadTicks(xTicks.map((tick) => ({ position: xAt(tick), label: formatNumber(tick) })), plotWidth / Math.max(1, xTicks.length))}
+        />
         {xAxisLabel ? (
-          <text x={PAD.left + plotWidth / 2} y={height - 4} textAnchor="middle" fontSize={11} fill={TEXT_COLOR}>
+          <text x={PAD.left + plotWidth / 2} y={height - 6} textAnchor="middle" {...chartText}>
             {xAxisLabel}
           </text>
         ) : null}
@@ -140,8 +145,7 @@ export const ScatterChart = forwardRef<SVGSVGElement, ScatterChartProps>(functio
             x={10}
             y={PAD.top + plotHeight / 2}
             textAnchor="middle"
-            fontSize={11}
-            fill={TEXT_COLOR}
+            {...chartText}
             transform={`rotate(-90 10 ${PAD.top + plotHeight / 2})`}
           >
             {yAxisLabel}
@@ -149,22 +153,32 @@ export const ScatterChart = forwardRef<SVGSVGElement, ScatterChartProps>(functio
         ) : null}
         {series.map((entry, seriesIndex) =>
           entry.data.map((point, pointIndex) => (
-            <circle
+            <SeriesMarker
               key={`${seriesIndex}-${pointIndex}`}
-              cx={xAt(point.x)}
-              cy={yAt(point.y)}
+              index={seriesIndex}
+              x={xAt(point.x)}
+              y={yAt(point.y)}
               r={radiusOf(point)}
+              stroke="var(--teal-surface-card)"
               fill={entry.color ?? chartColorAt(seriesIndex)}
               fillOpacity={0.85}
             >
               <title>
                 {point.label ?? `${entry.name}: ${formatNumber(point.x)}, ${formatNumber(point.y)}`}
               </title>
-            </circle>
+            </SeriesMarker>
           )),
         )}
       </svg>
+      {showLegend ? (
+        <ChartLegend
+          items={series.map((entry, index) => {
+            const color = entry.color ?? chartColorAt(index)
+            return { name: entry.name, color, mark: <LineKey color={color} index={index} line={false} /> }
+          })}
+        />
+      ) : null}
       <span className="teal-u-sr-only">{summary}</span>
-    </>
+    </div>
   )
 })

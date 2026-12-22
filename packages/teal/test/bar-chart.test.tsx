@@ -12,7 +12,7 @@ describe('BarChart', () => {
     const { container } = render(<BarChart label="Quarterly finances" labels={labels} series={series} />)
 
     expect(screen.getByRole('img', { name: 'Quarterly finances' })).toBeInTheDocument()
-    expect(container.querySelectorAll('rect')).toHaveLength(6)
+    expect(container.querySelectorAll('rect[role="img"]')).toHaveLength(6)
     const legend = within(screen.getByRole('list'))
     expect(legend.getByText('Revenue')).toBeInTheDocument()
     expect(legend.getByText('Costs')).toBeInTheDocument()
@@ -41,7 +41,7 @@ describe('BarChart', () => {
       <BarChart label="Quarterly finances" labels={labels} series={series} orientation="horizontal" />,
     )
 
-    const bars = container.querySelectorAll('rect')
+    const bars = container.querySelectorAll('rect[role="img"]')
     expect(bars).toHaveLength(6)
     // Horizontal bars share the fixed bar thickness as their height.
     expect(Number(bars[0]?.getAttribute('height'))).toBeLessThanOrEqual(32)
