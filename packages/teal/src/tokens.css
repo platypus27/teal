@@ -95,6 +95,7 @@
   --teal-glass-thick: 70%;
   --teal-glass-muted: color-mix(in srgb, var(--teal-color-on-surface) 78%, var(--teal-color-outline));
   --teal-glass-blur: 12px;
+  --teal-glass-blur-thick: 72px;
   --teal-glass-saturation: 0.1;
   --teal-glass-brightness: 1.5;
   --teal-glass-brightness-content: 1.05;

@@ -1,5 +1,33 @@
 @import './tokens.css';
 
+/* Tailwind's utilities read these variables, and one that is missing voids the
+   whole declaration. Tailwind's base would set them on every element of the page.
+   Teal sets them only on its own elements, so an app needs no Tailwind, and in a
+   layer without specificity, so an app that has it keeps its own values. */
+@layer teal-defaults {
+  :where([class*='teal-u-']) {
+    --tw-content: '';
+    --tw-numeric-figure: ;
+    --tw-numeric-fraction: ;
+    --tw-numeric-spacing: ;
+    --tw-ordinal: ;
+    --tw-ring-color: transparent;
+    --tw-ring-inset: ;
+    --tw-ring-offset-color: transparent;
+    --tw-ring-offset-width: 0px;
+    --tw-rotate: 0;
+    --tw-scale-x: 1;
+    --tw-scale-y: 1;
+    --tw-scroll-snap-strictness: proximity;
+    --tw-shadow-color: initial;
+    --tw-skew-x: 0;
+    --tw-skew-y: 0;
+    --tw-slashed-zero: ;
+    --tw-translate-x: 0;
+    --tw-translate-y: 0;
+  }
+}
+
 @tailwind components;
 @tailwind utilities;
 
@@ -67,6 +95,13 @@
     border-top: 1px solid color-mix(in srgb, var(--teal-color-on-surface) 8%, transparent);
   }
 
+  /* A bar in the flow of the page: solid, with a hairline on the side its component names. */
+  .teal-flow-bar {
+    background: var(--teal-color-surface);
+    border: 0 solid var(--teal-border-subtle);
+    box-sizing: border-box;
+  }
+
   /* Glass: the one material for layers that float over something (ADR-0015).
      Tint, blur, edge and depth all come from tokens. */
   .teal-glass {
@@ -116,6 +151,7 @@
 
   /* The second strength, for layers that hold dense text: menus and dialogs. */
   .teal-glass-thick {
+    --teal-glass-blur: var(--teal-glass-blur-thick);
     --teal-glass-clear: var(--teal-glass-thick);
   }
 
@@ -189,7 +225,7 @@
 
 /* No glass on glass. Solid: a layer inside glass, a popup over an open dialog,
    a popup opened from a panel, and a popup opened from another popup. A bar
-   inside glass lets its parent show. */
+   inside glass lets its parent show, and so does a bar in the flow of a panel. */
 .teal-glass .teal-glass,
 :root:has(:is([role='dialog'], [role='alertdialog'])[data-state='open']:not(.teal-popper-content)) .teal-popper-content.teal-glass,
 :root:has(.teal-glass:not(.teal-glass-bar, .teal-popper-content) :is([aria-haspopup], [role='combobox'])[aria-expanded='true']) .teal-popper-content.teal-glass,
@@ -199,6 +235,7 @@
   background: var(--teal-glass-solid);
 }
 
+.teal-glass .teal-flow-bar,
 .teal-glass .teal-glass-bar.teal-glass-bar {
   background: none;
   box-shadow: none;

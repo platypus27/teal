@@ -182,6 +182,10 @@ export const sharedTokens = {
     dark: 'color-mix(in srgb, var(--teal-color-on-surface) 86%, var(--teal-color-outline))',
   },
   '--teal-glass-blur': '12px',
+  /* Menus and dialogs hold text over whatever the page has there. At 12px a primary
+     button behind one still reads as a smudge. This is wide enough to dissolve a
+     button or a table row, while large areas of colour still come through. */
+  '--teal-glass-blur-thick': '72px',
   /* Low by day, so sand cannot turn a panel yellow. */
   '--teal-glass-saturation': { light: '0.1', dark: '1.3' },
   /* Moves the backdrop away from the ink, so more of it can show. Bars and
@@ -273,6 +277,7 @@ export const documentationVisualTokens = [
   { name: 'Glass muted ink', token: '--teal-glass-muted' },
   { name: 'Glass solid fallback', token: '--teal-glass-solid' },
   { name: 'Glass blur', token: '--teal-glass-blur' },
+  { name: 'Glass blur, thick', token: '--teal-glass-blur-thick' },
   { name: 'Glass saturation', token: '--teal-glass-saturation' },
   { name: 'Glass brightness', token: '--teal-glass-brightness' },
   { name: 'Glass brightness over content', token: '--teal-glass-brightness-content' },

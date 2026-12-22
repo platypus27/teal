@@ -17,6 +17,9 @@ import {
   IconButton,
   Input,
   SettingsShell,
+  Sidebar,
+  SidebarContent,
+  SidebarItem,
   StepUpNotice,
   StickyHeader,
   SubNav,
@@ -24,6 +27,9 @@ import {
   Toolbar,
   ToolbarGroup,
   ToolbarSeparator,
+  TopBar,
+  TopBarActions,
+  TopBarBrand,
 } from '@kryv/teal'
 
 /** Bars and floating tools for the surface scenes page. All data is made up. */
@@ -51,6 +57,14 @@ const formatting = (
 
 /** @type {Record<string, import('react').ReactNode>} */
 export const bars = {
+  'flow-bars': (
+    <div className="grid w-[40rem] max-w-[calc(100vw-3rem)] gap-4">
+      <TopBar sticky={false} data-testid="top-bar"><TopBarBrand>Harbour</TopBarBrand><TopBarActions>{formatting}</TopBarActions></TopBar>
+      <div className="h-48"><Sidebar aria-label="Workspace" data-testid="sidebar"><SidebarContent><SidebarItem active href="#services" icon={<Folder className="size-5" />}>Services</SidebarItem><SidebarItem href="#alerts" icon={<Bell className="size-5" />}>Alert rules</SidebarItem></SidebarContent></Sidebar></div>
+      <ActionBar data-testid="action-bar"><Button size="sm" variant="ghost">Cancel</Button><Button size="sm">Save</Button></ActionBar>
+      <StickyHeader data-testid="sticky-header" className="px-4 py-3 text-sm font-semibold">Members</StickyHeader>
+    </div>
+  ),
   'bottom-nav': (
     <BottomNav>
       <BottomNavItem active href="#home" icon={<Home className="size-5" />} label="Home" />

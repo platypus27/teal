@@ -40,7 +40,7 @@ export const SubNav = forwardRef<HTMLElement, SubNavProps>(function SubNav(
       aria-label={ariaLabel}
       onKeyDown={handleKeyDown}
       className={cn(
-        'teal-u-flex teal-u-items-stretch teal-u-gap-1 teal-u-overflow-x-auto teal-u-border-b teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)]',
+        'teal-u-flex teal-u-items-stretch teal-u-gap-1 teal-u-overflow-x-auto teal-u-border-0 teal-u-border-b teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)]',
         className,
       )}
       {...props}

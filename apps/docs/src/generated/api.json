@@ -7064,7 +7064,7 @@
       },
       {
         "defaultValue": "false",
-        "description": "Floating glass-pill surface: rounded, translucent, blurred, and elevated.",
+        "description": "Floating glass-pill surface: rounded, translucent, blurred, and elevated. Off, the sidebar is docked and solid.",
         "name": "floating",
         "required": false,
         "type": "boolean"
@@ -8207,7 +8207,7 @@
     "props": [
       {
         "defaultValue": "true",
-        "description": "Keeps the bar at the top of its scrolling container.",
+        "description": "Keeps the bar at the top of its scrolling container, as glass that content scrolls under. Off, the bar is solid.",
         "name": "sticky",
         "required": false,
         "type": "boolean | null"

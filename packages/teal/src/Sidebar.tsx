@@ -11,10 +11,11 @@ import {
 import { PanelLeftClose, PanelLeftOpen } from 'lucide-react'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from './cn'
+import { flowBarClasses } from './layer-classes'
 import type { PolymorphicComponent, PolymorphicProps } from './polymorphic'
 
 const sidebarVariants = cva(
-  'teal-glass teal-u-group teal-u-flex teal-u-h-full teal-u-flex-col teal-u-overflow-hidden teal-u-transition-[width] teal-u-duration-[var(--teal-motion-standard)] teal-u-ease-out motion-reduce:teal-u-transition-none',
+  'teal-u-group teal-u-flex teal-u-h-full teal-u-flex-col teal-u-overflow-hidden teal-u-transition-[width] teal-u-duration-[var(--teal-motion-standard)] teal-u-ease-out motion-reduce:teal-u-transition-none',
   {
     variants: {
       mode: {
@@ -63,7 +64,7 @@ export interface SidebarOwnProps {
   mode?: VariantProps<typeof sidebarVariants>['mode']
   /** Edge where the sidebar is attached; the border is drawn on the inner side. */
   side?: VariantProps<typeof sidebarVariants>['side']
-  /** Floating glass-pill surface: rounded, translucent, blurred, and elevated. */
+  /** Floating glass-pill surface: rounded, translucent, blurred, and elevated. Off, the sidebar is docked and solid. */
   floating?: boolean
 }
 
@@ -103,8 +104,8 @@ const SidebarImpl = forwardRef<HTMLElement, SidebarProps>(function Sidebar(
           sidebarVariants({ mode, side }),
           resolvedMode === 'full' ? (isCollapsed ? 'teal-u-w-16' : 'teal-u-w-64') : undefined,
           floating
-            ? 'teal-u-rounded-2xl'
-            : 'teal-glass-bar teal-u-border-[color:var(--teal-border-subtle)]',
+            ? 'teal-glass teal-u-rounded-2xl'
+            : flowBarClasses,
           className,
         )}
         {...props}

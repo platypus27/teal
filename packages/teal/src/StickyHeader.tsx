@@ -1,6 +1,6 @@
 import { forwardRef, useEffect, useRef, useState, type HTMLAttributes } from 'react'
 import { cn } from './cn'
-import { barClasses } from './layer-classes'
+import { barClasses, flowBarClasses } from './layer-classes'
 
 export interface StickyHeaderProps extends HTMLAttributes<HTMLDivElement> {
   /** Distance in pixels from the top of the scrolling container where the header sticks. */
@@ -42,7 +42,7 @@ export const StickyHeader = forwardRef<HTMLDivElement, StickyHeaderProps>(functi
         data-stuck={stuck}
         className={cn(
           'teal-u-sticky teal-u-z-30',
-          stuck ? cn(barClasses, 'teal-u-shadow-sm') : 'teal-u-bg-surface',
+          stuck ? cn(barClasses, 'teal-u-shadow-sm') : flowBarClasses,
           className,
         )}
         style={{ top: offset, ...style }}

@@ -248,6 +248,10 @@ export default {
       "token": "--teal-glass-blur"
     },
     {
+      "name": "Glass blur, thick",
+      "token": "--teal-glass-blur-thick"
+    },
+    {
       "name": "Glass saturation",
       "token": "--teal-glass-saturation"
     },

@@ -23,6 +23,11 @@ text readable over a backdrop we do not control, and must stay cheap to draw.
 - **Glass must show what is behind it**, in two strengths. Clear (62% tint by
   day, 60% by night) is for panels, bars, rails, and toasts. Thick (70% and 66%)
   is for menus and dialogs.
+- **Thick glass blurs far more**, 72px against 12px. At 12px a primary button
+  behind a dialog stayed readable as a smudge: lightness (CIELAB L*) changed by 11
+  to 19 within 40px. The limit is 2 over a button or a striped table and 3 over
+  Home's art, and at 72px it is at most 1.9 and 2.3. The tint did not change, so
+  large areas of colour come through as before.
 - **Legibility comes from ink, not tint.** Inside glass, muted text uses
   `--teal-glass-muted`, and control outlines on clear glass follow it. The
   active item of a rail or sidebar has a solid base.
@@ -56,7 +61,9 @@ text readable over a backdrop we do not control, and must stay cheap to draw.
   its size, padding and position. `layer-styles.test.ts` fails when a component
   brings its own blur, scrim or see-through surface.
 - **Floating decides, not the name.** A bar is glass while content scrolls under
-  it. The same bar in the flow of the page is solid, and so are form controls.
+  it. The same bar in the flow of the page is solid, and so are form controls. That
+  covers a TopBar that is not sticky and a Sidebar that is docked. Inside a glass
+  panel such a bar has no fill, so the panel shows. The ecosystem rail stays glass.
 - **Content has recipes too.** `packages/teal/src/content-classes.ts` holds the
   card, the sunken pane for code and logs, the hover and the selection. Hover is a
   trace of ink, because the old hover colour equals the card colour in dark mode.
@@ -81,6 +88,13 @@ text readable over a backdrop we do not control, and must stay cheap to draw.
 - Show at most four blurred surfaces over a moving scene. Compositing cost grows
   with blurred area: without a GPU, each 336 by 200 pixel panel adds about 2 ms
   to a frame, so an app that detects software rendering should switch glass off.
+  The wide blur costs about the same as the narrow one with a GPU: 0.3 ms for a 512
+  by 520 pixel dialog. Without one, Chromium also lets a faint sharp copy of the page
+  through a blur of 24px or more when the pixel ratio is above 1.
+- Teal's stylesheet works without Tailwind in the app. It sets the variables that
+  Tailwind's utilities read, on Teal's own elements only, in a cascade layer.
+  `class-rules.test.ts` fails when a class has no rule, when a variable has no
+  default, or when a one-sided border leaves the other sides to the browser.
 - The ecosystem rail keeps its geometry and takes its colour, edge, and blur from
   the glass tokens.
 - The ecosystem drawer and the settings shell no longer carry

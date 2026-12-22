@@ -129,7 +129,7 @@ export const EcosystemShell = forwardRef<HTMLDivElement, EcosystemShellProps>(fu
     <div ref={ref} className={cn('ecosystem-shell teal-u-relative teal-u-flex teal-u-h-dvh teal-u-overflow-hidden teal-u-bg-background teal-u-text-on-surface', className)}>
       {rail('rail', 'teal-u-hidden teal-u-h-full teal-u-shrink-0 md:teal-u-flex')}
       <div className="teal-u-flex teal-u-min-w-0 teal-u-flex-1 teal-u-flex-col">
-        <div className="teal-u-flex teal-u-shrink-0 teal-u-items-center teal-u-gap-2 teal-u-border-b teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)] teal-u-px-3 teal-u-py-2 md:teal-u-hidden">
+        <div className="teal-u-flex teal-u-shrink-0 teal-u-items-center teal-u-gap-2 teal-u-border-0 teal-u-border-b teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)] teal-u-px-3 teal-u-py-2 md:teal-u-hidden">
           <Button
             ref={drawerTriggerRef}
             size="sm"
@@ -143,7 +143,7 @@ export const EcosystemShell = forwardRef<HTMLDivElement, EcosystemShellProps>(fu
           </Button>
         </div>
         {topBar ? (
-          <div className="teal-u-shrink-0 teal-u-border-b teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)]">{topBar}</div>
+          <div className="teal-u-shrink-0 teal-u-border-0 teal-u-border-b teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)]">{topBar}</div>
         ) : null}
         <main className="teal-u-min-h-0 teal-u-min-w-0 teal-u-flex-1 teal-u-overflow-y-auto">{children}</main>
       </div>

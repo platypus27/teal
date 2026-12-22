@@ -8,6 +8,9 @@
 /** A bar docked to an edge while content scrolls under it. Add the side of its hairline, such as teal-u-border-t. */
 export const barClasses = 'teal-glass teal-glass-bar teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)]'
 
+/** The same bar in the flow of the page: solid, and clear inside glass so the panel shows. Add the side of its hairline. */
+export const flowBarClasses = 'teal-flow-bar'
+
 /** A panel or toolbar that stays open over the page. */
 export const panelClasses = 'teal-glass teal-glass-thick teal-u-text-on-surface'
 

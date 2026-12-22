@@ -233,6 +233,7 @@ Override these supported CSS properties at `:root` to tune Teal without rewritin
 - **Glass muted ink** - `--teal-glass-muted`
 - **Glass solid fallback** - `--teal-glass-solid`
 - **Glass blur** - `--teal-glass-blur`
+- **Glass blur, thick** - `--teal-glass-blur-thick`
 - **Glass saturation** - `--teal-glass-saturation`
 - **Glass brightness** - `--teal-glass-brightness`
 - **Glass brightness over content** - `--teal-glass-brightness-content`

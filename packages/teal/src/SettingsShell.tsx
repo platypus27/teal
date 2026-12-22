@@ -65,7 +65,7 @@ export const SettingsShell = forwardRef<HTMLDivElement, SettingsShellProps>(func
     >
       <nav
         aria-label="Settings sections"
-        className="teal-u-border-b teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)] teal-u-bg-surface-container teal-u-px-3 teal-u-py-4 md:teal-u-border-b-0 md:teal-u-border-e"
+        className="teal-u-border-0 teal-u-border-b teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)] teal-u-bg-surface-container teal-u-px-3 teal-u-py-4 md:teal-u-border-b-0 md:teal-u-border-e"
       >
         {sections.map((section, index) => (
           <div key={section.label ?? index} className="teal-u-space-y-0.5 teal-u-pb-2">
@@ -110,7 +110,7 @@ export const SettingsShell = forwardRef<HTMLDivElement, SettingsShellProps>(func
         {notice ? <div className="teal-u-mb-5 teal-u-max-w-xl">{notice}</div> : null}
         {children}
         {saveBar ? (
-          <div className="teal-u-mt-6 teal-u-flex teal-u-max-w-xl teal-u-items-center teal-u-gap-3 teal-u-border-t teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)] teal-u-pt-4">
+          <div className="teal-u-mt-6 teal-u-flex teal-u-max-w-xl teal-u-items-center teal-u-gap-3 teal-u-border-0 teal-u-border-t teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)] teal-u-pt-4">
             {saveBar}
           </div>
         ) : null}

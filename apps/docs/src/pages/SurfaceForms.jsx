@@ -4,7 +4,9 @@ import {
   Button,
   ButtonGroup,
   Card,
+  Combobox,
   CurrencyInput,
+  DatePicker,
   Editable,
   Field,
   FileUpload,
@@ -50,6 +52,21 @@ function View() {
 
 /** @type {Record<string, import('react').ReactNode>} */
 export const forms = {
+  'field-controls': (
+    <Card>
+      <div className={column}>
+        {/** @type {const} */ (['sm', 'md', 'lg']).map((size) => (
+          <div key={size} className="grid gap-2">
+            <Input size={size} aria-label={`Key ${size}`} type="password" defaultValue="harbour" />
+            <Input size={size} aria-label={`Search ${size}`} clearable defaultValue="harbour" />
+            <Input size={size} aria-label={`Lookup ${size}`} loading defaultValue="harbour" />
+          </div>
+        ))}
+        <Combobox aria-label="Service" options={options} />
+        <DatePicker label="Due" />
+      </div>
+    </Card>
+  ),
   'form-fields': (
     <Card>
       <div className={column}>

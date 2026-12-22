@@ -160,7 +160,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
 						)}
 					/>
 					<div className={cn(
-							"teal-u-absolute teal-u-inset-y-0 teal-u-end-0 teal-u-flex teal-u-overflow-hidden teal-u-rounded-e-xl teal-u-border-s teal-u-border-solid",
+							"teal-u-absolute teal-u-inset-y-0 teal-u-end-0 teal-u-flex teal-u-overflow-hidden teal-u-rounded-e-xl teal-u-border-0 teal-u-border-s teal-u-border-solid",
 							disabled ? "teal-u-border-[color:var(--teal-border-subtle)]" : "teal-u-border-strong",
 						)}>
 						<button
@@ -170,7 +170,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
 							onClick={() => stepBy(1)}
 							className={cn(
 								stepperClasses,
-								"teal-u-border-e teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)]",
+								"teal-u-border-0 teal-u-border-e teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)]",
 							)}
 						>
 							<ChevronUp aria-hidden="true" />
