@@ -307,6 +307,32 @@ for (const theme of ['light', 'dark']) {
       }
     })
 
+    test('the strong outline of controls on glass stands out from the glass', async ({ page, browserName }) => {
+      for (const [scene, open] of [['scene=art', opened], ['scene=layer&layer=popover', floating.popover], ['scene=layer&layer=dialog', opened], ['scene=layer&layer=cookie-consent', opened]]) {
+        await openGlassScene(page, scene, browserName)
+        await open(page)
+        const glass = page.locator('.teal-glass:not(.teal-glass .teal-glass):visible')
+        // The scene has no field on clear glass, so add one with the classes of Input.
+        if (scene === 'scene=art') await glass.filter({ has: page.locator('h1') }).evaluate((panel) => panel.insertAdjacentHTML('beforeend', '<input class="teal-u-border teal-u-border-solid teal-u-border-strong" style="position:absolute;left:24px;bottom:4px;width:120px;height:12px">'))
+        const outlines = await glass.locator('.teal-u-border-strong:enabled:not([aria-invalid="true"])').evaluateAll((controls) => {
+          const canvas = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
+          return controls.map((control) => {
+            canvas.fillStyle = getComputedStyle(control).borderTopColor
+            canvas.fillRect(0, 0, 1, 1)
+            const box = control.getBoundingClientRect()
+            return { label: control.textContent || control.tagName, colour: Array.from(canvas.getImageData(0, 0, 1, 1).data.slice(0, 3)), left: box.left, top: box.top, width: box.width, height: box.height }
+          })
+        })
+        expect(outlines.length, `controls in ${scene}`).toBeGreaterThan(0)
+        await page.addStyleTag({ content: '.teal-glass * { visibility: hidden !important; }' })
+        const art = page.locator('[data-scene-art]')
+        for (const paint of ['voxel art', '#000', '#fff']) {
+          if (paint !== 'voxel art') await art.evaluate((element, paint) => { element.replaceChildren(); element.style.background = paint }, paint)
+          expect((await worstContrast(page, outlines)).filter(({ contrast }) => contrast < 3), `${scene} over ${paint}`).toEqual([])
+        }
+      }
+    })
+
     test('status colour never sits bare on clear glass', async ({ page }) => {
       await openScene(page, 'scene=art')
       const bare = (await glassInk(page, '.teal-glass:not(.teal-glass-thick)')).filter(({ kind, bare }) => kind === 'status' && bare)

@@ -30,7 +30,8 @@ text readable over a backdrop we do not control, and must stay cheap to draw.
   through. Panels, toolbars and tooltips keep
   12px.
 - **Legibility comes from ink, not tint.** Inside glass, muted text uses
-  `--teal-glass-muted`, and control outlines on clear glass follow it. The
+  `--teal-glass-muted`. Control outlines follow it on clear glass and move a third
+  of the way to it on thick glass, so they keep 3:1 over pure black and white. The
   active item of a rail or sidebar has a solid base.
 - **Filters are set by measurement.** The backdrop is blurred, then lightened by
   day and darkened by night, which moves it away from the ink. By day the
