@@ -9,7 +9,7 @@ const statusDotVariants = cva('teal-u-inline-block teal-u-shrink-0 teal-u-rounde
       warning: 'teal-u-bg-warning',
       danger: 'teal-u-bg-error',
       neutral: 'teal-u-bg-on-surface-variant',
-      info: 'teal-u-bg-primary',
+      info: 'teal-u-bg-secondary',
     },
     size: {
       sm: 'teal-u-size-1.5',
@@ -25,7 +25,7 @@ const variantClasses = {
   warning: 'teal-u-bg-warning',
   danger: 'teal-u-bg-error',
   neutral: 'teal-u-bg-on-surface-variant',
-  info: 'teal-u-bg-primary',
+  info: 'teal-u-bg-secondary',
 }
 
 const sizeClasses = {

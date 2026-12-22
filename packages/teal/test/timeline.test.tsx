@@ -23,7 +23,7 @@ describe('Timeline', () => {
     const { container } = render(<Timeline items={items} />)
 
     expect(container.querySelector('.teal-u-bg-outline')).toBeInTheDocument()
-    expect(container.querySelector('.teal-u-bg-emerald-500')).toBeInTheDocument()
+    expect(container.querySelector('.teal-u-bg-tertiary')).toBeInTheDocument()
     expect(container.querySelector('.teal-u-bg-error')).toBeInTheDocument()
   })
 

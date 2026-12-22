@@ -31,7 +31,7 @@ describe('InputGroup', () => {
     const group = container.firstElementChild
     expect(group?.className).toContain('teal-input-group')
     expect(group?.className).toContain('teal-u-rounded-xl')
-    expect(group?.className).toContain('teal-u-border-[color:var(--teal-border-subtle)]')
+    expect(group?.className).toContain('teal-u-border-[color:var(--teal-border-strong)]')
     expect(group?.className).toContain('focus-within:teal-u-border-primary')
   })
 

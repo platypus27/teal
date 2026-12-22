@@ -5,7 +5,7 @@ export function NetworkStatusDemo({ exampleIndex = 0 }) {
     return (
       <NetworkStatus>
         {(online) => (
-          <span className={`text-sm font-semibold ${online ? 'text-emerald-600' : 'text-red-600'}`}>
+          <span className={`text-sm font-semibold ${online ? 'text-teal-tertiary' : 'text-teal-error'}`}>
             {online ? 'Connected — all systems go' : 'Connection lost'}
           </span>
         )}

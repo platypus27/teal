@@ -29,7 +29,7 @@ export interface GaugeChartProps extends Omit<SVGAttributes<SVGSVGElement>, 'ari
   height?: number
 }
 
-const ZONE_PALETTE = ['var(--teal-color-tertiary)', 'var(--teal-color-primary)', 'var(--teal-color-error)']
+const ZONE_PALETTE = ['var(--teal-color-tertiary)', 'var(--teal-color-warning)', 'var(--teal-color-error)']
 const FILL_FALLBACK = 'var(--teal-color-primary)'
 const TRACK_COLOR = 'var(--teal-color-surface-container-high)'
 const VALUE_COLOR = 'var(--teal-color-on-surface)'
@@ -70,7 +70,7 @@ export const GaugeChart = forwardRef<SVGSVGElement, GaugeChartProps>(function Ga
     return `M ${start.x} ${start.y} A ${radius} ${radius} 0 ${largeArc} 1 ${end.x} ${end.y}`
   }
 
-  const defaultZone = { from: min, to: max, color: ZONE_PALETTE[1] ?? FILL_FALLBACK, label: undefined as string | undefined }
+  const defaultZone = { from: min, to: max, color: FILL_FALLBACK, label: undefined as string | undefined }
   const zones =
     thresholds.length > 0
       ? thresholds.map((zone, index) => ({

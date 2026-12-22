@@ -9,7 +9,7 @@ export function PresenceDemo({ exampleIndex = 0 }) {
       <div className="flex flex-col items-start gap-4">
         <Button onClick={() => setPresent((value) => !value)}>{present ? 'Hide filter' : 'Show filter'}</Button>
         <Presence present={present}>
-          <span className="inline-flex items-center rounded-full bg-teal-50 px-3 py-1 text-sm font-medium text-teal-900">
+          <span className="inline-flex items-center rounded-full bg-teal-primary-container px-3 py-1 text-sm font-medium text-teal-on-primary-container">
             Active filter: last 30 days
           </span>
         </Presence>
@@ -21,9 +21,9 @@ export function PresenceDemo({ exampleIndex = 0 }) {
     <div className="flex flex-col items-start gap-4">
       <Button onClick={() => setPresent((value) => !value)}>{present ? 'Hide card' : 'Show card'}</Button>
       <Presence present={present}>
-        <div className="w-72 rounded-xl border border-gray-200 p-4">
+        <div className="w-72 rounded-xl border border-teal-outline-variant p-4">
           <p className="font-medium">Sync complete</p>
-          <p className="mt-1 text-sm text-gray-500">This card stays mounted while it fades out.</p>
+          <p className="mt-1 text-sm text-teal-on-surface-variant">This card stays mounted while it fades out.</p>
         </div>
       </Presence>
     </div>

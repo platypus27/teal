@@ -1,4 +1,5 @@
 import { forwardRef, type SVGAttributes } from 'react'
+import { chartColorAt } from './ChartContainer'
 import { cn } from './cn'
 
 export interface ScatterPoint {
@@ -37,13 +38,6 @@ export interface ScatterChartProps extends Omit<SVGAttributes<SVGSVGElement>, 'a
   /** Maps each point's `size` value to the dot radius. */
   sizeEncoding?: boolean
 }
-
-const PALETTE = [
-  'var(--teal-color-primary)',
-  'var(--teal-color-tertiary)',
-  'var(--teal-color-error)',
-  'var(--teal-color-secondary)',
-]
 
 const AXIS_COLOR = 'var(--teal-color-outline-variant)'
 const TEXT_COLOR = 'var(--teal-color-on-surface-variant)'
@@ -160,7 +154,7 @@ export const ScatterChart = forwardRef<SVGSVGElement, ScatterChartProps>(functio
               cx={xAt(point.x)}
               cy={yAt(point.y)}
               r={radiusOf(point)}
-              fill={entry.color ?? PALETTE[seriesIndex % PALETTE.length]}
+              fill={entry.color ?? chartColorAt(seriesIndex)}
               fillOpacity={0.85}
             >
               <title>

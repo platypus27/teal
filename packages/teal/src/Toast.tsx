@@ -55,7 +55,7 @@ export function dismissToast(id: string) {
 
 const variantStyles: Record<ToastVariant, { icon: typeof Info; className: string }> = {
   neutral: { icon: Info, className: 'teal-u-text-on-surface-variant' },
-  info: { icon: Info, className: 'teal-u-text-primary' },
+  info: { icon: Info, className: 'teal-u-text-secondary' },
   success: { icon: CheckCircle2, className: 'teal-u-text-tertiary' },
   warning: { icon: TriangleAlert, className: 'teal-u-text-warning' },
   danger: { icon: CircleAlert, className: 'teal-u-text-error' },

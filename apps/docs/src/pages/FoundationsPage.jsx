@@ -36,7 +36,7 @@ export function FoundationsPage() {
       description="Semantic tokens keep visual decisions consistent across themes and products."
       markdown={foundationsMarkdown()}
     >
-      <Section title="Color" description="Use semantic roles instead of raw palette values. Select a swatch to copy its token.">
+      <Section title="Color" description="Mist and forest in light mode, deeper green in dark mode. Slate blue denotes information. Select a swatch to copy its semantic token.">
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           {colorTokens.map(({ name, token, bg, fg }) => (
             <button
@@ -53,7 +53,7 @@ export function FoundationsPage() {
                   <Copy aria-hidden="true" className="size-4 opacity-0 transition group-hover:opacity-70" />
                 )}
               </span>
-              <span className="mt-1 font-mono text-[11px] opacity-80">{token}</span>
+              <span className="mt-1 font-mono text-[11px]">{token}</span>
             </button>
           ))}
         </div>

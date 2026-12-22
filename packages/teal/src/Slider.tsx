@@ -123,7 +123,7 @@ export const Slider = forwardRef<React.ComponentRef<typeof SliderPrimitive.Root>
             aria-labelledby={!isRange && showLabel ? labelId : undefined}
             aria-describedby={mergeDescriptionIds(describedBy, semantics.descriptionId, semantics.errorId)}
             aria-invalid={invalid ?? (semantics.invalid || undefined)}
-            className="teal-focus-ring teal-u-block teal-u-size-5 teal-u-rounded-full teal-u-border teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)] teal-u-bg-white teal-u-shadow-sm disabled:teal-u-cursor-not-allowed"
+            className="teal-focus-ring teal-u-block teal-u-size-5 teal-u-rounded-full teal-u-border teal-u-border-solid teal-u-border-[color:var(--teal-border-strong)] teal-u-bg-white teal-u-shadow-sm disabled:teal-u-cursor-not-allowed"
           />
         ))}
       </SliderPrimitive.Root>

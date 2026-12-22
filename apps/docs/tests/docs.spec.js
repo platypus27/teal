@@ -394,6 +394,14 @@ test('switch and button keep legible off and disabled states under forced colors
   await expect(disabledButton).toBeDisabled()
   const disabledColor = await disabledButton.evaluate((element) => getComputedStyle(element).color)
   expect(disabledColor).toBe(await systemColor('GrayText'))
+
+  await page.goto('/visual-qa')
+  await waitForVisualReady(page, 'Visual QA')
+  const invalid = page.getByRole('textbox', { name: 'Description' })
+  await page.keyboard.press('Tab')
+  await invalid.focus()
+  await expect(invalid).toHaveCSS('outline-color', await systemColor('Highlight'))
+  await expect(invalid).toHaveCSS('box-shadow', 'none')
 })
 
 test('merged-away module routes redirect to their surviving page', async ({ page, context }) => {

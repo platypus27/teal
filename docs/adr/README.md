@@ -20,6 +20,7 @@ engineering it.
 | [0011](0011-switch-off-and-disabled-treatment.md) | 2026-11-17 | Switch off-state and disabled controls follow Material 3 with forced-colors system colors |
 | [0012](0012-docs-per-run-ports.md) | 2026-11-20 | Docs browser suite and dev server reserve ports per run |
 | [0013](0013-pinned-playwright-image.md) | 2026-11-23 | Docs visual baselines are produced and verified in one pinned Playwright image |
+| [0014](0014-mist-and-forest-palette.md) | 2026-12-22 | Mist and forest palette |
 
 ## Adding a new ADR
 

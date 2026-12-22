@@ -61,7 +61,7 @@ export const FormErrorSummary = forwardRef<HTMLDivElement, FormErrorSummaryProps
               <a
                 href={`#${error.fieldId}`}
                 onClick={(event) => handleClick(event, error)}
-                className="teal-focus-ring teal-u-rounded-sm teal-u-font-medium teal-u-text-error teal-u-underline teal-u-underline-offset-2 hover:teal-u-text-error/80"
+                className="teal-focus-ring teal-u-rounded-sm teal-u-font-medium teal-u-text-error teal-u-underline teal-u-underline-offset-2 hover:teal-u-text-error-dim"
               >
                 {error.label ? `${error.label}: ${error.message}` : error.message}
               </a>

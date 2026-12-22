@@ -1,18 +1,18 @@
 import { forwardRef, useState, type HTMLAttributes, type ReactNode, type SVGAttributes } from 'react'
 import { cn } from './cn'
 
-/** Default categorical palette for chart series, built from teal tokens. */
+/** Default categorical palette follows the five product accents in ecosystem order. */
 export const chartColors = [
-  'var(--teal-color-primary)',
-  'var(--teal-color-tertiary)',
-  'var(--teal-color-error)',
-  'var(--teal-color-secondary)',
-  'var(--teal-color-outline)',
+  'var(--teal-color-product-home)',
+  'var(--teal-color-product-photos)',
+  'var(--teal-color-product-yang)',
+  'var(--teal-color-product-trict)',
+  'var(--teal-color-product-twinkle)',
 ]
 
 /** Resolves the palette color for a series or segment index. */
 export function chartColorAt(index: number): string {
-  return chartColors[index % chartColors.length] ?? 'var(--teal-color-primary)'
+  return chartColors[index % chartColors.length] ?? 'var(--teal-color-product-home)'
 }
 
 /** Picks round tick values spanning `[min, max]` for an axis. */

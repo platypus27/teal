@@ -19,8 +19,8 @@ export interface TimelineItem {
 const toneClasses: Record<TimelineTone, string> = {
   neutral: 'teal-u-bg-outline',
   primary: 'teal-u-bg-primary',
-  success: 'teal-u-bg-emerald-500',
-  warning: 'teal-u-bg-amber-500',
+  success: 'teal-u-bg-tertiary',
+  warning: 'teal-u-bg-warning',
   danger: 'teal-u-bg-error',
 }
 

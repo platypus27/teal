@@ -110,6 +110,12 @@ certificate.
 
 ## Release policy
 
+The default light theme pairs white cards with a mist-blue canvas and forest
+green actions. The dark theme uses deep green surfaces and mint actions.
+Secondary slate blue communicates information, and categorical charts use the
+five product accents. Theme and palette preferences continue to use the same
+public tokens and provider API.
+
 The repository package baseline is 1.2.0. Home's accepted foundation uses
 Teal 1.2.0; the separate 1.3.0 palette preparation is not a published release
 claim and is not required by that milestone. Releases use Changesets and

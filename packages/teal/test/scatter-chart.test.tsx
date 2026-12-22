@@ -29,7 +29,10 @@ describe('ScatterChart', () => {
   it('renders one dot per point across all series', () => {
     const { container } = render(<ScatterChart aria-label="chart" series={series} />)
 
-    expect(container.querySelectorAll('circle')).toHaveLength(5)
+    const dots = container.querySelectorAll('circle')
+    expect(dots).toHaveLength(5)
+    expect(dots[0]).toHaveAttribute('fill', 'var(--teal-color-product-home)')
+    expect(dots[3]).toHaveAttribute('fill', 'var(--teal-color-product-photos)')
   })
 
   it('exposes point tooltips via title elements', () => {

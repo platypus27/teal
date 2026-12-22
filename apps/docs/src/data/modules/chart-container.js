@@ -20,7 +20,7 @@ export default {
     },
     {
       "part": "Axis, grid, and legend primitives",
-      "description": "ChartAxis, ChartGrid, and ChartLegend, all aria-hidden so only the summary and table carry information."
+      "description": "ChartAxis labels and decorative grid strokes share the plot. ChartLegend names the series. The default categorical order is Home, Photos, Yang, Trict, then Twinkle."
     },
     {
       "part": "Data table",

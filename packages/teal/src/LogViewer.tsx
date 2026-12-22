@@ -34,7 +34,7 @@ export interface LogViewerProps extends Omit<HTMLAttributes<HTMLDivElement>, 'ch
 
 const levelClasses: Record<LogLevel, string> = {
   debug: 'teal-u-text-on-surface-variant',
-  info: 'teal-u-text-primary',
+  info: 'teal-u-text-secondary',
   warn: 'teal-u-text-warning',
   error: 'teal-u-text-error',
 }

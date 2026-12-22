@@ -8,6 +8,12 @@ export default {
       "fg": "text-teal-on-primary"
     },
     {
+      "name": "Information",
+      "token": "--teal-color-secondary",
+      "bg": "bg-teal-secondary",
+      "fg": "text-teal-on-secondary"
+    },
+    {
       "name": "Success",
       "token": "--teal-color-tertiary",
       "bg": "bg-teal-tertiary",
@@ -47,7 +53,7 @@ export default {
       "name": "Yang accent",
       "token": "--teal-color-product-yang",
       "bg": "bg-teal-product-yang",
-      "fg": "text-teal-on-primary"
+      "fg": "text-black"
     },
     {
       "name": "Trict accent",

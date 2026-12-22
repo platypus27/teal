@@ -14,7 +14,7 @@ const presets: ColorPreset[] = [
   { name: 'Deep teal', value: '#065a60' },
   { name: 'Green', value: '#00734a' },
   { name: 'Mint', value: '#34d399' },
-  { name: 'Amber', value: '#aa4b00' },
+  { name: 'Slate blue', value: '#22587a' },
   { name: 'Red', value: '#c81e41' },
   { name: 'Ink', value: '#0e2c2c' },
   { name: 'Slate', value: '#64807d' },

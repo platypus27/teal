@@ -18,7 +18,7 @@ export function InfiniteScrollDemo({ exampleIndex = 0 }) {
   if (exampleIndex === 1) {
     return (
       <InfiniteScroll hasMore={false} endMessage="You have seen every report." className="w-72">
-        <ul className="divide-y divide-gray-200 rounded-xl border border-gray-200">
+        <ul className="divide-y divide-teal-outline-variant rounded-xl border border-teal-outline-variant">
           {allRows.slice(0, 4).map((row) => (
             <li key={row} className="px-4 py-2 text-sm">
               {row}
@@ -38,7 +38,7 @@ export function InfiniteScrollDemo({ exampleIndex = 0 }) {
       tabIndex={0}
       className="h-56 w-72 overflow-y-auto"
     >
-      <ul className="divide-y divide-gray-200 rounded-xl border border-gray-200">
+      <ul className="divide-y divide-teal-outline-variant rounded-xl border border-teal-outline-variant">
         {allRows.slice(0, count).map((row) => (
           <li key={row} className="px-4 py-2 text-sm">
             {row}

@@ -8,7 +8,7 @@ function artwork(label, from, to) {
 
 const images = [
   { src: artwork('Aurora study', '#0f766e', '#22d3ee'), alt: 'Aurora study artwork', caption: 'Aurora study — gradient draft' },
-  { src: artwork('Canyon dusk', '#9a3412', '#f59e0b'), alt: 'Canyon dusk artwork' },
+  { src: artwork('Canyon dusk', '#285149', '#81b9ab'), alt: 'Canyon dusk artwork' },
   { src: artwork('Tide pools', '#1d4ed8', '#67e8f9'), alt: 'Tide pools artwork', caption: 'Tide pools, exported at 960×600' },
 ]
 

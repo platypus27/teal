@@ -49,7 +49,7 @@ describe('Alert callout appearance', () => {
 
   it('shows the left accent bar by default per variant', () => {
     const { container, rerender } = render(<Alert appearance="callout" title="Note" variant="info" />)
-    expect(container.firstChild).toHaveClass('teal-u-border-s-4', 'teal-u-border-s-primary')
+    expect(container.firstChild).toHaveClass('teal-u-border-s-4', 'teal-u-border-s-secondary')
 
     rerender(<Alert appearance="callout" title="Note" variant="success" />)
     expect(container.firstChild).toHaveClass('teal-u-border-s-tertiary')
@@ -65,7 +65,7 @@ describe('Alert callout appearance', () => {
     const { container } = render(<Alert appearance="callout" accent={false} title="Note" variant="info" />)
 
     expect(container.firstChild).not.toHaveClass('teal-u-border-s-4')
-    expect(container.firstChild).not.toHaveClass('teal-u-border-s-primary')
+    expect(container.firstChild).not.toHaveClass('teal-u-border-s-secondary')
   })
 
   it('renders the variant icon hidden from assistive technology and accepts a custom icon', () => {

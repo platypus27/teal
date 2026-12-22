@@ -33,7 +33,7 @@ const statusIconClasses: Record<EmptyStateStatus, string> = {
   success: 'teal-u-text-tertiary',
   error: 'teal-u-text-error',
   warning: 'teal-u-text-warning',
-  info: 'teal-u-text-primary',
+  info: 'teal-u-text-secondary',
   '404': 'teal-u-text-on-surface-variant',
   '403': 'teal-u-text-warning',
   '500': 'teal-u-text-error',

@@ -6,14 +6,14 @@ const paragraph =
 export function TruncatedTextDemo({ exampleIndex = 0 }) {
   if (exampleIndex === 1) {
     return (
-      <div className="w-96 rounded-xl border border-gray-200 p-4">
+      <div className="w-96 rounded-xl border border-teal-outline-variant p-4">
         <TruncatedText text={paragraph} lines={3} />
       </div>
     )
   }
 
   return (
-    <div className="w-64 rounded-xl border border-gray-200 p-4">
+    <div className="w-64 rounded-xl border border-teal-outline-variant p-4">
       <TruncatedText text={paragraph} />
     </div>
   )

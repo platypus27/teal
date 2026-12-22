@@ -26,7 +26,10 @@ describe('RadarChart', () => {
   it('renders one data polygon per series plus one polygon per grid ring', () => {
     const { container } = render(<RadarChart aria-label="radar" axes={axes} series={series} rings={4} />)
 
-    expect(container.querySelectorAll('polygon')).toHaveLength(4 + 2)
+    const polygons = container.querySelectorAll('polygon')
+    expect(polygons).toHaveLength(4 + 2)
+    expect(polygons[4]).toHaveAttribute('stroke', 'var(--teal-color-product-home)')
+    expect(polygons[5]).toHaveAttribute('stroke', 'var(--teal-color-product-photos)')
   })
 
   it('renders one spoke per axis', () => {
