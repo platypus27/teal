@@ -461,9 +461,12 @@ test('rendered demos contain no placeholder external links', async ({ page }) =>
 
 test('toasts dismiss with a pointer swipe', async ({ page, browserName, isMobile }) => {
   test.skip(browserName !== 'webkit', 'Swipe behavior is browser-level; exercise it outside the chromium visual project')
-  await page.goto('/modules/toast')
-  await page.getByRole('button', { name: 'Show toast' }).click()
-  const toast = page.getByRole('status').filter({ hasText: 'Changes saved' })
+  // This toast never expires, so only the swipe can dismiss it. Match the toast
+  // itself: role=status is Radix's hidden announcement, which removes itself
+  // after a second whether or not anyone swipes.
+  await page.goto('/surface-scenes?scene=dashboard&toast=1')
+  await page.getByRole('button', { name: 'Show toast' }).press('Enter')
+  const toast = page.locator('.teal-toast-root').filter({ hasText: 'Backup started' })
   await expect(toast).toBeVisible()
 
   // Drag the toast right past the swipe threshold; Radix dismisses on release.

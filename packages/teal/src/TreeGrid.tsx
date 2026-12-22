@@ -115,7 +115,7 @@ export const TreeGrid = forwardRef<HTMLDivElement, TreeGridProps>(function TreeG
       {...props}
     >
       <table role="treegrid" aria-label={ariaLabel} className="teal-u-w-full teal-u-border-collapse teal-u-text-start teal-u-text-sm">
-        <thead className="teal-u-bg-surface-container-highest teal-u-text-xs teal-u-font-semibold teal-u-uppercase teal-u-tracking-wide teal-u-text-on-surface-variant">
+        <thead className="teal-table-head teal-u-bg-surface-container-highest teal-u-text-xs teal-u-font-semibold teal-u-uppercase teal-u-tracking-wide teal-u-text-on-surface-variant">
           <tr role="row">
             {columns.map((column) => (
               <th key={column.key} role="columnheader" scope="col" className="teal-u-px-4 teal-u-py-3">

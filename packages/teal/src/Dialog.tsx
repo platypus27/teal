@@ -89,7 +89,7 @@ export const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
     >
       <DialogPrimitive.Portal>
         <RestoreFocusCapture capture={focusHandlers.captureOpener} />
-        <DialogPrimitive.Overlay className="teal-dialog-overlay teal-u-fixed teal-u-inset-0 teal-u-z-[var(--teal-z-overlay)] teal-u-bg-black/50 teal-u-backdrop-blur-sm" />
+        <DialogPrimitive.Overlay className="teal-dialog-overlay teal-u-fixed teal-u-inset-0 teal-u-z-[var(--teal-z-overlay)] teal-u-bg-[color:var(--teal-scrim)]" />
         <DialogPrimitive.Content
           ref={ref}
           onCloseAutoFocus={focusHandlers.onCloseAutoFocus}
@@ -98,27 +98,27 @@ export const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
           {...(isDrawer ? { style: { width } } : {})}
           className={cn(
             isCenter &&
-              'teal-dialog-content teal-overlay-surface teal-u-fixed teal-u-start-1/2 teal-u-top-1/2 teal-u-z-[var(--teal-z-dialog)] teal-u-max-h-[calc(100vh-2rem)] teal-u-w-[calc(100%-2rem)] -teal-u-translate-x-1/2 -teal-u-translate-y-1/2 teal-u-overflow-y-auto teal-u-border teal-u-bg-surface teal-u-p-6 teal-u-text-on-surface teal-u-outline-none',
+              'teal-dialog-content teal-glass teal-glass-modal teal-u-fixed teal-u-start-1/2 teal-u-top-1/2 teal-u-z-[var(--teal-z-dialog)] teal-u-max-h-[calc(100vh-2rem)] teal-u-w-[calc(100%-2rem)] -teal-u-translate-x-1/2 -teal-u-translate-y-1/2 teal-u-overflow-y-auto teal-u-p-6 teal-u-text-on-surface teal-u-outline-none',
             isCenter && size === 'sm' && 'teal-u-max-w-sm',
             isCenter && size === 'md' && 'teal-u-max-w-lg',
             isCenter && size === 'lg' && 'teal-u-max-w-2xl',
             isFullscreen &&
-              'teal-dialog-content teal-u-fixed teal-u-inset-0 teal-u-z-[var(--teal-z-dialog)] teal-u-flex teal-u-h-dvh teal-u-w-full teal-u-flex-col teal-u-bg-surface teal-u-text-on-surface teal-u-outline-none',
+              'teal-dialog-content teal-u-fixed teal-u-inset-0 teal-u-z-[var(--teal-z-dialog)] teal-u-flex teal-u-h-dvh teal-u-w-full teal-u-flex-col teal-u-bg-background teal-u-text-on-surface teal-u-outline-none',
             isDrawer &&
-              'teal-drawer-content teal-u-fixed teal-u-inset-y-3 teal-u-z-[var(--teal-z-dialog)] teal-u-flex teal-u-flex-col teal-u-rounded-xl teal-u-border teal-u-border-[color:var(--teal-border-subtle)] teal-u-bg-surface teal-u-shadow-overlay teal-u-text-on-surface teal-u-outline-none',
+              'teal-drawer-content teal-glass teal-glass-modal teal-u-fixed teal-u-inset-y-3 teal-u-z-[var(--teal-z-dialog)] teal-u-flex teal-u-flex-col teal-u-text-on-surface teal-u-outline-none',
             isDrawer && (placement === 'right' ? 'teal-u-end-3' : 'teal-u-start-3'),
             isBottom &&
-              'teal-bottom-sheet-content teal-u-fixed teal-u-bottom-0 teal-u-start-1/2 teal-u-z-[var(--teal-z-dialog)] teal-u-flex teal-u-w-full teal-u-max-w-xl -teal-u-translate-x-1/2 teal-u-flex-col teal-u-rounded-t-2xl teal-u-border teal-u-border-b-0 teal-u-border-[color:var(--teal-border-subtle)] teal-u-bg-surface teal-u-shadow-overlay teal-u-text-on-surface teal-u-outline-none',
+              'teal-bottom-sheet-content teal-glass teal-glass-modal teal-u-fixed teal-u-bottom-0 teal-u-start-1/2 teal-u-z-[var(--teal-z-dialog)] teal-u-flex teal-u-w-full teal-u-max-w-xl -teal-u-translate-x-1/2 teal-u-flex-col teal-u-rounded-b-none teal-u-border-b-0 teal-u-text-on-surface teal-u-outline-none',
             isBottom && snapClasses[snap],
             className,
           )}
         >
           {isFullscreen ? (
             <>
-              <div className="teal-u-flex teal-u-shrink-0 teal-u-items-center teal-u-justify-between teal-u-gap-4 teal-u-border-b teal-u-border-[color:var(--teal-border-subtle)] teal-u-py-4 teal-u-ps-6 teal-u-pe-4">
+              <div className="teal-u-flex teal-u-shrink-0 teal-u-items-center teal-u-justify-between teal-u-gap-4 teal-u-border-0 teal-u-border-b teal-u-border-solid teal-u-border-on-surface/10 teal-u-py-4 teal-u-ps-6 teal-u-pe-4">
                 <div>
                   {title ? (
-                    <DialogPrimitive.Title className="teal-u-font-headline teal-u-text-lg teal-u-font-bold teal-u-text-on-surface">
+                    <DialogPrimitive.Title className="teal-u-font-headline teal-u-text-xl teal-u-font-bold teal-u-tracking-tight teal-u-text-on-surface">
                       {title}
                     </DialogPrimitive.Title>
                   ) : (
@@ -138,7 +138,7 @@ export const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
               </div>
               <div className="teal-u-flex-1 teal-u-overflow-y-auto teal-u-p-6">{children}</div>
               {footer ? (
-                <div className="teal-u-flex teal-u-shrink-0 teal-u-flex-col-reverse teal-u-gap-2 teal-u-border-t teal-u-border-[color:var(--teal-border-subtle)] teal-u-p-6 sm:teal-u-flex-row sm:teal-u-justify-end">
+                <div className="teal-u-flex teal-u-shrink-0 teal-u-flex-col-reverse teal-u-gap-2 teal-u-border-0 teal-u-border-t teal-u-border-solid teal-u-border-on-surface/10 teal-u-p-6 sm:teal-u-flex-row sm:teal-u-justify-end">
                   {footer}
                 </div>
               ) : null}
@@ -147,7 +147,7 @@ export const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
             <>
               {isBottom ? (
                 <div aria-hidden="true" className="teal-u-flex teal-u-shrink-0 teal-u-justify-center teal-u-pb-1 teal-u-pt-3">
-                  <span className="teal-u-h-1.5 teal-u-w-10 teal-u-rounded-full teal-u-bg-surface-container-high" />
+                  <span className="teal-u-h-1.5 teal-u-w-10 teal-u-rounded-full teal-u-bg-on-surface/20" />
                 </div>
               ) : null}
               {isBottom && !title && !description ? (
@@ -156,12 +156,12 @@ export const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
                 <div
                   className={cn(
                     isCenter && 'teal-u-pe-10',
-                    isDrawer && 'teal-u-border-b teal-u-border-[color:var(--teal-border-subtle)] teal-u-p-6 teal-u-pe-14',
+                    isDrawer && 'teal-u-border-0 teal-u-border-b teal-u-border-solid teal-u-border-on-surface/10 teal-u-p-6 teal-u-pe-14',
                     isBottom && 'teal-u-shrink-0 teal-u-p-6 teal-u-pe-14 teal-u-pt-3',
                   )}
                 >
                   {title ? (
-                    <DialogPrimitive.Title className="teal-u-font-headline teal-u-text-lg teal-u-font-bold teal-u-text-on-surface">
+                    <DialogPrimitive.Title className="teal-u-font-headline teal-u-text-xl teal-u-font-bold teal-u-tracking-tight teal-u-text-on-surface">
                       {title}
                     </DialogPrimitive.Title>
                   ) : (
@@ -194,7 +194,7 @@ export const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
                     'teal-u-flex teal-u-flex-col-reverse teal-u-gap-2 sm:teal-u-flex-row sm:teal-u-justify-end',
                     isCenter && 'teal-u-mt-6',
                     (isDrawer || isBottom) &&
-                      'teal-u-border-t teal-u-border-[color:var(--teal-border-subtle)] teal-u-p-6',
+                      'teal-u-border-0 teal-u-border-t teal-u-border-solid teal-u-border-on-surface/10 teal-u-p-6',
                     isBottom && 'teal-u-shrink-0',
                   )}
                 >

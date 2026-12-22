@@ -126,7 +126,7 @@ export const ColorPicker = forwardRef<HTMLButtonElement, ColorPickerProps>(funct
                 }}
                 className={cn(
                   'teal-focus-ring teal-u-size-8 teal-u-rounded-lg teal-u-border teal-u-border-solid teal-u-border-outline-variant',
-                  isSelected && 'teal-u-shadow-[0_0_0_2px_var(--teal-color-surface),0_0_0_4px_var(--teal-color-primary)]',
+                  isSelected && 'teal-u-shadow-ring',
                 )}
                 style={{ backgroundColor: preset.value }}
               />

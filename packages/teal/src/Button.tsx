@@ -5,21 +5,21 @@ import { LoaderCircle } from 'lucide-react'
 import { cn } from './cn'
 
 const secondaryActionClasses =
-  'teal-u-box-border teal-u-border teal-u-border-solid teal-u-border-[color:var(--teal-border-strong)] teal-u-bg-surface teal-u-shadow-sm [&:not(:disabled)]:hover:teal-u-border-[color:var(--teal-border-strong)] [&:not(:disabled)]:hover:teal-u-bg-surface-container-low'
+  'teal-raised-control teal-u-box-border teal-u-border teal-u-border-solid teal-u-border-strong teal-u-bg-control [&:not(:disabled)]:hover:teal-u-bg-control-hover'
 
 const buttonVariants = cva(
-  'teal-focus-ring teal-button teal-u-inline-flex teal-u-items-center teal-u-justify-center teal-u-gap-2 teal-u-whitespace-nowrap teal-u-rounded-xl teal-u-font-bold [&:not(:disabled)]:active:teal-u-scale-[0.98] disabled:teal-u-cursor-not-allowed disabled:teal-u-border-transparent disabled:teal-u-bg-on-surface/[0.12] disabled:teal-u-text-on-surface/[0.38] disabled:teal-u-shadow-none motion-reduce:teal-u-transform-none',
+  'teal-focus-ring teal-button teal-u-inline-flex teal-u-items-center teal-u-justify-center teal-u-gap-2 teal-u-whitespace-nowrap teal-u-rounded-xl teal-u-font-semibold [&:not(:disabled)]:active:teal-u-scale-[0.98] disabled:teal-u-cursor-not-allowed disabled:teal-u-border-transparent disabled:teal-u-bg-on-surface/[0.12] disabled:teal-u-text-on-surface/[0.38] disabled:teal-u-shadow-none motion-reduce:teal-u-transform-none',
   {
     variants: {
       variant: {
-        primary: 'teal-u-bg-primary teal-u-text-on-primary [&:not(:disabled)]:hover:teal-u-bg-primary/90',
+        primary: 'teal-action teal-u-bg-primary teal-u-text-on-primary [&:not(:disabled)]:hover:teal-u-bg-primary/90',
         secondary: cn(secondaryActionClasses, 'teal-u-text-on-surface'),
-        ghost: 'teal-u-text-on-surface-variant [&:not(:disabled)]:hover:teal-u-bg-surface-container-high [&:not(:disabled)]:hover:teal-u-text-on-surface',
-        danger: 'teal-u-bg-error teal-u-text-on-error [&:not(:disabled)]:hover:teal-u-bg-error-dim',
+        ghost: 'teal-u-text-on-surface-variant [&:not(:disabled)]:hover:teal-u-bg-on-surface/[0.07] [&:not(:disabled)]:hover:teal-u-text-on-surface',
+        danger: 'teal-action teal-action-danger teal-u-bg-error teal-u-text-on-error [&:not(:disabled)]:hover:teal-u-bg-error-dim',
       },
       size: {
         sm: 'teal-u-h-8 teal-u-px-3 teal-u-text-xs',
-        md: 'teal-u-h-10 teal-u-px-5 teal-u-text-sm',
+        md: 'teal-u-h-10 teal-u-px-4 teal-u-text-sm',
         lg: 'teal-u-h-12 teal-u-px-6 teal-u-text-base',
         // WCAG 2.5.5 / platform touch guidance: at least 44 CSS px (2.75rem) each way.
         touch: 'teal-u-h-11 teal-u-min-w-11 teal-u-px-5 teal-u-text-sm',
@@ -86,7 +86,7 @@ const iconButtonVariants = cva(
   {
     variants: {
       variant: {
-        ghost: '[&:not(:disabled)]:hover:teal-u-bg-surface-container-high [&:not(:disabled)]:hover:teal-u-text-on-surface',
+        ghost: '[&:not(:disabled)]:hover:teal-u-bg-on-surface/[0.07] [&:not(:disabled)]:hover:teal-u-text-on-surface',
         secondary: secondaryActionClasses,
         danger: 'teal-u-text-error [&:not(:disabled)]:hover:teal-u-bg-error/10',
       },

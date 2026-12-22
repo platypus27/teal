@@ -2,13 +2,13 @@ import { useState } from 'react'
 import { Check, Copy } from 'lucide-react'
 import { toast } from '@kryv/teal'
 import { Page, Section } from '../components/Page.jsx'
-import { colorTokens, shapeNotes, typeTokens, visualTokens } from '../data/foundations.js'
+import { colorTokens, depthLevels, glassRules, shapeNotes, typeNotes, typeTokens, visualTokens } from '../data/foundations.js'
 import { foundationsMarkdown } from '../lib/markdown.js'
 
 const shapeStyles = [
-  'rounded-xl bg-teal-surface-container-high',
-  'rounded-2xl bg-teal-surface-container shadow-[var(--teal-shadow-card)]',
-  'rounded-2xl border border-teal-outline-variant/30',
+  'rounded-[var(--teal-radius-control)]',
+  'rounded-[var(--teal-radius-surface)]',
+  'rounded-[var(--teal-radius-xl)]',
 ]
 
 function useCopyToken() {
@@ -66,6 +66,9 @@ export function FoundationsPage() {
             Body copy uses Manrope with relaxed line height. Headlines use Plus Jakarta Sans to create clear
             hierarchy without decorative weight.
           </p>
+          <ul className="grid max-w-2xl list-disc gap-2 ps-5 text-sm text-teal-on-surface-variant">
+            {typeNotes.map((note) => <li key={note}>{note}</li>)}
+          </ul>
           <div className="flex flex-wrap gap-2 border-t border-teal-outline-variant/30 pt-5">
             {typeTokens.map(({ token, label, className }) => (
               <button
@@ -86,10 +89,33 @@ export function FoundationsPage() {
           </div>
         </div>
       </Section>
-      <Section title="Shape, elevation, and motion">
+      <Section title="Depth" description="Shadows say how far a layer is from the page. Select a level to copy its token.">
+        <div className="grid gap-5 sm:grid-cols-2">
+          {depthLevels.map(({ name, token, className, use }) => (
+            <button
+              key={name}
+              type="button"
+              onClick={() => copy(token)}
+              className={`teal-focus-ring grid content-start gap-1 rounded-[var(--teal-radius-surface)] p-5 text-left ${className}`}
+            >
+              <span className="flex items-baseline justify-between gap-3">
+                <span className="text-sm font-semibold text-teal-on-surface">{name}</span>
+                <span className="font-mono text-xs text-teal-on-surface-variant">{token}</span>
+              </span>
+              <span className="text-sm text-teal-on-surface-variant">{use}</span>
+            </button>
+          ))}
+        </div>
+      </Section>
+      <Section title="Glass" description="One translucent material, the teal-glass class, for layers that float.">
+        <ul className="grid max-w-2xl list-disc gap-2 ps-5 text-sm leading-relaxed text-teal-on-surface-variant">
+          {glassRules.map((rule) => <li key={rule}>{rule}</li>)}
+        </ul>
+      </Section>
+      <Section title="Shape, spacing, and motion">
         <div className="grid gap-4 sm:grid-cols-3">
           {shapeNotes.map((note, index) => (
-            <div key={note} className={`${shapeStyles[index]} p-5`}>
+            <div key={note} className={`${shapeStyles[index]} bg-[var(--teal-surface-card)] p-5 text-sm leading-relaxed text-teal-on-surface-variant [box-shadow:var(--teal-depth-1)]`}>
               {note}
             </div>
           ))}

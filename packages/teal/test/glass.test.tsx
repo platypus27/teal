@@ -1,0 +1,97 @@
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { Alert } from '../src/Alert'
+import { AppShell, AppShellHeader, AppShellMain } from '../src/AppShell'
+import { Button } from '../src/Button'
+import { Card } from '../src/Card'
+import { Dialog } from '../src/Dialog'
+import { Menu } from '../src/Menu'
+import { NavRail } from '../src/NavRail'
+import { Select } from '../src/Select'
+import { Sidebar } from '../src/Sidebar'
+import { Table } from '../src/Table'
+import { toast, Toaster } from '../src/Toast'
+import { TopBar } from '../src/TopBar'
+
+describe('glass is one shared material for layers that float', () => {
+  it('covers app chrome: app bar, shell header, sidebar and nav rail', () => {
+    render(
+      <AppShell>
+        <AppShellHeader data-testid="shell-header" />
+        <AppShellMain>
+          <TopBar data-testid="top-bar" />
+          <Sidebar aria-label="Workspace" />
+          <NavRail aria-label="Primary" />
+        </AppShellMain>
+      </AppShell>,
+    )
+
+    expect(screen.getByTestId('shell-header')).toHaveClass('teal-glass')
+    expect(screen.getByTestId('top-bar')).toHaveClass('teal-glass')
+    expect(screen.getByRole('navigation', { name: 'Workspace' })).toHaveClass('teal-glass')
+    expect(screen.getByRole('navigation', { name: 'Primary' })).toHaveClass('teal-glass')
+  })
+
+  it('covers popups: menus and select lists', async () => {
+    const user = userEvent.setup()
+    render(<Menu label="Actions" trigger={<Button>Open</Button>} items={[{ id: 'edit', label: 'Edit', onSelect: () => {} }]} />)
+    await user.click(screen.getByRole('button', { name: 'Open' }))
+    expect(screen.getByRole('menu')).toHaveClass('teal-glass')
+  })
+
+  it('covers an open select list', () => {
+    render(<Select open aria-label="Service" options={[{ value: 'a', label: 'Gateway' }]} />)
+    expect(screen.getByRole('listbox')).toHaveClass('teal-glass')
+  })
+
+  it.each(['center', 'left', 'right', 'bottom'] as const)('covers the %s dialog, over a scrim that does not blur', (placement) => {
+    render(<Dialog open placement={placement} title="Delete rule?">Body</Dialog>)
+    expect(screen.getByRole('dialog')).toHaveClass('teal-glass')
+    expect(document.querySelector('.teal-dialog-overlay')?.className).not.toContain('backdrop-blur')
+  })
+
+  it('keeps a fullscreen dialog solid because nothing shows behind it', () => {
+    render(<Dialog open placement="fullscreen" title="Editor">Body</Dialog>)
+    expect(screen.getByRole('dialog')).not.toHaveClass('teal-glass')
+  })
+
+  it('covers toasts', () => {
+    render(<Toaster />)
+    void toast({ title: 'Saved', duration: Infinity })
+    return screen.findByText('Saved').then((title) => {
+      expect(title.closest('.teal-toast-root')).toHaveClass('teal-glass')
+    })
+  })
+
+  it('leaves content solid: cards, tables and alerts', () => {
+    render(
+      <>
+        <Card data-testid="card">Body</Card>
+        <Alert title="Heads up" />
+        <Table caption="Services" columns={[]} getRowKey={() => 'row'} rows={[]} />
+      </>,
+    )
+    expect(screen.getByTestId('card')).not.toHaveClass('teal-glass')
+    expect(screen.getByRole('status')).not.toHaveClass('teal-glass')
+    expect(screen.getByRole('region', { name: 'Services table' })).not.toHaveClass('teal-glass')
+  })
+})
+
+describe('Table column alignment', () => {
+  it('leaves columns to start at the leading edge and ends numeric columns at the trailing edge', () => {
+    render(
+      <Table
+        caption="Services"
+        getRowKey={(row) => row.name}
+        rows={[{ name: 'gateway', uptime: '99.98%' }]}
+        columns={[
+          { key: 'name', header: 'Service', cell: (row) => row.name },
+          { key: 'uptime', header: 'Uptime', align: 'end', cell: (row) => row.uptime },
+        ]}
+      />,
+    )
+    expect(screen.getByRole('columnheader', { name: 'Service' }).closest('thead')).toHaveClass('teal-table-head')
+    expect(screen.getByRole('columnheader', { name: 'Uptime' })).toHaveClass('teal-u-text-end')
+    expect(screen.getByRole('cell', { name: '99.98%' })).toHaveClass('teal-u-text-end', 'teal-u-tabular-nums')
+  })
+})

@@ -20,35 +20,148 @@
   }
 
   .teal-raised-surface {
-    border-color: var(--teal-border-subtle);
+    --teal-rest-shadow: var(--teal-shadow-raised);
+    border-color: var(--teal-surface-edge);
     border-radius: var(--teal-radius-surface);
     border-style: solid;
     box-sizing: border-box;
-    box-shadow: var(--teal-shadow-raised);
+    box-shadow: var(--teal-rest-shadow);
   }
 
   .teal-overlay-surface {
-    border-color: var(--teal-border-strong);
-    border-radius: var(--teal-radius-control);
+    border-color: var(--teal-surface-edge);
+    border-radius: var(--teal-radius-overlay);
     border-style: solid;
     box-sizing: border-box;
     box-shadow: var(--teal-shadow-overlay);
   }
+
+  /* Filled buttons glow in their own colour, set by --teal-action. */
+  .teal-action {
+    --teal-rest-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 1px 2px rgb(0 0 0 / 0.14), 0 8px 16px -8px color-mix(in srgb, var(--teal-action, var(--teal-color-primary)) 50%, transparent);
+    box-shadow: var(--teal-rest-shadow);
+  }
+
+  .teal-action-danger {
+    --teal-action: var(--teal-color-error);
+  }
+
+  .teal-raised-control {
+    --teal-rest-shadow: inset 0 1px 0 var(--teal-surface-edge), var(--teal-depth-2);
+    box-shadow: var(--teal-rest-shadow);
+  }
+
+  /* Browsers centre headers. Zero specificity, so any class can still align one. */
+  :where(.teal-table-head th) {
+    text-align: start;
+  }
+
+  .teal-table-body td {
+    border-top: 1px solid color-mix(in srgb, var(--teal-color-on-surface) 8%, transparent);
+  }
+
+  /* Glass: the one material for layers that float over something (ADR-0015).
+     Tint, blur, edge, highlight and depth all come from tokens. */
+  .teal-glass {
+    --teal-rest-shadow: inset 0 1px 0 var(--teal-glass-highlight), var(--teal-glass-depth, var(--teal-depth-3));
+    --teal-glass-filter: blur(var(--teal-glass-blur)) saturate(var(--teal-glass-saturation)) brightness(var(--teal-glass-brightness));
+    -webkit-backdrop-filter: var(--teal-glass-filter);
+    backdrop-filter: var(--teal-glass-filter);
+    background: linear-gradient(var(--teal-glass-sheen), transparent 5rem) var(--teal-glass-tint);
+    border: 1px solid var(--teal-glass-edge);
+    box-shadow: var(--teal-rest-shadow);
+    box-sizing: border-box;
+  }
+
+  /* Docked chrome touches the window edge, so it has no edge light of its own. */
+  .teal-glass-bar {
+    --teal-rest-shadow: var(--teal-glass-depth, 0 0 #0000);
+    background: var(--teal-glass-tint);
+    border-width: 0;
+  }
+
+  /* Dialogs hold reading and forms, so their glass is thicker. */
+  .teal-glass-modal {
+    --teal-glass-depth: var(--teal-depth-4);
+    --teal-glass-tint: color-mix(in srgb, var(--teal-glass-solid) 90%, transparent);
+    border-radius: var(--teal-radius-xl);
+  }
+
+  .teal-glass-inverse {
+    --teal-glass-brightness: 1;
+    --teal-glass-edge: transparent;
+    --teal-glass-highlight: rgb(255 255 255 / 0.12);
+    --teal-glass-sheen: transparent;
+    --teal-glass-solid: var(--teal-color-inverse-surface);
+    --teal-glass-tint: color-mix(in srgb, var(--teal-glass-solid) 86%, transparent);
+  }
+
+  /* A status tint with an opaque base, so its text contrast does not depend on
+     what is behind it. */
+  .teal-tint {
+    background: color-mix(in srgb, var(--teal-tint, currentColor) 10%, var(--teal-surface-card));
+  }
+
+  .teal-tint-info { --teal-tint: var(--teal-color-secondary); }
+  .teal-tint-success { --teal-tint: var(--teal-color-tertiary); }
+  .teal-tint-warning { --teal-tint: var(--teal-color-warning); }
+  .teal-tint-danger { --teal-tint: var(--teal-color-error); }
+
+  .teal-icon-tile {
+    --teal-tint: currentColor;
+    border-radius: 0.625rem;
+    display: grid;
+    flex-shrink: 0;
+    height: 2rem;
+    place-items: center;
+    width: 2rem;
+  }
 }
 
-.teal-focus-ring:focus-visible,
-.teal-focus-ring[aria-invalid='true']:focus-visible {
-  box-shadow: var(--teal-focus-ring);
+/* The group owns the focus ring for its borderless inner input. Both selectors
+   also outrank the invalid halo, so focus always shows. */
+.teal-focus-ring:focus-visible:not(.teal-input-group *),
+.teal-input-group.teal-input-group:focus-within {
+  box-shadow: var(--teal-focus-ring), var(--teal-rest-shadow, 0 0 #0000);
   outline: 2px solid transparent;
   outline-offset: 2px;
 }
 
-/* The group owns the flush focus ring for its borderless inner input. */
-.teal-input-group:has(input[aria-invalid='true']):focus-within,
-.teal-input-group:focus-within {
-  box-shadow: var(--teal-focus-ring);
-  outline: 2px solid transparent;
-  outline-offset: 2px;
+/* Optional, for apps: a faint wash at the top of a page with no art. It is
+   outside the layer because no Teal module uses it. */
+.teal-page-wash {
+  background-image: radial-gradient(80rem 32rem at 40% 0, color-mix(in srgb, var(--teal-color-primary-container) 50%, transparent), transparent);
+}
+
+.teal-focus-ring.teal-focus-inset:focus-visible {
+  box-shadow: var(--teal-focus-ring-inset);
+}
+
+/* No glass on glass: a layer inside glass, or a popup over an open dialog, is
+   solid; a bar inside glass lets its parent show. */
+.teal-glass .teal-glass,
+:root:has([role='dialog'][data-state='open']:not(.teal-popper-content)) .teal-popper-content.teal-glass,
+:root[data-teal-glass='off'] .teal-glass {
+  --teal-glass-filter: none;
+  background: var(--teal-glass-solid);
+}
+
+.teal-glass .teal-glass-bar.teal-glass-bar {
+  background: none;
+  box-shadow: none;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .teal-glass {
+    background: var(--teal-glass-solid);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .teal-glass {
+    --teal-glass-filter: none;
+    background: var(--teal-glass-solid);
+  }
 }
 
 @keyframes teal-overlay-in {
@@ -237,15 +350,11 @@
 
 /* EcosystemShell rail skin (ADR-0008): the production Home rail, promoted to
    the ecosystem standard. The desktop rail is a floating glass-pill overlay
-   (border, radius, translucent background, blur, shadow) that widens over the
-   main region on hover/focus without moving it. Home's historical overrides
+   (ADR-0015) that widens over the main region on hover/focus without moving
+   it. Home's historical overrides
    positioned the rail `fixed` against the viewport; teal positions it
    `absolute` against the shell root (which is relative and viewport-sized in
-   real apps), so the skin also composes inside embedded demos. The skin values
-   match Home's rendered rail exactly — including its glass surface recipe,
-   which Home layers over the rail from a shared selector — so consumers
-   carrying those overrides can delete them with zero visual change. These
-   rules are deliberately unlayered so they beat the rail's `teal-u-*`
+   real apps), so the skin also composes inside embedded demos. These rules are deliberately unlayered so they beat the rail's `teal-u-*`
    utilities. */
 @media (min-width: 768px) {
   .ecosystem-shell > nav {
@@ -256,19 +365,11 @@
        inset, so the floating 1rem-top/1rem-bottom geometry is pinned
        explicitly. */
     height: calc(100% - 2rem);
-    /* Retain the Home rail geometry. Use a denser theme surface so the rail
-       holds its contrast over colorful scene layers. */
-    border: 2px solid color-mix(in srgb, var(--teal-color-primary) 25%, transparent);
-    border-radius: 16px;
-    outline: 1px solid color-mix(in srgb, var(--teal-color-primary) 10%, transparent);
-    background-color: color-mix(in srgb, var(--teal-color-surface) 82%, transparent);
-    box-shadow: 0 30px 80px -28px rgb(0 0 0 / 38%);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-  }
-
-  .dark .ecosystem-shell > nav {
-    background-color: color-mix(in srgb, var(--teal-color-surface) 88%, transparent);
+    /* The rail floats over the main region, so it is a rounded glass panel
+       rather than the docked bar a Sidebar is by default (ADR-0015). */
+    border: 1px solid var(--teal-glass-edge);
+    border-radius: var(--teal-radius-surface);
+    box-shadow: inset 0 1px 0 var(--teal-glass-highlight), var(--teal-depth-3);
   }
 
   /* Home narrows the teal rail expansion from the default 18rem to 14rem. */
@@ -362,10 +463,8 @@
    paints the switch track and thumb the same Canvas color, erasing the knob,
    and a forced button background would make disabled buttons look enabled. */
 @media (forced-colors: active) {
-  .teal-focus-ring:focus-visible,
-  .teal-focus-ring[aria-invalid='true']:focus-visible,
-  .teal-input-group:focus-within,
-  .teal-input-group:has(input[aria-invalid='true']):focus-within {
+  .teal-focus-ring:focus-visible:not(.teal-input-group *),
+  .teal-input-group.teal-input-group:focus-within {
     box-shadow: none;
     outline-color: Highlight;
   }
@@ -390,6 +489,12 @@
 
   .teal-switch-root.teal-switch-root[data-state='checked'] .teal-switch-thumb {
     background-color: HighlightText !important;
+  }
+
+  .teal-glass.teal-glass {
+    --teal-glass-filter: none;
+    background: Canvas;
+    border-color: CanvasText;
   }
 
   .teal-button.teal-button:disabled,

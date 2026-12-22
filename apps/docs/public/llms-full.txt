@@ -148,12 +148,33 @@ Use semantic roles instead of raw palette values.
 
 - **Plus Jakarta Sans** - `--teal-font-headline`
 - **Manrope** - `--teal-font-body`
+- Headings and large numbers use Plus Jakarta Sans at extra bold with tight tracking. A Stat value is 34 pixels.
+- Body, labels, and table headers use Manrope in sentence case. Labels are semibold, never uppercase.
+- Text starts at the leading edge. Numbers in a table column end at the trailing edge with tabular digits.
 
-## Shape, elevation, and motion
+## Depth
 
-- Radii scale 10/14/20/28 pixels from nested inputs up to hero surfaces.
-- Panels carry the voxel bevel: an inset top highlight over a deep ambient drop.
-- Motion runs 160 to 600 milliseconds on one ease curve and respects reduced motion.
+- **Depth 1** - `--teal-depth-1` - Content that rests on the page: cards, tables, alerts. No border.
+- **Depth 2** - `--teal-depth-2` - Controls you press, tab thumbs, and bars docked to an edge.
+- **Depth 3** - `--teal-depth-3` - Layers that float: menus, select lists, floating rails, toasts.
+- **Depth 4** - `--teal-depth-4` - Dialogs and sheets, over a scrim.
+
+## Glass
+
+One translucent material, the `teal-glass` class, for layers that float.
+
+- Use glass only for a layer that floats over something: app bars, navigation, toolbars, menus, dialogs, sheets, toasts, tooltips, and panels over art.
+- Keep content solid: cards on a page, tables, forms, and charts.
+- Do not put glass on glass. Teal makes a glass layer inside another, or a popup over an open dialog, solid.
+- Put status on glass in a Badge or beside an icon tile. Both have an opaque base. Ordinary text meets WCAG AA over any backdrop; bare status colours are only checked over art.
+- Show at most four blurred surfaces at once over a moving scene, and never animate the blur.
+- Without a GPU, set data-teal-glass='off' on the root element. Reduced transparency, forced colours, and browsers without backdrop-filter get solid surfaces automatically.
+
+## Shape, spacing, and motion
+
+- Controls use an 11 pixel radius, cards 18, and dialogs 22. A nested corner is its parent radius less the gap between them.
+- Space follows a 4 pixel grid: 20 to 24 pixels inside a card, 16 to 20 between cards, 8 to 12 between related controls.
+- Motion runs 160 to 600 milliseconds, moves only transform and opacity, and stops when the reader prefers reduced motion.
 
 ## Visual tokens
 
@@ -161,13 +182,28 @@ Override these supported CSS properties at `:root` to tune Teal without rewritin
 
 - **Control radius** - `--teal-radius-control`
 - **Surface radius** - `--teal-radius-surface`
-- **Extra-large radius** - `--teal-radius-xl`
+- **Overlay radius** - `--teal-radius-overlay`
+- **Dialog radius** - `--teal-radius-xl`
 - **Pill radius** - `--teal-radius-pill`
 - **Subtle border** - `--teal-border-subtle`
 - **Strong border** - `--teal-border-strong`
 - **Focus ring** - `--teal-focus-ring`
 - **Raised elevation** - `--teal-shadow-raised`
 - **Overlay elevation** - `--teal-shadow-overlay`
+- **Depth 1, resting** - `--teal-depth-1`
+- **Depth 2, control** - `--teal-depth-2`
+- **Depth 3, floating** - `--teal-depth-3`
+- **Depth 4, modal** - `--teal-depth-4`
+- **Card surface** - `--teal-surface-card`
+- **Field surface** - `--teal-surface-field`
+- **Glass tint** - `--teal-glass-tint`
+- **Glass solid fallback** - `--teal-glass-solid`
+- **Glass blur** - `--teal-glass-blur`
+- **Glass saturation** - `--teal-glass-saturation`
+- **Glass brightness** - `--teal-glass-brightness`
+- **Glass edge** - `--teal-glass-edge`
+- **Glass highlight** - `--teal-glass-highlight`
+- **Dialog scrim** - `--teal-scrim`
 - **Voxel bevel** - `--teal-shadow-voxel`
 - **Extra-small icon** - `--teal-icon-xs`
 - **Small icon** - `--teal-icon-sm`
@@ -26933,7 +26969,7 @@ _This module forwards native element properties._
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
-| `label` | `string` | - | Uppercase heading shown above the items. Hidden while the sidebar is collapsed or, in rail mode, until the rail expands. |
+| `label` | `string` | - | Heading shown above the items. Hidden while the sidebar is collapsed or, in rail mode, until the rail expands. |
 
 ### SidebarItem
 

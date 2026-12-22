@@ -5,7 +5,7 @@
  */
 
 import { accessibility } from '../data/accessibility.js'
-import { colorTokens, shapeNotes, typeTokens, visualTokens } from '../data/foundations.js'
+import { colorTokens, depthLevels, glassRules, shapeNotes, typeNotes, typeTokens, visualTokens } from '../data/foundations.js'
 import { installSteps, packageManagers, principles } from '../data/getting-started.js'
 import { moduleIndexGroups } from '../data/module-index.js'
 import { mergePropDocs } from '../data/prop-docs.js'
@@ -159,7 +159,12 @@ export function foundationsMarkdown() {
   for (const color of colorTokens) lines.push(`- **${color.name}** - \`${color.token}\``)
   lines.push('', '## Typography', '')
   for (const type of typeTokens) lines.push(`- **${type.label}** - \`${type.token}\``)
-  lines.push('', '## Shape, elevation, and motion', '')
+  for (const note of typeNotes) lines.push(`- ${note}`)
+  lines.push('', '## Depth', '')
+  for (const level of depthLevels) lines.push(`- **${level.name}** - \`${level.token}\` - ${level.use}`)
+  lines.push('', '## Glass', '', 'One translucent material, the `teal-glass` class, for layers that float.', '')
+  for (const rule of glassRules) lines.push(`- ${rule}`)
+  lines.push('', '## Shape, spacing, and motion', '')
   for (const note of shapeNotes) lines.push(`- ${note}`)
   lines.push('', '## Visual tokens', '', 'Override these supported CSS properties at `:root` to tune Teal without rewriting module styles.', '')
   for (const token of visualTokens) lines.push(`- **${token.name}** - \`${token.token}\``)

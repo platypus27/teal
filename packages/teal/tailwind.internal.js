@@ -14,7 +14,16 @@ export default {
   content: ['./src/**/*.{ts,tsx}'],
   theme: {
     extend: {
-      colors,
+      colors: {
+        ...colors,
+        page: 'var(--teal-surface-page)',
+        card: 'var(--teal-surface-card)',
+        field: 'var(--teal-surface-field)',
+        control: 'var(--teal-surface-control)',
+        thumb: 'var(--teal-surface-thumb)',
+        'control-hover': 'color-mix(in srgb, var(--teal-color-on-surface) 4%, var(--teal-surface-control))',
+      },
+      borderColor: { strong: 'var(--teal-border-strong)' },
       fontFamily: {
         headline: ['var(--teal-font-headline)'],
         body: ['var(--teal-font-body)'],
@@ -28,9 +37,14 @@ export default {
         xl: 'var(--teal-radius-control)',
         '2xl': 'var(--teal-radius-surface)',
         '3xl': '1.5rem',
+        overlay: 'var(--teal-radius-overlay)',
+        dialog: 'var(--teal-radius-xl)',
         full: 'var(--teal-radius-pill)',
       },
       boxShadow: {
+        ring: 'var(--teal-focus-ring)',
+        invalid: '0 0 0 3px color-mix(in srgb, var(--teal-color-error) 20%, transparent)',
+        sm: 'var(--teal-depth-2)',
         raised: 'var(--teal-shadow-raised)',
         overlay: 'var(--teal-shadow-overlay)',
         voxel: 'var(--teal-shadow-voxel)',

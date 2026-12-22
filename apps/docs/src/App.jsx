@@ -24,6 +24,9 @@ const ShowcasePage = lazy(() =>
 const OverlayLayeringPage = lazy(() =>
   import('./pages/OverlayLayeringPage.jsx').then((module) => ({ default: module.OverlayLayeringPage })),
 )
+const SurfaceScenesPage = lazy(() =>
+  import('./pages/SurfaceScenesPage.jsx').then((module) => ({ default: module.SurfaceScenesPage })),
+)
 
 function PageLoader() {
   return (
@@ -57,6 +60,14 @@ export default function App() {
         element={
           <Suspense fallback={<PageLoader />}>
             <OverlayLayeringPage />
+          </Suspense>
+        }
+      />
+      <Route
+        path="surface-scenes"
+        element={
+          <Suspense fallback={<PageLoader />}>
+            <SurfaceScenesPage />
           </Suspense>
         }
       />

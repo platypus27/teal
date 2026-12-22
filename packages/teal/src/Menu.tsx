@@ -37,7 +37,7 @@ export type MenuProps = MenuSharedProps &
 export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu(props, ref) {
   const { className, items, label } = props
   const contentClassName = cn(
-    'teal-popper-content teal-overlay-surface teal-u-z-[var(--teal-z-popover)] teal-u-min-w-44 teal-u-border teal-u-bg-surface teal-u-p-1 teal-u-text-on-surface',
+    'teal-popper-content teal-glass teal-u-rounded-overlay teal-u-z-[var(--teal-z-popover)] teal-u-min-w-48 teal-u-p-[5px] teal-u-text-on-surface',
     className,
   )
 

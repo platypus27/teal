@@ -218,6 +218,22 @@ describe('visual system tokens', () => {
     '--teal-motion-med',
     '--teal-motion-slow',
     '--teal-motion-ease',
+    '--teal-radius-overlay',
+    '--teal-depth-1',
+    '--teal-depth-2',
+    '--teal-depth-3',
+    '--teal-depth-4',
+    '--teal-surface-page',
+    '--teal-surface-card',
+    '--teal-surface-field',
+    '--teal-glass-tint',
+    '--teal-glass-solid',
+    '--teal-glass-blur',
+    '--teal-glass-saturation',
+    '--teal-glass-brightness',
+    '--teal-glass-edge',
+    '--teal-glass-highlight',
+    '--teal-scrim',
   ])('publishes %s as a supported theming hook', (token) => {
     expect(css).toMatch(new RegExp(`${token}:\\s*[^;]+;`))
   })

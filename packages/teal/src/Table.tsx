@@ -5,6 +5,8 @@ import { Skeleton } from './LoadingState'
 import { cn } from './cn'
 
 export interface TableColumn<Row> {
+  /** Horizontal alignment of the header and cells. Use 'end' for numbers, which also makes the digits tabular. */
+  align?: 'start' | 'center' | 'end'
   /** Renders the cell content for a given row. */
   cell: (row: Row) => ReactNode
   /** Extra classes applied to every body cell in this column. */
@@ -20,6 +22,12 @@ export interface TableColumn<Row> {
   /** Key reported to `onSortChange`; defaults to the column `key`. */
   sortKey?: string
 }
+
+const alignClasses = {
+  start: 'teal-u-text-start',
+  center: 'teal-u-text-center',
+  end: 'teal-u-text-end teal-u-tabular-nums',
+} as const
 
 export interface TableSort {
   direction: 'asc' | 'desc'
@@ -118,7 +126,7 @@ function TableRender<Row>(
   const allSelected = rowKeys.length > 0 && rowKeys.every((key) => selectedSet.has(key))
   const someSelected = rowKeys.some((key) => selectedSet.has(key))
   const columnCount = selectable ? columns.length + 1 : columns.length
-  const cellPadding = density === 'compact' ? 'teal-u-px-3 teal-u-py-2' : 'teal-u-px-4 teal-u-py-3'
+  const cellPadding = density === 'compact' ? 'teal-u-px-3 teal-u-py-2' : 'teal-u-px-5 teal-u-py-3.5'
 
   function handleSort(column: TableColumn<Row>) {
     const key = column.sortKey ?? column.key
@@ -145,7 +153,7 @@ function TableRender<Row>(
       aria-busy={loading || undefined}
       tabIndex={overflowing ? 0 : undefined}
       className={cn(
-        'teal-raised-surface teal-focus-ring teal-u-overflow-x-auto teal-u-border teal-u-bg-surface-container',
+        'teal-raised-surface teal-focus-ring teal-u-overflow-x-auto teal-u-border teal-u-bg-card',
         className,
       )}
     >
@@ -156,7 +164,7 @@ function TableRender<Row>(
       ) : null}
       <table ref={contentRef} className="teal-u-w-full teal-u-border-collapse teal-u-text-start teal-u-text-sm">
         <caption className="teal-u-sr-only">{caption}</caption>
-        <thead className={cn('teal-u-text-xs teal-u-font-semibold teal-u-uppercase teal-u-tracking-wide teal-u-text-on-surface-variant', 'teal-u-bg-surface-container-highest')}>
+        <thead className="teal-table-head teal-u-text-[0.8125rem] teal-u-text-on-surface-variant">
           <tr>
             {selectable ? (
               <th scope="col" className={cn(cellPadding, 'teal-u-w-10')}>
@@ -177,13 +185,13 @@ function TableRender<Row>(
                   key={column.key}
                   scope="col"
                   aria-sort={sorted === 'asc' ? 'ascending' : sorted === 'desc' ? 'descending' : undefined}
-                  className={cn(cellPadding, column.headerClassName)}
+                  className={cn('teal-u-font-semibold', column.align && alignClasses[column.align], cellPadding, column.headerClassName)}
                 >
                   {column.sortable ? (
                     <button
                       type="button"
                       onClick={() => handleSort(column)}
-                      className="teal-focus-ring teal-u-inline-flex teal-u-items-center teal-u-gap-1 teal-u-rounded teal-u-font-semibold teal-u-uppercase teal-u-tracking-wide teal-u-text-inherit hover:teal-u-text-on-surface"
+                      className="teal-focus-ring teal-u-inline-flex teal-u-items-center teal-u-gap-1 teal-u-rounded teal-u-font-semibold teal-u-text-inherit hover:teal-u-text-on-surface"
                     >
                       {column.header}
                       {sorted === 'asc' ? (
@@ -202,7 +210,7 @@ function TableRender<Row>(
             })}
           </tr>
         </thead>
-        <tbody className={cn('teal-u-divide-y teal-u-divide-outline-variant/40', 'teal-u-bg-surface')}>
+        <tbody className="teal-table-body">
           {loading
             ? Array.from({ length: 3 }, (_, rowIndex) => (
                 <tr key={`loading-${rowIndex}`}>
@@ -244,7 +252,7 @@ function TableRender<Row>(
                     {columns.map((column) => (
                       <td
                         key={column.key}
-                        className={cn('teal-u-text-on-surface', cellPadding, column.cellClassName)}
+                        className={cn('teal-u-text-on-surface', column.align && alignClasses[column.align], cellPadding, column.cellClassName)}
                       >
                         {column.cell(row)}
                       </td>

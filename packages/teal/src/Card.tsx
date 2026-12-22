@@ -18,9 +18,9 @@ export interface CardOwnProps {
 }
 
 const cardVariantClasses = {
-  default: 'teal-focus-ring teal-raised-surface teal-u-border teal-u-bg-surface-container teal-u-p-6',
+  default: 'teal-focus-ring teal-raised-surface teal-u-border teal-u-bg-card teal-u-p-5 sm:teal-u-p-6',
   glass:
-    'teal-u-rounded-2xl teal-u-border teal-u-border-outline-variant/30 teal-u-bg-surface/80 teal-u-p-6 teal-u-backdrop-blur-xl teal-u-shadow-overlay teal-u-text-on-surface',
+    'teal-glass teal-u-rounded-2xl teal-u-p-5 teal-u-text-on-surface sm:teal-u-p-6',
 } as const
 
 export type CardProps<C extends ElementType = 'div'> = PolymorphicProps<C, CardOwnProps>

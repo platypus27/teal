@@ -8,7 +8,7 @@ export const AppShell = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement
   return (
     <div
       ref={ref}
-      className={cn('teal-u-grid teal-u-min-h-dvh teal-u-bg-surface teal-u-text-on-surface', className)}
+      className={cn('teal-u-grid teal-u-min-h-dvh teal-u-bg-page teal-u-text-on-surface', className)}
       style={{
         gridTemplateAreas: '"header header" "sidebar main" "footer footer"',
         gridTemplateColumns: 'auto minmax(0, 1fr)',
@@ -27,7 +27,7 @@ export const AppShellHeader = forwardRef<HTMLElement, HTMLAttributes<HTMLElement
   return (
     <header
       ref={ref}
-      className={cn('teal-u-border-b teal-u-border-solid teal-u-border-outline-variant/30 teal-u-bg-surface', className)}
+      className={cn('teal-glass teal-glass-bar teal-u-sticky teal-u-top-0 teal-u-z-30 teal-u-shadow-sm', className)}
       style={{ gridArea: 'header', ...style }}
       {...props}
     />
@@ -46,7 +46,7 @@ export const AppShellSidebar = forwardRef<HTMLElement, AppShellSidebarProps>(fun
   return (
     <aside
       ref={ref}
-      className={cn('teal-u-border-e teal-u-border-solid teal-u-border-outline-variant/30 teal-u-bg-surface', className)}
+      className={cn('teal-u-min-w-0', className)}
       style={{ gridArea: 'sidebar', width: typeof width === 'number' ? `${width}px` : width, ...style }}
       {...props}
     />
@@ -74,7 +74,7 @@ export const AppShellFooter = forwardRef<HTMLElement, HTMLAttributes<HTMLElement
   return (
     <footer
       ref={ref}
-      className={cn('teal-u-border-t teal-u-border-solid teal-u-border-outline-variant/30 teal-u-bg-surface', className)}
+      className={cn('teal-u-border-0 teal-u-border-t teal-u-border-solid teal-u-border-on-surface/10', className)}
       style={{ gridArea: 'footer', ...style }}
       {...props}
     />

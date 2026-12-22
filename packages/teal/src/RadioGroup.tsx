@@ -180,7 +180,7 @@ export const RadioGroup = forwardRef<React.ComponentRef<typeof RadioGroupPrimiti
                     'teal-focus-ring teal-u-flex teal-u-min-w-40 teal-u-flex-1 teal-u-flex-col teal-u-items-start teal-u-gap-1 teal-u-rounded-2xl teal-u-border teal-u-border-solid teal-u-p-4 teal-u-text-start teal-u-transition-colors',
                     checked
                       ? 'teal-u-border-primary teal-u-bg-primary/5'
-                      : 'teal-u-border-[color:var(--teal-border-strong)] teal-u-bg-surface-container hover:teal-u-border-[color:var(--teal-border-strong)]',
+                      : 'teal-u-border-outline teal-u-bg-card hover:teal-u-border-primary',
                     option.disabled && 'teal-u-cursor-not-allowed teal-u-opacity-50',
                   )}
                 >
@@ -231,10 +231,10 @@ export const RadioGroup = forwardRef<React.ComponentRef<typeof RadioGroupPrimiti
                     id={itemId}
                     value={option.value}
                     disabled={option.disabled}
-                    className="teal-focus-ring teal-u-box-border teal-u-mt-0.5 teal-u-flex teal-u-size-5 teal-u-shrink-0 teal-u-items-center teal-u-justify-center teal-u-rounded-full teal-u-border teal-u-border-solid teal-u-border-[color:var(--teal-border-strong)] teal-u-bg-surface hover:teal-u-border-primary disabled:teal-u-cursor-not-allowed disabled:teal-u-opacity-50 data-[state=checked]:teal-u-border-primary"
+                    className="teal-focus-ring teal-u-box-border teal-u-flex teal-u-size-5 teal-u-shrink-0 teal-u-items-center teal-u-justify-center teal-u-rounded-full teal-u-border teal-u-border-solid teal-u-border-strong teal-u-bg-field hover:teal-u-border-primary disabled:teal-u-cursor-not-allowed disabled:teal-u-opacity-50 data-[state=checked]:teal-u-border-primary data-[state=checked]:teal-u-bg-primary"
                   >
                     <RadioGroupPrimitive.Indicator className="teal-check-indicator teal-u-flex teal-u-items-center teal-u-justify-center">
-                      <span className="teal-u-size-2.5 teal-u-rounded-full teal-u-bg-primary" />
+                      <span className="teal-u-size-2 teal-u-rounded-full teal-u-bg-on-primary" />
                     </RadioGroupPrimitive.Indicator>
                   </RadioGroupPrimitive.Item>
                   <div className="teal-u-grid teal-u-gap-0.5">

@@ -455,7 +455,7 @@ const ComboboxMultiple = forwardRef<HTMLDivElement, ComboboxMultipleProps>(funct
                 autoComplete="off"
                 spellCheck={false}
                 onChange={(event) => setQuery(event.target.value)}
-                className="teal-focus-ring teal-u-h-8 teal-u-w-full teal-u-rounded-lg teal-u-border teal-u-border-solid teal-u-border-[color:var(--teal-border-strong)] teal-u-bg-surface teal-u-px-2.5 teal-u-text-sm teal-u-text-on-surface placeholder:teal-u-text-on-surface-variant focus-visible:teal-u-border-primary teal-u-outline-none"
+                className="teal-focus-ring teal-u-h-8 teal-u-w-full teal-u-rounded-lg teal-u-border teal-u-border-solid teal-u-border-strong teal-u-bg-surface teal-u-px-2.5 teal-u-text-sm teal-u-text-on-surface placeholder:teal-u-text-on-surface-variant focus-visible:teal-u-border-primary teal-u-outline-none"
               />
             </div>
             <div

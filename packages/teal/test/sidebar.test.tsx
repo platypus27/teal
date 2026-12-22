@@ -197,15 +197,10 @@ describe('Sidebar rail mode', () => {
     expect(screen.getByRole('link', { name: 'Home' })).toHaveClass('teal-u-bg-primary/15', 'teal-u-rounded-xl')
   })
 
-  it('applies the glass pill styling when floating', () => {
+  it('floats as a rounded glass panel', () => {
     renderRail({ floating: true })
 
-    expect(screen.getByRole('navigation', { name: 'Primary' })).toHaveClass(
-      'teal-u-rounded-[2rem]',
-      'teal-u-bg-surface/70',
-      'teal-u-backdrop-blur-xl',
-      'teal-u-shadow-overlay',
-    )
+    expect(screen.getByRole('navigation', { name: 'Primary' })).toHaveClass('teal-glass', 'teal-u-rounded-2xl')
   })
 
   it('renders as a custom element and forwards refs when as is provided', () => {

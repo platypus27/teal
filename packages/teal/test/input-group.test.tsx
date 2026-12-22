@@ -31,7 +31,7 @@ describe('InputGroup', () => {
     const group = container.firstElementChild
     expect(group?.className).toContain('teal-input-group')
     expect(group?.className).toContain('teal-u-rounded-xl')
-    expect(group?.className).toContain('teal-u-border-[color:var(--teal-border-strong)]')
+    expect(group?.className).toContain('teal-u-border-strong')
     expect(group?.className).toContain('focus-within:teal-u-border-primary')
   })
 
@@ -45,7 +45,7 @@ describe('InputGroup', () => {
     const group = container.firstElementChild
     expect(group?.className).toContain('[&_input]:teal-u-border-0')
     expect(group?.className).toContain('[&_input]:teal-u-bg-transparent')
-    expect(group?.className).toContain('[&_input]:focus-visible:teal-u-shadow-none')
+    expect(group?.className).toContain('[&_input[aria-invalid=true]]:teal-u-shadow-none')
   })
 
   it('renders addons borderless with a hairline separator on the inner side', () => {

@@ -53,13 +53,11 @@ export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>(function Tooltip
           sideOffset={sideOffset}
           align={align}
           className={cn(
-            'teal-popper-content teal-u-box-border teal-u-z-[var(--teal-z-tooltip)] teal-u-max-w-xs teal-u-rounded-full teal-u-border teal-u-border-solid teal-u-border-inverse-on-surface/15 teal-u-px-2.5 teal-u-py-1.5 teal-u-text-xs teal-u-font-medium teal-u-shadow-overlay motion-reduce:teal-u-transition-none',
-            'teal-u-bg-inverse-surface teal-u-text-inverse-on-surface',
+            'teal-popper-content teal-glass teal-glass-inverse teal-u-z-[var(--teal-z-tooltip)] teal-u-max-w-xs teal-u-rounded-xl teal-u-px-3 teal-u-py-1.5 teal-u-text-xs teal-u-font-medium teal-u-text-inverse-on-surface motion-reduce:teal-u-transition-none',
             className,
           )}
         >
           {content}
-          <TooltipPrimitive.Arrow className="teal-u-fill-inverse-surface" />
         </TooltipPrimitive.Content>
       </TooltipPrimitive.Portal>
     </TooltipPrimitive.Root>

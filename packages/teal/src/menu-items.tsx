@@ -33,13 +33,13 @@ export function MenuItems({ items, Item, Separator }: { items: MenuItem[] } & Me
   return items.map((item) => (
     <div key={item.id}>
       {item.separatorBefore ? (
-        <Separator className="teal-u-my-1 teal-u-h-px teal-u-bg-outline-variant/30" />
+        <Separator className="teal-u-mx-2.5 teal-u-my-[5px] teal-u-h-px teal-u-bg-on-surface/10" />
       ) : null}
       <Item
         onSelect={item.onSelect}
         {...(item.disabled !== undefined ? { disabled: item.disabled } : {})}
         className={cn(
-          'teal-focus-ring teal-u-flex teal-u-min-h-9 teal-u-cursor-default teal-u-select-none teal-u-items-center teal-u-gap-2 teal-u-rounded-lg teal-u-px-3 teal-u-py-2 teal-u-text-sm data-[disabled]:teal-u-pointer-events-none data-[disabled]:teal-u-opacity-45 data-[highlighted]:teal-u-bg-surface-container-high',
+          'teal-focus-ring teal-focus-inset teal-u-flex teal-u-min-h-9 teal-u-cursor-default teal-u-select-none teal-u-items-center teal-u-gap-2.5 teal-u-rounded-xl teal-u-px-3 teal-u-py-2 teal-u-text-sm data-[disabled]:teal-u-pointer-events-none data-[disabled]:teal-u-opacity-45 data-[highlighted]:teal-u-bg-primary/10',
           item.variant === 'danger'
             ? 'teal-u-text-error data-[highlighted]:teal-u-bg-error/10'
             : 'teal-u-text-on-surface',

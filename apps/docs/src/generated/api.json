@@ -7078,7 +7078,7 @@
     "props": [
       {
         "defaultValue": "",
-        "description": "Uppercase heading shown above the items. Hidden while the sidebar is collapsed or, in rail mode, until the rail expands.",
+        "description": "Heading shown above the items. Hidden while the sidebar is collapsed or, in rail mode, until the rail expands.",
         "name": "label",
         "required": false,
         "type": "string"

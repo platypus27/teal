@@ -168,7 +168,11 @@ export default {
       "token": "--teal-radius-surface"
     },
     {
-      "name": "Extra-large radius",
+      "name": "Overlay radius",
+      "token": "--teal-radius-overlay"
+    },
+    {
+      "name": "Dialog radius",
       "token": "--teal-radius-xl"
     },
     {
@@ -194,6 +198,62 @@ export default {
     {
       "name": "Overlay elevation",
       "token": "--teal-shadow-overlay"
+    },
+    {
+      "name": "Depth 1, resting",
+      "token": "--teal-depth-1"
+    },
+    {
+      "name": "Depth 2, control",
+      "token": "--teal-depth-2"
+    },
+    {
+      "name": "Depth 3, floating",
+      "token": "--teal-depth-3"
+    },
+    {
+      "name": "Depth 4, modal",
+      "token": "--teal-depth-4"
+    },
+    {
+      "name": "Card surface",
+      "token": "--teal-surface-card"
+    },
+    {
+      "name": "Field surface",
+      "token": "--teal-surface-field"
+    },
+    {
+      "name": "Glass tint",
+      "token": "--teal-glass-tint"
+    },
+    {
+      "name": "Glass solid fallback",
+      "token": "--teal-glass-solid"
+    },
+    {
+      "name": "Glass blur",
+      "token": "--teal-glass-blur"
+    },
+    {
+      "name": "Glass saturation",
+      "token": "--teal-glass-saturation"
+    },
+    {
+      "name": "Glass brightness",
+      "token": "--teal-glass-brightness"
+    },
+    {
+      "name": "Glass edge",
+      "token": "--teal-glass-edge"
+    },
+    {
+      "name": "Glass highlight",
+      "token": "--teal-glass-highlight"
+    },
+    {
+      "name": "Dialog scrim",
+      "token": "--teal-scrim"
     },
     {
       "name": "Voxel bevel",

@@ -9,8 +9,30 @@ export const typeTokens = [
   { token: '--teal-font-body', label: 'Manrope', className: 'font-teal-body' },
 ]
 
+export const depthLevels = [
+  { name: 'Depth 1', token: '--teal-depth-1', className: 'bg-[var(--teal-surface-card)] [box-shadow:var(--teal-depth-1)]', use: 'Content that rests on the page: cards, tables, alerts. No border.' },
+  { name: 'Depth 2', token: '--teal-depth-2', className: 'bg-[var(--teal-surface-card)] [box-shadow:var(--teal-depth-2)]', use: 'Controls you press, tab thumbs, and bars docked to an edge.' },
+  { name: 'Depth 3', token: '--teal-depth-3', className: 'bg-[var(--teal-surface-card)] [box-shadow:var(--teal-depth-3)]', use: 'Layers that float: menus, select lists, floating rails, toasts.' },
+  { name: 'Depth 4', token: '--teal-depth-4', className: 'bg-[var(--teal-surface-card)] [box-shadow:var(--teal-depth-4)]', use: 'Dialogs and sheets, over a scrim.' },
+]
+
+export const glassRules = [
+  'Use glass only for a layer that floats over something: app bars, navigation, toolbars, menus, dialogs, sheets, toasts, tooltips, and panels over art.',
+  'Keep content solid: cards on a page, tables, forms, and charts.',
+  'Do not put glass on glass. Teal makes a glass layer inside another, or a popup over an open dialog, solid.',
+  'Put status on glass in a Badge or beside an icon tile. Both have an opaque base. Ordinary text meets WCAG AA over any backdrop; bare status colours are only checked over art.',
+  'Show at most four blurred surfaces at once over a moving scene, and never animate the blur.',
+  "Without a GPU, set data-teal-glass='off' on the root element. Reduced transparency, forced colours, and browsers without backdrop-filter get solid surfaces automatically.",
+]
+
 export const shapeNotes = [
-  'Radii scale 10/14/20/28 pixels from nested inputs up to hero surfaces.',
-  'Panels carry the voxel bevel: an inset top highlight over a deep ambient drop.',
-  'Motion runs 160 to 600 milliseconds on one ease curve and respects reduced motion.',
+  'Controls use an 11 pixel radius, cards 18, and dialogs 22. A nested corner is its parent radius less the gap between them.',
+  'Space follows a 4 pixel grid: 20 to 24 pixels inside a card, 16 to 20 between cards, 8 to 12 between related controls.',
+  'Motion runs 160 to 600 milliseconds, moves only transform and opacity, and stops when the reader prefers reduced motion.',
+]
+
+export const typeNotes = [
+  'Headings and large numbers use Plus Jakarta Sans at extra bold with tight tracking. A Stat value is 34 pixels.',
+  'Body, labels, and table headers use Manrope in sentence case. Labels are semibold, never uppercase.',
+  'Text starts at the leading edge. Numbers in a table column end at the trailing edge with tabular digits.',
 ]
