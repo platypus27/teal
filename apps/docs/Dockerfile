@@ -19,7 +19,7 @@ RUN npm run build --workspace @kryv/teal \
     && mv apps/docs/dist/* /opt/docs-dist/"$DOCS_VERSION"/ \
     && printf '%s' "$DOCS_VERSION" > /opt/docs-dist/version.txt
 
-FROM nginx:stable-alpine@sha256:f0727776f9401cbf050049551a438f4a5343b007220b14c9432af54a0bb9a849 AS serve
+FROM nginx:stable-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce AS serve
 # Keep BusyBox and its companion packages at or above the reviewed Alpine
 # revision. The live package index replaces superseded revisions.
 RUN apk add --no-cache --upgrade \
