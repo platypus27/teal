@@ -1,6 +1,7 @@
 import { forwardRef, useState, type ReactNode } from 'react'
 import * as SliderPrimitive from '@radix-ui/react-slider'
 import { cn } from './cn'
+import { trackClasses } from './control-classes'
 import { hasFormContent, isAriaTrue, mergeDescriptionIds, useFormSemantics } from './form-semantics'
 
 export interface SliderProps
@@ -84,7 +85,7 @@ export const Slider = forwardRef<React.ComponentRef<typeof SliderPrimitive.Root>
       {showLabel || showValue ? (
         <div className="teal-u-flex teal-u-items-baseline teal-u-justify-between teal-u-gap-4">
           {showLabel ? (
-            <span id={labelId} className="teal-u-text-sm teal-u-font-medium teal-u-text-on-surface">
+            <span id={labelId} className="teal-u-text-sm teal-u-font-semibold teal-u-text-on-surface">
               {label}
             </span>
           ) : (
@@ -108,12 +109,12 @@ export const Slider = forwardRef<React.ComponentRef<typeof SliderPrimitive.Root>
         {...(value !== undefined ? { value: currentValue } : {})}
         {...(defaultValue !== undefined && value === undefined ? { defaultValue: currentValue } : {})}
         className={cn(
-          'teal-u-relative teal-u-flex teal-u-h-5 teal-u-w-full teal-u-touch-none teal-u-select-none teal-u-items-center',
+          'teal-u-relative teal-u-flex teal-u-h-5 teal-u-w-full teal-u-touch-none teal-u-select-none teal-u-items-center data-[disabled]:teal-u-opacity-55',
           className,
         )}
         {...props}
       >
-        <SliderPrimitive.Track className="teal-u-relative teal-u-h-1.5 teal-u-grow teal-u-overflow-hidden teal-u-rounded-full teal-u-bg-surface-container-highest">
+        <SliderPrimitive.Track className={cn('teal-u-relative teal-u-h-1.5 teal-u-grow teal-u-overflow-hidden teal-u-rounded-full', trackClasses)}>
           <SliderPrimitive.Range className="teal-u-absolute teal-u-h-full teal-u-rounded-full teal-u-bg-primary" />
         </SliderPrimitive.Track>
         {currentValue.map((_, index) => (
@@ -123,7 +124,7 @@ export const Slider = forwardRef<React.ComponentRef<typeof SliderPrimitive.Root>
             aria-labelledby={!isRange && showLabel ? labelId : undefined}
             aria-describedby={mergeDescriptionIds(describedBy, semantics.descriptionId, semantics.errorId)}
             aria-invalid={invalid ?? (semantics.invalid || undefined)}
-            className="teal-focus-ring teal-u-block teal-u-size-5 teal-u-rounded-full teal-u-border teal-u-border-solid teal-u-border-strong teal-u-bg-white teal-u-shadow-sm disabled:teal-u-cursor-not-allowed"
+            className="teal-focus-ring teal-u-block teal-u-size-5 teal-u-rounded-full teal-u-border teal-u-border-solid teal-u-border-strong teal-u-bg-thumb teal-u-shadow-sm disabled:teal-u-cursor-not-allowed"
           />
         ))}
       </SliderPrimitive.Root>

@@ -220,7 +220,7 @@ export const RichTextEditor = forwardRef<HTMLDivElement, RichTextEditorProps>(fu
       <div
         role="toolbar"
         aria-label="Text formatting"
-        className="teal-u-flex teal-u-items-center teal-u-gap-1 teal-u-rounded-xl teal-u-border teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)] teal-u-bg-surface-container-low teal-u-p-1"
+        className="teal-u-flex teal-u-items-center teal-u-gap-1 teal-u-rounded-xl teal-u-border teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)] teal-u-bg-surface-container-lowest teal-u-p-1"
       >
         {actions.map((action) => (
           <button
@@ -231,7 +231,7 @@ export const RichTextEditor = forwardRef<HTMLDivElement, RichTextEditorProps>(fu
             aria-keyshortcuts={action.keyshortcuts}
             onMouseDown={(event) => event.preventDefault()}
             onClick={action.onClick}
-            className="teal-focus-ring teal-u-inline-flex teal-u-size-8 teal-u-items-center teal-u-justify-center teal-u-rounded-lg teal-u-text-on-surface-variant hover:teal-u-bg-surface-container-high hover:teal-u-text-on-surface aria-pressed:teal-u-bg-primary/10 aria-pressed:teal-u-text-primary"
+            className="teal-focus-ring teal-u-inline-flex teal-u-size-8 teal-u-items-center teal-u-justify-center teal-u-rounded-lg teal-u-text-on-surface-variant hover:teal-u-bg-on-surface/[0.06] hover:teal-u-text-on-surface aria-pressed:teal-u-bg-primary/10 aria-pressed:teal-u-text-primary"
           >
             <action.icon aria-hidden="true" className="teal-u-size-[var(--teal-icon-sm)]" />
           </button>

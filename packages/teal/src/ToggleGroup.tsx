@@ -1,6 +1,7 @@
 import { forwardRef, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import * as ToggleGroupPrimitive from '@radix-ui/react-toggle-group'
 import { cn } from './cn'
+import { toggleClasses } from './control-classes'
 
 export interface ToggleGroupOption {
   /** Prevents the option from being selected. */
@@ -112,8 +113,8 @@ const SegmentedToggleGroup = forwardRef<HTMLDivElement, SegmentedToggleGroupProp
     <ToggleGroupPrimitive.Root
       ref={setRefs}
       className={cn(
-        'teal-u-relative teal-u-box-border teal-u-inline-flex teal-u-max-w-full teal-u-items-center teal-u-gap-1 teal-u-overflow-x-auto teal-u-rounded-xl teal-u-border teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)] teal-u-p-[calc(0.25rem-1px)] teal-u-text-on-surface-variant',
-        'teal-u-bg-surface-container-high',
+        'teal-u-relative teal-u-box-border teal-u-inline-flex teal-u-max-w-full teal-u-items-center teal-u-gap-1 teal-u-overflow-x-auto teal-u-rounded-xl teal-u-border teal-u-border-solid teal-u-border-transparent teal-u-p-[3px] teal-u-text-on-surface-variant',
+        'teal-u-bg-surface-container-highest',
         className,
       )}
       {...props}
@@ -123,7 +124,7 @@ const SegmentedToggleGroup = forwardRef<HTMLDivElement, SegmentedToggleGroupProp
       {indicator ? (
         <span
           aria-hidden="true"
-          className="teal-u-absolute teal-u-bottom-1 teal-u-start-0 teal-u-top-1 teal-u-rounded-lg teal-u-bg-surface teal-u-shadow-sm teal-u-transition-[transform,width] teal-u-duration-[var(--teal-motion-standard)] motion-reduce:teal-u-transition-none"
+          className="teal-u-absolute teal-u-inset-y-[3px] teal-u-left-0 teal-u-rounded-lg teal-u-bg-thumb teal-u-shadow-sm teal-u-transition-[transform,width] teal-u-duration-[var(--teal-motion-standard)] motion-reduce:teal-u-transition-none"
           style={{ transform: `translateX(${indicator.left}px)`, width: indicator.width }}
         />
       ) : null}
@@ -133,7 +134,7 @@ const SegmentedToggleGroup = forwardRef<HTMLDivElement, SegmentedToggleGroupProp
           value={option.value}
           disabled={option.disabled}
           className={cn(
-            'teal-focus-ring teal-u-relative teal-u-inline-flex teal-u-items-center teal-u-justify-center teal-u-gap-1.5 teal-u-whitespace-nowrap teal-u-rounded-lg teal-u-px-3 teal-u-font-semibold teal-u-bg-transparent hover:teal-u-text-on-surface disabled:teal-u-pointer-events-none disabled:teal-u-opacity-45 data-[state=on]:teal-u-text-on-surface [&_svg]:teal-u-size-[var(--teal-icon-sm)]',
+            'teal-focus-ring teal-focus-inset teal-u-relative teal-u-inline-flex teal-u-items-center teal-u-justify-center teal-u-gap-1.5 teal-u-whitespace-nowrap teal-u-rounded-lg teal-u-px-3 teal-u-font-semibold teal-u-bg-transparent hover:teal-u-text-on-surface disabled:teal-u-pointer-events-none disabled:teal-u-opacity-45 data-[state=on]:teal-u-text-on-surface [&_svg]:teal-u-size-[var(--teal-icon-sm)]',
             size === 'sm' ? 'teal-u-py-1 teal-u-text-xs' : 'teal-u-py-1.5 teal-u-text-sm',
           )}
         >
@@ -158,11 +159,7 @@ export const ToggleGroupItem = forwardRef<
   return (
     <ToggleGroupPrimitive.Item
       ref={ref}
-      className={cn(
-        'teal-focus-ring teal-u-inline-flex teal-u-items-center teal-u-justify-center teal-u-gap-1.5 teal-u-rounded-xl teal-u-border teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)] teal-u-font-semibold teal-u-text-on-surface-variant hover:teal-u-border-strong hover:teal-u-text-on-surface disabled:teal-u-pointer-events-none disabled:teal-u-opacity-55 data-[state=on]:teal-u-border-primary/30 data-[state=on]:teal-u-bg-primary/10 data-[state=on]:teal-u-text-primary',
-        size === 'sm' ? 'teal-u-h-8 teal-u-px-2.5 teal-u-text-xs' : 'teal-u-h-9 teal-u-px-3 teal-u-text-sm',
-        className,
-      )}
+      className={toggleClasses(size, className)}
       {...props}
     />
   )

@@ -6,7 +6,7 @@ import { expect, test } from '@playwright/test'
 
 const STILL = '*, *::before, *::after { transition: none !important; animation: none !important; }'
 // Hides glyphs but not the surfaces under them, so a screenshot holds backdrops only.
-const BACKDROP_ONLY = '.teal-glass, .teal-glass * { -webkit-text-fill-color: transparent !important; text-decoration: none !important; } .teal-glass svg, .teal-glass span[aria-hidden="true"]:empty { visibility: hidden !important; }'
+const backdropOnly = (scope) => `${scope}, ${scope} * { -webkit-text-fill-color: transparent !important; text-decoration: none !important; } ${scope} svg, ${scope} span[aria-hidden="true"]:empty { visibility: hidden !important; }`
 
 async function openScene(page, query) {
   await page.goto(`/surface-scenes?${query}`)
@@ -148,7 +148,7 @@ function expectNeutral(colour, where) {
 async function expectReadable(page, scope, { where, least = 3, limits = floor }) {
   const inks = await glassInk(page, scope)
   expect(inks.length, `labels on glass, ${where}`).toBeGreaterThanOrEqual(least)
-  const style = await page.addStyleTag({ content: BACKDROP_ONLY })
+  const style = await page.addStyleTag({ content: backdropOnly(scope) })
   const failures = (await worstContrast(page, inks)).filter(({ kind, contrast }) => contrast < limits[kind])
   await style.evaluate((node) => node.remove())
   expect(failures, `contrast below AA, ${where}`).toEqual([])
@@ -452,3 +452,19 @@ test('the page wash is opt-in and ships in the package styles', async ({ page })
   await openScene(page, 'scene=dashboard&wash=1')
   expect(await paint()).toContain('radial-gradient')
 })
+
+for (const theme of ['light', 'dark']) {
+  test(`form controls stay readable and inside their card, ${theme}`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' })
+    for (const layer of ['form-fields', 'form-choices', 'form-long', 'form-states', 'transfer-list']) {
+      await page.setViewportSize({ width: 390, height: 980 })
+      await openScene(page, `scene=layer&layer=${layer}`)
+      const outside = await page.locator('#layer').evaluate((scene) => {
+        const edge = scene.firstElementChild.getBoundingClientRect().right
+        return Array.from(scene.querySelectorAll('*')).filter((element) => element.getBoundingClientRect().right > edge).map((element) => element.outerHTML.slice(0, 120))
+      })
+      expect(outside, layer).toEqual([])
+      await expectReadable(page, '#layer', { where: layer })
+    }
+  })
+}

@@ -1,5 +1,6 @@
 import { forwardRef, useId, type HTMLAttributes } from 'react'
 import { cn } from './cn'
+import { trackClasses } from './control-classes'
 
 const strengthLabels = ['Very weak', 'Weak', 'Fair', 'Strong', 'Very strong'] as const
 
@@ -61,7 +62,7 @@ export const PasswordStrengthMeter = forwardRef<HTMLDivElement, PasswordStrength
           aria-valuemax={4}
           aria-valuenow={clamped}
           aria-valuetext={strengthText}
-          className="teal-u-h-2 teal-u-overflow-hidden teal-u-rounded-full teal-u-bg-surface-container-high"
+          className={cn('teal-u-h-2 teal-u-overflow-hidden teal-u-rounded-full', trackClasses)}
         >
           <div
             className={cn(

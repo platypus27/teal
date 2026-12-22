@@ -54,8 +54,8 @@ export const TagsInput = forwardRef<HTMLDivElement, TagsInputProps>(function Tag
       onClick={() => inputRef.current?.focus()}
       className={cn(
         fieldVariants(),
-        'teal-u-flex teal-u-h-auto teal-u-min-h-10 teal-u-cursor-text teal-u-flex-wrap teal-u-items-center teal-u-gap-1.5 teal-u-py-1.5',
-        disabled && 'teal-u-cursor-not-allowed teal-u-bg-surface-container-high teal-u-opacity-55',
+        'teal-u-flex teal-u-h-auto teal-u-min-h-10 teal-u-cursor-text teal-u-flex-wrap teal-u-items-center teal-u-gap-1.5 teal-u-py-1.5 has-[input:focus-visible]:teal-u-border-primary has-[input:focus-visible]:teal-u-shadow-ring',
+        disabled && 'teal-u-cursor-not-allowed teal-u-bg-surface-container-high teal-u-opacity-55 [&>*]:teal-u-opacity-100',
         className,
       )}
       {...props}

@@ -44,8 +44,7 @@ export const FormErrorSummary = forwardRef<HTMLDivElement, FormErrorSummaryProps
       role="alert"
       tabIndex={-1}
       className={cn(
-        'teal-raised-surface teal-u-flex teal-u-items-start teal-u-gap-3 teal-u-border teal-u-p-4 teal-u-text-sm teal-u-shadow-none',
-        'teal-u-border-[color:color-mix(in_srgb,var(--teal-color-error)_40%,var(--teal-color-surface))] teal-u-bg-[color:color-mix(in_srgb,var(--teal-color-error)_12%,var(--teal-color-surface))] teal-u-text-on-surface',
+        'teal-tint teal-tint-danger teal-focus-ring teal-u-flex teal-u-items-start teal-u-gap-3 teal-u-rounded-2xl teal-u-border teal-u-border-solid teal-u-border-error/40 teal-u-p-4 teal-u-text-sm teal-u-text-on-surface',
         className,
       )}
       {...props}

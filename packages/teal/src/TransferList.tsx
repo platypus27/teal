@@ -1,6 +1,7 @@
 import { forwardRef, useEffect, useRef, useState, type HTMLAttributes, type KeyboardEvent } from 'react'
 import { useControllableState } from './use-controllable-state'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { IconButton } from './Button'
 import { cn } from './cn'
 
 export interface TransferListOption {
@@ -158,13 +159,13 @@ export const TransferList = forwardRef<HTMLDivElement, TransferListProps>(functi
     const list = optionsFor(side)
     const tabStop = tabStopFor(side)
     return (
-      <div className="teal-u-grid teal-u-min-w-0 teal-u-flex-1 teal-u-gap-1.5">
+      <div className="teal-u-flex teal-u-min-w-0 teal-u-flex-1 teal-u-flex-col teal-u-gap-1.5">
         <span className="teal-u-text-sm teal-u-font-semibold teal-u-text-on-surface">{listLabel}</span>
         <ul
           role="listbox"
           aria-label={listLabel}
           aria-multiselectable="true"
-          className="teal-u-grid teal-u-max-h-60 teal-u-min-h-24 teal-u-content-start teal-u-gap-0.5 teal-u-overflow-y-auto teal-u-rounded-xl teal-u-border teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)] teal-u-bg-surface teal-u-p-1"
+          className="teal-u-grid teal-u-max-h-60 teal-u-min-h-24 teal-u-flex-1 teal-u-grid-cols-1 teal-u-content-start teal-u-gap-0.5 teal-u-overflow-y-auto teal-u-rounded-xl teal-u-border teal-u-border-solid teal-u-border-strong teal-u-bg-field teal-u-p-1"
         >
           {list.length === 0 ? (
             <li
@@ -190,7 +191,7 @@ export const TransferList = forwardRef<HTMLDivElement, TransferListProps>(functi
                   aria-disabled={option.disabled || undefined}
                   tabIndex={option.value === tabStop ? 0 : -1}
                   className={cn(
-                    'teal-focus-ring teal-u-flex teal-u-min-h-9 teal-u-cursor-default teal-u-select-none teal-u-items-center teal-u-rounded-lg teal-u-px-3 teal-u-py-2 teal-u-text-sm teal-u-text-on-surface hover:teal-u-bg-surface-container-high aria-[disabled=true]:teal-u-pointer-events-none aria-[disabled=true]:teal-u-opacity-45',
+                    'teal-focus-ring teal-focus-inset teal-u-flex teal-u-min-h-9 teal-u-cursor-default teal-u-select-none teal-u-items-center teal-u-rounded-lg teal-u-px-3 teal-u-py-2 teal-u-text-sm teal-u-text-on-surface hover:teal-u-bg-on-surface/[0.06] aria-[disabled=true]:teal-u-pointer-events-none aria-[disabled=true]:teal-u-opacity-45',
                     isSelected && 'teal-u-bg-primary/10 teal-u-font-semibold teal-u-text-primary hover:teal-u-bg-primary/10',
                   )}
                   onClick={() => {
@@ -211,27 +212,25 @@ export const TransferList = forwardRef<HTMLDivElement, TransferListProps>(functi
   }
 
   return (
-    <div ref={ref} role="group" aria-label={ariaLabel} className={cn('teal-u-flex teal-u-items-center teal-u-gap-3', className)} {...props}>
+    <div ref={ref} role="group" aria-label={ariaLabel} className={cn('teal-u-flex teal-u-flex-col teal-u-gap-3 sm:teal-u-flex-row', className)} {...props}>
       {renderList('source', sourceLabel)}
-      <div className="teal-u-grid teal-u-shrink-0 teal-u-gap-2">
-        <button
-          type="button"
-          aria-label={`Move selected to ${targetLabel}`}
+      <div className="teal-u-flex teal-u-shrink-0 teal-u-justify-center teal-u-gap-2 sm:teal-u-flex-col">
+        <IconButton
+          variant="secondary"
+          label={`Move selected to ${targetLabel}`}
           disabled={selected.source.length === 0}
           onClick={() => move('source')}
-          className="teal-focus-ring teal-u-inline-flex teal-u-size-9 teal-u-items-center teal-u-justify-center teal-u-rounded-full teal-u-border teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)] teal-u-bg-surface teal-u-text-on-surface hover:teal-u-bg-surface-container-high disabled:teal-u-cursor-not-allowed disabled:teal-u-opacity-45"
         >
-          <ChevronRight aria-hidden="true" className="teal-u-size-[var(--teal-icon-sm)]" />
-        </button>
-        <button
-          type="button"
-          aria-label={`Move selected to ${sourceLabel}`}
+          <ChevronRight aria-hidden="true" className="max-sm:teal-u-rotate-90" />
+        </IconButton>
+        <IconButton
+          variant="secondary"
+          label={`Move selected to ${sourceLabel}`}
           disabled={selected.target.length === 0}
           onClick={() => move('target')}
-          className="teal-focus-ring teal-u-inline-flex teal-u-size-9 teal-u-items-center teal-u-justify-center teal-u-rounded-full teal-u-border teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)] teal-u-bg-surface teal-u-text-on-surface hover:teal-u-bg-surface-container-high disabled:teal-u-cursor-not-allowed disabled:teal-u-opacity-45"
         >
-          <ChevronLeft aria-hidden="true" className="teal-u-size-[var(--teal-icon-sm)]" />
-        </button>
+          <ChevronLeft aria-hidden="true" className="max-sm:teal-u-rotate-90" />
+        </IconButton>
       </div>
       {renderList('target', targetLabel)}
     </div>
