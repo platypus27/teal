@@ -313,7 +313,7 @@ for (const theme of ['light', 'dark']) {
         await open(page)
         const glass = page.locator('.teal-glass:not(.teal-glass .teal-glass):visible')
         // The scene has no field on clear glass, so add one with the classes of Input.
-        if (scene === 'scene=art') await glass.filter({ has: page.locator('h1') }).evaluate((panel) => panel.insertAdjacentHTML('beforeend', '<input class="teal-u-border teal-u-border-solid teal-u-border-strong" style="position:absolute;left:24px;bottom:4px;width:120px;height:12px">'))
+        if (scene === 'scene=art') await glass.filter({ has: page.locator('h1') }).evaluate((panel) => panel.insertAdjacentHTML('beforeend', '<input class="teal-u-border teal-u-border-solid teal-u-border-strong" style="display:block;width:120px;height:12px">'))
         const outlines = await glass.locator('.teal-u-border-strong:enabled:not([aria-invalid="true"])').evaluateAll((controls) => {
           const canvas = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
           return controls.map((control) => {
@@ -441,10 +441,10 @@ test('by day a dialog is as white as a menu, although it sits on the scrim', asy
   }
 })
 
-test('by day a layer stands out from a pale or white page', async ({ page }) => {
+test('by day a layer stands out from a pale or white page', async ({ page, browserName }) => {
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' })
   for (const layer of ['menu', 'popover', 'floating-panel', 'dialog']) {
-    await openScene(page, `scene=layer&layer=${layer}`)
+    await openGlassScene(page, `scene=layer&layer=${layer}`, browserName)
     await (floating[layer] ?? opened)(page)
     const box = await page.locator('.teal-glass-thick').last().boundingBox()
     for (const paint of ['rgb(237 244 245)', '#fff']) {
