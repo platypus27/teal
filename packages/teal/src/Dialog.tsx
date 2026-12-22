@@ -98,17 +98,17 @@ export const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
           {...(isDrawer ? { style: { width } } : {})}
           className={cn(
             isCenter &&
-              'teal-dialog-content teal-glass teal-glass-modal teal-u-fixed teal-u-start-1/2 teal-u-top-1/2 teal-u-z-[var(--teal-z-dialog)] teal-u-max-h-[calc(100vh-2rem)] teal-u-w-[calc(100%-2rem)] -teal-u-translate-x-1/2 -teal-u-translate-y-1/2 teal-u-overflow-y-auto teal-u-p-6 teal-u-text-on-surface teal-u-outline-none',
+              'teal-dialog-content teal-glass teal-glass-thick teal-glass-modal teal-u-fixed teal-u-start-1/2 teal-u-top-1/2 teal-u-z-[var(--teal-z-dialog)] teal-u-max-h-[calc(100vh-2rem)] teal-u-w-[calc(100%-2rem)] -teal-u-translate-x-1/2 -teal-u-translate-y-1/2 teal-u-overflow-y-auto teal-u-p-6 teal-u-text-on-surface teal-u-outline-none',
             isCenter && size === 'sm' && 'teal-u-max-w-sm',
             isCenter && size === 'md' && 'teal-u-max-w-lg',
             isCenter && size === 'lg' && 'teal-u-max-w-2xl',
             isFullscreen &&
               'teal-dialog-content teal-u-fixed teal-u-inset-0 teal-u-z-[var(--teal-z-dialog)] teal-u-flex teal-u-h-dvh teal-u-w-full teal-u-flex-col teal-u-bg-background teal-u-text-on-surface teal-u-outline-none',
             isDrawer &&
-              'teal-drawer-content teal-glass teal-glass-modal teal-u-fixed teal-u-inset-y-3 teal-u-z-[var(--teal-z-dialog)] teal-u-flex teal-u-flex-col teal-u-text-on-surface teal-u-outline-none',
+              'teal-drawer-content teal-glass teal-glass-thick teal-glass-modal teal-u-fixed teal-u-inset-y-3 teal-u-z-[var(--teal-z-dialog)] teal-u-flex teal-u-flex-col teal-u-text-on-surface teal-u-outline-none',
             isDrawer && (placement === 'right' ? 'teal-u-end-3' : 'teal-u-start-3'),
             isBottom &&
-              'teal-bottom-sheet-content teal-glass teal-glass-modal teal-u-fixed teal-u-bottom-0 teal-u-start-1/2 teal-u-z-[var(--teal-z-dialog)] teal-u-flex teal-u-w-full teal-u-max-w-xl -teal-u-translate-x-1/2 teal-u-flex-col teal-u-rounded-b-none teal-u-border-b-0 teal-u-text-on-surface teal-u-outline-none',
+              'teal-bottom-sheet-content teal-glass teal-glass-thick teal-glass-modal teal-u-fixed teal-u-bottom-0 teal-u-start-1/2 teal-u-z-[var(--teal-z-dialog)] teal-u-flex teal-u-w-full teal-u-max-w-xl -teal-u-translate-x-1/2 teal-u-flex-col teal-u-rounded-b-none teal-u-border-b-0 teal-u-text-on-surface teal-u-outline-none',
             isBottom && snapClasses[snap],
             className,
           )}

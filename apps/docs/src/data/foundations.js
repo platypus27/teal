@@ -20,7 +20,9 @@ export const glassRules = [
   'Use glass only for a layer that floats over something: app bars, navigation, toolbars, menus, dialogs, sheets, toasts, tooltips, and panels over art.',
   'Keep content solid: cards on a page, tables, forms, and charts.',
   'Do not put glass on glass. Teal makes a glass layer inside another, or a popup over an open dialog, solid.',
-  'Put status on glass in a Badge or beside an icon tile. Both have an opaque base. Ordinary text meets WCAG AA over any backdrop; bare status colours are only checked over art.',
+  'Use two strengths only. Clear is the default, for panels, bars, rails and toasts. Add teal-glass-thick for menus and dialogs, which hold dense text.',
+  'Get legibility from the ink, not from more tint. Inside glass, muted text and clear-glass outlines switch to a stronger tone by themselves.',
+  'Do not put bare status colours on glass. Use a Badge, which has a solid base, or ink text beside a coloured icon. Write links in ink with an underline.',
   'Show at most four blurred surfaces at once over a moving scene, and never animate the blur.',
   "Without a GPU, set data-teal-glass='off' on the root element. Reduced transparency, forced colours, and browsers without backdrop-filter get solid surfaces automatically.",
 ]

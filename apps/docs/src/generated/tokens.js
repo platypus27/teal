@@ -228,6 +228,22 @@ export default {
       "token": "--teal-glass-tint"
     },
     {
+      "name": "Glass tint over content",
+      "token": "--teal-glass-tint-content"
+    },
+    {
+      "name": "Glass strength, clear",
+      "token": "--teal-glass-clear"
+    },
+    {
+      "name": "Glass strength, thick",
+      "token": "--teal-glass-thick"
+    },
+    {
+      "name": "Glass muted ink",
+      "token": "--teal-glass-muted"
+    },
+    {
       "name": "Glass solid fallback",
       "token": "--teal-glass-solid"
     },
@@ -242,6 +258,10 @@ export default {
     {
       "name": "Glass brightness",
       "token": "--teal-glass-brightness"
+    },
+    {
+      "name": "Glass brightness over content",
+      "token": "--teal-glass-brightness-content"
     },
     {
       "name": "Glass edge",

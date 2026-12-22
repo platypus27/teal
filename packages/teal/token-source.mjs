@@ -156,26 +156,43 @@ export const sharedTokens = {
   '--teal-shadow-raised': 'var(--teal-depth-1)',
   '--teal-shadow-card': 'var(--teal-shadow-raised)',
   '--teal-shadow-overlay': 'var(--teal-depth-3)',
-  /* Glass (ADR-0015): one material for layers that float. Alpha and brightness
-     are measured, not chosen: apps/docs/tests/glass.spec.js fails if text on
-     glass drops under WCAG AA. Brightness pushes the backdrop away from the
-     text colour, which buys contrast without hiding what is behind. */
+  /* Glass (ADR-0015): one material in two strengths. Clear is for panels, bars,
+     rails and toasts; thick is for menus and dialogs, which hold dense text.
+     The numbers are measured, not chosen: apps/docs/tests/surfaces.spec.js
+     fails if text on glass drops under WCAG AA, if light glass turns yellow
+     over sand, or if glass stops showing what is behind it. */
   '--teal-glass-solid': {
     light: 'var(--teal-surface-card)',
     dark: 'var(--teal-color-surface-container)',
   },
+  /* By day the tint is a cool mist. With the low saturation below, it keeps
+     light glass from turning yellow over sand or wood. */
   '--teal-glass-tint': {
-    light: 'color-mix(in srgb, var(--teal-color-surface) 88%, transparent)',
-    dark: 'color-mix(in srgb, var(--teal-glass-solid) 78%, transparent)',
+    light: 'color-mix(in srgb, var(--teal-color-secondary) 8%, var(--teal-color-secondary-container))',
+    dark: 'var(--teal-glass-solid)',
   },
-  '--teal-glass-blur': '18px',
-  /* Light glass adds no saturation: over sand or wood it would turn cream. */
-  '--teal-glass-saturation': { light: '1', dark: '1.3' },
-  '--teal-glass-brightness': { light: '1.3', dark: '0.6' },
-  '--teal-glass-edge': { light: 'rgb(255 255 255 / 0.6)', dark: 'rgb(255 255 255 / 0.08)' },
-  '--teal-glass-highlight': { light: 'rgb(255 255 255 / 0.9)', dark: 'rgb(255 255 255 / 0.14)' },
-  '--teal-glass-sheen': { light: 'rgb(255 255 255 / 0.4)', dark: 'rgb(255 255 255 / 0.04)' },
-  '--teal-scrim': { light: 'rgb(12 28 24 / 0.32)', dark: 'rgb(0 0 0 / 0.56)' },
+  /* Bars and thick layers sit over pale content, where the full mist would
+     look blue and extra brightness would bleach the content away. */
+  '--teal-glass-tint-content': {
+    light: 'color-mix(in srgb, var(--teal-color-secondary-container) 50%, var(--teal-color-surface))',
+    dark: 'var(--teal-glass-solid)',
+  },
+  '--teal-glass-clear': { light: '62%', dark: '60%' },
+  '--teal-glass-thick': { light: '70%', dark: '66%' },
+  /* Muted text on glass is close to full ink, so the tint can stay clear. */
+  '--teal-glass-muted': {
+    light: 'color-mix(in srgb, var(--teal-color-on-surface) 78%, var(--teal-color-outline))',
+    dark: 'color-mix(in srgb, var(--teal-color-on-surface) 86%, var(--teal-color-outline))',
+  },
+  '--teal-glass-blur': '12px',
+  '--teal-glass-saturation': { light: '0.35', dark: '1.3' },
+  /* Moves the backdrop away from the ink, so more of it can show. */
+  '--teal-glass-brightness': { light: '1.5', dark: '0.76' },
+  '--teal-glass-brightness-content': { light: '1.05', dark: '0.76' },
+  '--teal-glass-edge': { light: 'rgb(255 255 255 / 0.7)', dark: 'rgb(255 255 255 / 0.12)' },
+  '--teal-glass-highlight': { light: 'rgb(255 255 255 / 0.95)', dark: 'rgb(255 255 255 / 0.28)' },
+  '--teal-glass-sheen': { light: 'rgb(255 255 255 / 0.3)', dark: 'rgb(255 255 255 / 0.05)' },
+  '--teal-scrim': { light: 'rgb(12 28 24 / 0.32)', dark: 'rgb(0 0 0 / 0.44)' },
   /* Voxel bevel: inset top highlight plus a deep ambient drop. Theme-aware
      (light value in :root, dark value in html.dark). */
   '--teal-shadow-voxel': {
@@ -237,10 +254,15 @@ export const documentationVisualTokens = [
   { name: 'Card surface', token: '--teal-surface-card' },
   { name: 'Field surface', token: '--teal-surface-field' },
   { name: 'Glass tint', token: '--teal-glass-tint' },
+  { name: 'Glass tint over content', token: '--teal-glass-tint-content' },
+  { name: 'Glass strength, clear', token: '--teal-glass-clear' },
+  { name: 'Glass strength, thick', token: '--teal-glass-thick' },
+  { name: 'Glass muted ink', token: '--teal-glass-muted' },
   { name: 'Glass solid fallback', token: '--teal-glass-solid' },
   { name: 'Glass blur', token: '--teal-glass-blur' },
   { name: 'Glass saturation', token: '--teal-glass-saturation' },
   { name: 'Glass brightness', token: '--teal-glass-brightness' },
+  { name: 'Glass brightness over content', token: '--teal-glass-brightness-content' },
   { name: 'Glass edge', token: '--teal-glass-edge' },
   { name: 'Glass highlight', token: '--teal-glass-highlight' },
   { name: 'Dialog scrim', token: '--teal-scrim' },

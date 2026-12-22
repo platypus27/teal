@@ -98,7 +98,7 @@ export const Toaster = forwardRef<ElementRef<typeof ToastPrimitive.Viewport>>(fu
                   <button
                     type="button"
                     onClick={item.action.onClick}
-                    className="teal-focus-ring teal-u-mt-2 teal-u-rounded teal-u-text-xs teal-u-font-bold teal-u-text-primary hover:teal-u-underline"
+                    className="teal-focus-ring teal-u-mt-2 teal-u-rounded teal-u-text-xs teal-u-font-bold teal-u-text-on-surface teal-u-underline"
                   >
                     {item.action.label}
                   </button>

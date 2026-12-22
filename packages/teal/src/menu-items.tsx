@@ -41,12 +41,14 @@ export function MenuItems({ items, Item, Separator }: { items: MenuItem[] } & Me
         className={cn(
           'teal-focus-ring teal-focus-inset teal-u-flex teal-u-min-h-9 teal-u-cursor-default teal-u-select-none teal-u-items-center teal-u-gap-2.5 teal-u-rounded-xl teal-u-px-3 teal-u-py-2 teal-u-text-sm data-[disabled]:teal-u-pointer-events-none data-[disabled]:teal-u-opacity-45 data-[highlighted]:teal-u-bg-primary/10',
           item.variant === 'danger'
-            ? 'teal-u-text-error data-[highlighted]:teal-u-bg-error/10'
-            : 'teal-u-text-on-surface',
+            ? 'data-[highlighted]:teal-u-bg-error/10'
+            : undefined,
+          // Ink reads better than red on glass, so an icon carries the colour.
+          item.variant === 'danger' && !item.icon ? 'teal-u-text-error' : 'teal-u-text-on-surface',
         )}
       >
         {item.icon ? (
-          <span className="teal-u-shrink-0 [&_svg]:teal-u-size-[var(--teal-icon-sm)]">{item.icon}</span>
+          <span className={cn('teal-u-shrink-0 [&_svg]:teal-u-size-[var(--teal-icon-sm)]', item.variant === 'danger' && 'teal-u-text-error')}>{item.icon}</span>
         ) : null}
         {item.label}
       </Item>

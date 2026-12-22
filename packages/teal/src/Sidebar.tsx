@@ -210,8 +210,8 @@ const SidebarItemImpl = forwardRef<HTMLElement, SidebarItemProps>(function Sideb
 
   const rowColorClass = active
     ? rail
-      ? 'teal-u-font-semibold teal-u-text-primary'
-      : 'teal-u-bg-primary/15 teal-u-ring-1 teal-u-ring-inset teal-u-ring-primary/20 teal-u-font-semibold teal-u-text-primary'
+      ? 'teal-u-font-semibold teal-u-text-on-surface'
+      : 'teal-u-bg-primary-container teal-u-ring-1 teal-u-ring-inset teal-u-ring-primary/20 teal-u-font-semibold teal-u-text-primary'
     : rail
       ? 'teal-u-text-on-surface-variant hover:teal-u-text-on-surface'
       : 'teal-u-text-on-surface-variant hover:teal-u-bg-on-surface/[0.06] hover:teal-u-text-on-surface'
@@ -248,7 +248,7 @@ const SidebarItemImpl = forwardRef<HTMLElement, SidebarItemProps>(function Sideb
             <span
               className={cn(
                 'teal-u-flex teal-u-size-11 teal-u-items-center teal-u-justify-center teal-u-rounded-full teal-u-transition-colors teal-u-duration-[var(--teal-motion-fast)] motion-reduce:teal-u-transition-none',
-                active ? 'teal-u-bg-primary/10' : 'group-hover/item:teal-u-bg-surface-container-high',
+                active ? 'teal-u-bg-primary-container teal-u-text-primary' : 'group-hover/item:teal-u-bg-surface-container-high',
               )}
             >
               {icon}

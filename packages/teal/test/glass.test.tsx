@@ -6,9 +6,9 @@ import { Button } from '../src/Button'
 import { Card } from '../src/Card'
 import { Dialog } from '../src/Dialog'
 import { Menu } from '../src/Menu'
-import { NavRail } from '../src/NavRail'
+import { NavRail, NavRailItem } from '../src/NavRail'
 import { Select } from '../src/Select'
-import { Sidebar } from '../src/Sidebar'
+import { Sidebar, SidebarItem } from '../src/Sidebar'
 import { Table } from '../src/Table'
 import { toast, Toaster } from '../src/Toast'
 import { TopBar } from '../src/TopBar'
@@ -93,5 +93,63 @@ describe('Table column alignment', () => {
     expect(screen.getByRole('columnheader', { name: 'Service' }).closest('thead')).toHaveClass('teal-table-head')
     expect(screen.getByRole('columnheader', { name: 'Uptime' })).toHaveClass('teal-u-text-end')
     expect(screen.getByRole('cell', { name: '99.98%' })).toHaveClass('teal-u-text-end', 'teal-u-tabular-nums')
+  })
+})
+
+describe('glass has two strengths', () => {
+  it('is clear on bars, rails, panels and toasts', async () => {
+    render(
+      <>
+        <TopBar data-testid="top-bar" />
+        <Sidebar aria-label="Workspace" />
+        <NavRail aria-label="Primary" />
+        <Card variant="glass" data-testid="panel" />
+        <Toaster />
+      </>,
+    )
+    void toast({ title: 'Copied', duration: Infinity })
+    const layers = [
+      screen.getByTestId('top-bar'),
+      screen.getByRole('navigation', { name: 'Workspace' }),
+      screen.getByRole('navigation', { name: 'Primary' }),
+      screen.getByTestId('panel'),
+      (await screen.findByText('Copied')).closest('.teal-toast-root'),
+    ]
+    for (const layer of layers) {
+      expect(layer).toHaveClass('teal-glass')
+      expect(layer).not.toHaveClass('teal-glass-thick')
+    }
+  })
+
+  it('is thick on menus, select lists and dialogs, which hold dense text', async () => {
+    const user = userEvent.setup()
+    const { unmount } = render(<Menu label="Actions" trigger={<Button>Open</Button>} items={[{ id: 'edit', label: 'Edit', onSelect: () => {} }]} />)
+    await user.click(screen.getByRole('button', { name: 'Open' }))
+    expect(screen.getByRole('menu')).toHaveClass('teal-glass-thick')
+    unmount()
+    const select = render(<Select open aria-label="Service" options={[{ value: 'a', label: 'Gateway' }]} />)
+    expect(screen.getByRole('listbox')).toHaveClass('teal-glass-thick')
+    select.unmount()
+    render(<Dialog open title="Delete rule?">Body</Dialog>)
+    expect(screen.getByRole('dialog')).toHaveClass('teal-glass-thick')
+  })
+
+  it('puts the active item of glass navigation on its own solid base', () => {
+    render(
+      <>
+        <NavRail aria-label="Primary"><NavRailItem active href="#a" icon={<i />} label="Home" /></NavRail>
+        <Sidebar aria-label="Workspace"><SidebarItem active href="#b">Services</SidebarItem></Sidebar>
+      </>,
+    )
+    expect(screen.getByRole('link', { name: 'Home' })).toHaveClass('teal-u-bg-primary-container')
+    expect(screen.getByRole('link', { name: 'Services' })).toHaveClass('teal-u-bg-primary-container')
+  })
+
+  it('writes a danger item in ink beside its red icon', async () => {
+    const user = userEvent.setup()
+    render(<Menu label="Actions" trigger={<Button>Open</Button>} items={[{ id: 'delete', label: 'Delete', icon: <i data-testid="icon" />, variant: 'danger', onSelect: () => {} }]} />)
+    await user.click(screen.getByRole('button', { name: 'Open' }))
+    expect(screen.getByRole('menuitem', { name: 'Delete' })).toHaveClass('teal-u-text-on-surface')
+    expect(screen.getByTestId('icon').parentElement).toHaveClass('teal-u-text-error')
   })
 })

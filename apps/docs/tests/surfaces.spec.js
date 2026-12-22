@@ -6,7 +6,7 @@ import { expect, test } from '@playwright/test'
 
 const STILL = '*, *::before, *::after { transition: none !important; animation: none !important; }'
 // Hides glyphs but not the surfaces under them, so a screenshot holds backdrops only.
-const BACKDROP_ONLY = '.teal-glass * { -webkit-text-fill-color: transparent !important; } .teal-glass svg, .teal-glass span[aria-hidden="true"]:empty { visibility: hidden !important; }'
+const BACKDROP_ONLY = '.teal-glass, .teal-glass * { -webkit-text-fill-color: transparent !important; } .teal-glass svg, .teal-glass span[aria-hidden="true"]:empty { visibility: hidden !important; }'
 
 async function openScene(page, query) {
   await page.goto(`/surface-scenes?${query}`)
@@ -29,6 +29,7 @@ async function openGlassScene(page, query, browserName) {
   const painted = await paintsBackdropFilter(page)
   if (browserName === 'chromium') expect(painted, 'Chromium must measure real glass').toBe(true)
   if (!painted) await page.evaluate(() => document.documentElement.setAttribute('data-teal-glass', 'off'))
+  return painted
 }
 
 /** Every visible label and icon on glass, with its colour, role and box. */
@@ -42,8 +43,10 @@ function glassInk(page, scope) {
       return Array.from(canvas.getImageData(0, 0, 1, 1).data.slice(0, 3))
     }
     const root = getComputedStyle(document.documentElement)
-    const status = ['error', 'warning', 'tertiary'].map((name) => rgb(root.getPropertyValue(`--teal-color-${name}`)).join())
-    return Array.from(document.querySelectorAll(`${scope} *`)).flatMap((element) => {
+    const token = (name) => rgb(root.getPropertyValue(`--teal-color-${name}`)).join()
+    const status = ['error', 'warning', 'tertiary'].map(token)
+    const ink = token('on-surface')
+    return Array.from(document.querySelectorAll(`${scope}, ${scope} *`)).flatMap((element) => {
       const icon = element.tagName === 'svg'
       const text = Array.from(element.childNodes).some((node) => node.nodeType === Node.TEXT_NODE && node.data.trim())
       if ((!icon && !text) || element.closest(':disabled, [aria-disabled="true"], [data-disabled]')) return []
@@ -56,8 +59,9 @@ function glassInk(page, scope) {
       const height = Math.min(innerHeight, Math.floor(box.bottom)) - top
       if (width < 2 || height < 2 || getComputedStyle(element).visibility === 'hidden') return []
       const colour = rgb(getComputedStyle(element).color)
-      const kind = icon ? 'icon' : status.includes(colour.join()) ? 'status' : 'text'
-      return [{ label: element.textContent.trim() || element.getAttribute('class'), kind, colour, left, top, width, height }]
+      const own = element.closest('.teal-tint, button:not([role="menuitem"])')
+      const kind = icon ? 'icon' : status.includes(colour.join()) ? 'status' : colour.join() === ink ? 'ink' : 'text'
+      return [{ label: element.textContent.trim() || element.getAttribute('class'), kind, bare: !own, colour, left, top, width, height }]
     })
   }, scope)
 }
@@ -89,13 +93,34 @@ async function worstContrast(page, inks) {
   }, { inks, shot })
 }
 
-const floor = { text: 4.5, status: 4.5, icon: 3 }
+const floor = { ink: 4.5, text: 4.5, status: 4.5, icon: 3 }
 
-async function expectReadable(page, scope, { where, kinds = ['text', 'status', 'icon'] }) {
-  const inks = (await glassInk(page, scope)).filter(({ kind }) => kinds.includes(kind))
+/** Mean painted colour of the first glass panel, read in its empty bottom padding. */
+async function panelColour(page) {
+  const box = await page.locator('.teal-glass:visible').filter({ has: page.locator('h1') }).boundingBox()
+  const shot = (await page.screenshot({ scale: 'css', clip: { x: box.x + 24, y: box.y + box.height - 16, width: box.width - 48, height: 10 } })).toString('base64')
+  return page.evaluate(async (shot) => {
+    const image = new Image()
+    image.src = `data:image/png;base64,${shot}`
+    await image.decode()
+    const context = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d')
+    context.drawImage(image, 0, 0, 1, 1)
+    return Array.from(context.getImageData(0, 0, 1, 1).data.slice(0, 3))
+  }, shot)
+}
+
+/** CIELAB b* (D65): above zero leans yellow, below zero leans blue. */
+function labB([r, g, b]) {
+  const [R, G, B] = [r, g, b].map((channel) => (channel / 255 <= 0.04045 ? channel / 255 / 12.92 : ((channel / 255 + 0.055) / 1.055) ** 2.4))
+  const f = (t) => (t > 216 / 24389 ? Math.cbrt(t) : ((24389 / 27) * t + 16) / 116)
+  return 200 * (f(0.2126729 * R + 0.7151522 * G + 0.072175 * B) - f((0.0193339 * R + 0.119192 * G + 0.9503041 * B) / 1.08883))
+}
+
+async function expectReadable(page, scope, { where, limits = floor }) {
+  const inks = await glassInk(page, scope)
   expect(inks.length, `labels on glass, ${where}`).toBeGreaterThan(2)
   const style = await page.addStyleTag({ content: BACKDROP_ONLY })
-  const failures = (await worstContrast(page, inks)).filter(({ kind, contrast }) => contrast < floor[kind])
+  const failures = (await worstContrast(page, inks)).filter(({ kind, contrast }) => contrast < limits[kind])
   await style.evaluate((node) => node.remove())
   expect(failures, `contrast below AA, ${where}`).toEqual([])
 }
@@ -124,14 +149,40 @@ for (const theme of ['light', 'dark']) {
 
     test('text is readable over voxel art and over pure black and white', async ({ page, browserName }) => {
       await openGlassScene(page, 'scene=art', browserName)
+      const rail = page.getByRole('link', { name: 'Photos' })
+      if (await rail.isVisible()) {
+        await rail.focus()
+        await expect(page.getByRole('tooltip')).toBeAttached()
+      }
       await expectReadable(page, '.teal-glass', { where: 'voxel art' })
       const art = page.locator('[data-scene-art]')
       await art.evaluate((element) => element.replaceChildren())
       for (const paint of ['#000', '#fff']) {
         await art.evaluate((element, paint) => { element.style.background = paint }, paint)
-        // Bare status colours are only promised over art; a Badge carries its own base.
-        await expectReadable(page, '.teal-glass', { where: paint, kinds: ['text', 'icon'] })
+        // No real scene is this extreme. Main text still meets AA; muted text keeps 3:1.
+        await expectReadable(page, '.teal-glass', { where: paint, limits: { ...floor, text: 3 } })
       }
+    })
+
+    test('status colour never sits bare on clear glass', async ({ page }) => {
+      await openScene(page, 'scene=art')
+      const bare = (await glassInk(page, '.teal-glass:not(.teal-glass-thick)')).filter(({ kind, bare }) => kind === 'status' && bare)
+      expect(bare).toEqual([])
+    })
+
+    test('glass shows what is behind it, and stays cool over sand', async ({ page, browserName }) => {
+      const painted = await openGlassScene(page, 'scene=art', browserName)
+      const art = page.locator('[data-scene-art]')
+      const over = async (paint) => {
+        await art.evaluate((element, paint) => { element.replaceChildren(); element.style.background = paint }, paint)
+        return panelColour(page)
+      }
+      const [dim, bright] = [await over('rgb(48 48 48)'), await over('rgb(144 144 144)')]
+      const share = (bright[1] - dim[1]) / 96
+      if (painted) expect(share, 'share of the backdrop that comes through').toBeGreaterThan(0.28)
+      else expect(share, 'the solid fallback hides the backdrop').toBe(0)
+      // The strongest sand in Home's day scene. The owner does not want yellow in light mode.
+      if (theme === 'light') expect(labB(await over('rgb(176 146 84)')), 'b* over sand').toBeLessThan(2.5)
     })
 
     test('bars stay readable while content scrolls under them', async ({ page, browserName }) => {
@@ -151,6 +202,8 @@ for (const theme of ['light', 'dark']) {
       await openGlassScene(page, 'scene=dialog', browserName)
       await expect(page.getByRole('dialog')).toBeVisible()
       await expectReadable(page, '[role="dialog"]', { where: 'dialog' })
+      const placeholder = await page.getByRole('dialog').getByRole('textbox').evaluate((field) => getComputedStyle(field, '::placeholder').opacity)
+      expect(Number(placeholder), 'a placeholder must not look typed').toBeLessThan(1)
     })
 
     test('both tones of the focus ring stand apart, so it shows on any backdrop', async ({ page }) => {

@@ -66,7 +66,7 @@ describe('Switch', () => {
 
     const root = screen.getByRole('switch', { name: 'Hoverable' })
     expect(root).toHaveClass(
-      'hover:enabled:teal-u-bg-[color:color-mix(in_srgb,var(--teal-color-on-surface)_4%,var(--teal-color-surface-container-highest))]',
+      'hover:enabled:teal-u-bg-track-hover',
     )
   })
 })

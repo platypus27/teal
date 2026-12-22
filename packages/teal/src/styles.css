@@ -19,20 +19,21 @@
     transition-timing-function: ease-out;
   }
 
-  .teal-raised-surface {
-    --teal-rest-shadow: var(--teal-shadow-raised);
+  .teal-raised-surface,
+  .teal-overlay-surface {
     border-color: var(--teal-surface-edge);
-    border-radius: var(--teal-radius-surface);
     border-style: solid;
     box-sizing: border-box;
+  }
+
+  .teal-raised-surface {
+    --teal-rest-shadow: var(--teal-shadow-raised);
+    border-radius: var(--teal-radius-surface);
     box-shadow: var(--teal-rest-shadow);
   }
 
   .teal-overlay-surface {
-    border-color: var(--teal-surface-edge);
     border-radius: var(--teal-radius-overlay);
-    border-style: solid;
-    box-sizing: border-box;
     box-shadow: var(--teal-shadow-overlay);
   }
 
@@ -63,27 +64,48 @@
   /* Glass: the one material for layers that float over something (ADR-0015).
      Tint, blur, edge, highlight and depth all come from tokens. */
   .teal-glass {
+    --teal-color-on-surface-variant: var(--teal-glass-muted);
     --teal-rest-shadow: inset 0 1px 0 var(--teal-glass-highlight), var(--teal-glass-depth, var(--teal-depth-3));
     --teal-glass-filter: blur(var(--teal-glass-blur)) saturate(var(--teal-glass-saturation)) brightness(var(--teal-glass-brightness));
     -webkit-backdrop-filter: var(--teal-glass-filter);
     backdrop-filter: var(--teal-glass-filter);
-    background: linear-gradient(var(--teal-glass-sheen), transparent 5rem) var(--teal-glass-tint);
+    background: linear-gradient(var(--teal-glass-sheen), transparent 5rem) color-mix(in srgb, var(--teal-glass-tint) var(--teal-glass-clear), transparent);
     border: 1px solid var(--teal-glass-edge);
     box-shadow: var(--teal-rest-shadow);
     box-sizing: border-box;
   }
 
+  /* Fields are solid, so a placeholder stays quieter than a typed value. */
+  .teal-glass ::placeholder {
+    opacity: 0.75;
+  }
+
+  /* Control outlines need 3:1 on clear glass too. */
+  .teal-glass:not(.teal-glass-thick) {
+    --teal-color-outline: var(--teal-glass-muted);
+  }
+
+  /* Bars and thick layers are tuned for content rather than art. */
+  .teal-glass-bar,
+  .teal-glass-thick {
+    --teal-glass-brightness: var(--teal-glass-brightness-content);
+    --teal-glass-tint: var(--teal-glass-tint-content);
+  }
+
   /* Docked chrome touches the window edge, so it has no edge light of its own. */
   .teal-glass-bar {
+    --teal-glass-sheen: transparent;
     --teal-rest-shadow: var(--teal-glass-depth, 0 0 #0000);
-    background: var(--teal-glass-tint);
     border-width: 0;
   }
 
-  /* Dialogs hold reading and forms, so their glass is thicker. */
+  /* The second strength, for layers that hold dense text: menus and dialogs. */
+  .teal-glass-thick {
+    --teal-glass-clear: var(--teal-glass-thick);
+  }
+
   .teal-glass-modal {
     --teal-glass-depth: var(--teal-depth-4);
-    --teal-glass-tint: color-mix(in srgb, var(--teal-glass-solid) 90%, transparent);
     border-radius: var(--teal-radius-xl);
   }
 
@@ -93,7 +115,8 @@
     --teal-glass-highlight: rgb(255 255 255 / 0.12);
     --teal-glass-sheen: transparent;
     --teal-glass-solid: var(--teal-color-inverse-surface);
-    --teal-glass-tint: color-mix(in srgb, var(--teal-glass-solid) 86%, transparent);
+    --teal-glass-tint: var(--teal-glass-solid);
+    --teal-glass-muted: currentColor;
   }
 
   /* A status tint with an opaque base, so its text contrast does not depend on
@@ -125,6 +148,19 @@
   box-shadow: var(--teal-focus-ring), var(--teal-rest-shadow, 0 0 #0000);
   outline: 2px solid transparent;
   outline-offset: 2px;
+}
+
+/* The group draws the one border and halo for the input inside it. */
+.teal-input-group.teal-input-group input {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  min-width: 0;
+}
+
+.teal-input-group:has([aria-invalid='true']) {
+  border-color: var(--teal-color-error);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--teal-color-error) 20%, transparent);
 }
 
 /* Optional, for apps: a faint wash at the top of a page with no art. It is
@@ -366,7 +402,11 @@
        explicitly. */
     height: calc(100% - 2rem);
     /* The rail floats over the main region, so it is a rounded glass panel
-       rather than the docked bar a Sidebar is by default (ADR-0015). */
+       rather than the docked bar a Sidebar is by default, and it is tuned
+       for art like any other panel (ADR-0015). */
+    --teal-glass-brightness: inherit;
+    --teal-glass-sheen: inherit;
+    --teal-glass-tint: inherit;
     border: 1px solid var(--teal-glass-edge);
     border-radius: var(--teal-radius-surface);
     box-shadow: inset 0 1px 0 var(--teal-glass-highlight), var(--teal-depth-3);

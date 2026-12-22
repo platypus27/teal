@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useSearchParams } from 'react-router'
-import { Activity, Bell, Copy, Home, Image, LayoutGrid, Menu as MenuIcon, MoreHorizontal, Pencil, Plus, Search, Server, Settings, Trash2 } from 'lucide-react'
+import { Activity, Bell, Copy, Home, Image, LayoutGrid, Menu as MenuIcon, MoreHorizontal, Pencil, Plus, Search, Server, Settings, Trash2, TrendingUp } from 'lucide-react'
 import {
   Alert,
   AppShell,
@@ -71,6 +71,13 @@ const menuItems = [
   { id: 'copy', label: 'Duplicate', icon: <Copy />, onSelect: () => {} },
   { id: 'pause', label: 'Pause alerts', icon: <Bell />, disabled: true, onSelect: () => {} },
   { id: 'delete', label: 'Delete rule', icon: <Trash2 />, variant: 'danger', separatorBefore: true, onSelect: () => {} },
+]
+
+/** @type {{ name: string, status: string, tone: 'success' | 'danger' | 'warning' }[]} */
+const houseStatus = [
+  { name: 'Garage door', status: 'Left open', tone: 'danger' },
+  { name: 'Doorbell battery', status: '18% left', tone: 'warning' },
+  { name: 'Front door', status: 'Locked', tone: 'success' },
 ]
 
 const icon = 'size-5'
@@ -264,16 +271,19 @@ function ArtScene() {
             </div>
           </Card>
           <Card variant="glass">
-            <Stat label="Photos this month" value="1,284" delta={{ direction: 'up', value: '18%' }} description="214 waiting to be sorted" />
+            <div className="flex items-start justify-between gap-3">
+              <Stat label="Photos this month" value="1,284" description="214 waiting to be sorted" />
+              <Badge variant="success"><TrendingUp aria-hidden="true" className="size-3.5" />Up 18%</Badge>
+            </div>
           </Card>
           <Card variant="glass" title="House">
             <div className="grid gap-4">
               <Switch label="Porch light" defaultChecked />
               <Switch label="Evening scene" description="Starts at sunset." />
-              <a href="#house" className="text-sm font-semibold text-teal-primary">Open house controls</a>
-              <p className="text-sm font-semibold text-teal-error">Garage door left open</p>
-              <p className="text-sm font-semibold text-teal-warning">Battery at 18%</p>
-              <p className="text-sm font-semibold text-teal-tertiary">Doors locked</p>
+              {houseStatus.map(({ name, status, tone }) => (
+                <p key={name} className="flex items-center justify-between gap-3 text-sm font-medium">{name}<Badge variant={tone}>{status}</Badge></p>
+              ))}
+              <a href="#house" className="justify-self-start text-sm font-semibold underline underline-offset-4">Open house controls</a>
             </div>
           </Card>
         </div>

@@ -20,13 +20,24 @@ text readable over a backdrop we do not control, and must stay cheap to draw.
   strong boundary from ADR 0014.
 - **Glass is one material**, the `teal-glass` class over `--teal-glass-*`
   tokens. Only layers that float use it. Content stays solid.
-- **Tint and brightness are set by measurement.** The backdrop is blurred, then
-  lightened by day and darkened by night before the tint goes on. That moves it
-  away from the text colour and allows a more see-through tint at the same
-  contrast. Light glass adds no saturation, because over sand it would turn
-  cream. `apps/docs/tests/surfaces.spec.js` measures painted pixels.
-- **Status chips on glass have an opaque base**, because a tint on a tint
-  depends on what is behind both.
+- **Glass must show what is behind it**, in two strengths. Clear (62% tint by
+  day, 60% by night) is for panels, bars, rails, and toasts. Thick (70% and 66%)
+  is for menus and dialogs. For comparison, Apple's published thin and regular
+  materials use 70% and 82% tints after a step that intensifies the backdrop.
+- **Legibility comes from ink, not tint.** Inside glass, muted text uses
+  `--teal-glass-muted`, and control outlines on clear glass follow it. The
+  active item of a rail or sidebar has a solid base.
+- **Filters are set by measurement.** The backdrop is blurred, then lightened by
+  day and darkened by night, which moves it away from the ink. Bars and thick
+  layers use `-content` values because extra brightness bleaches pale content.
+- **Light glass stays cool.** A mist tint and low saturation cancel warm light.
+  Over Home's strongest sand, the panel's CIELAB b* stays below 2.5.
+- **No bare status colour on glass.** Status goes in a Badge, or in ink beside a
+  coloured icon. Two cases keep red text because they have no icon, and both
+  sit on thick glass: a danger menu item without an icon, and a field error.
+- `apps/docs/tests/surfaces.spec.js` checks all of this in painted pixels: 4.5:1
+  for text over art and content, 4.5:1 for main text over pure black and white,
+  3:1 for icons, the share of the backdrop that comes through, and b* over sand.
 - **No glass on glass.** A nested glass layer, or a popup over an open dialog,
   is solid. The dialog scrim dims and does not blur.
 - **Glass turns solid** for reduced transparency, forced colours, browsers

@@ -33,8 +33,7 @@ export const InputGroup = forwardRef<HTMLDivElement, InputGroupProps>(function I
     <div
       ref={ref}
       className={cn(
-        'teal-input-group teal-u-flex teal-u-w-full teal-u-items-stretch teal-u-overflow-hidden teal-u-rounded-xl teal-u-border teal-u-border-solid teal-u-border-strong teal-u-bg-surface teal-u-transition-[border-color,box-shadow] teal-u-duration-[var(--teal-motion-fast)] teal-u-ease-out hover:teal-u-border-outline focus-within:teal-u-border-primary [&:has(input[aria-invalid=true])]:teal-u-border-error [&:has(input[aria-invalid=true])]:teal-u-shadow-invalid motion-reduce:teal-u-transition-none',
-        '[&_input]:teal-u-min-w-0 [&_input]:teal-u-border-0 [&_input]:teal-u-bg-transparent [&_input]:teal-u-shadow-none [&_input[aria-invalid=true]]:teal-u-shadow-none [&_input:disabled]:teal-u-bg-transparent',
+        'teal-input-group teal-u-flex teal-u-w-full teal-u-items-stretch teal-u-overflow-hidden teal-u-rounded-xl teal-u-border teal-u-border-solid teal-u-border-strong teal-u-bg-surface teal-u-transition-[border-color,box-shadow] teal-u-duration-[var(--teal-motion-fast)] teal-u-ease-out hover:teal-u-border-outline focus-within:teal-u-border-primary motion-reduce:teal-u-transition-none',
         className,
       )}
       {...props}

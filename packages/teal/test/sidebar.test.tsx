@@ -46,7 +46,7 @@ describe('Sidebar', () => {
 
     const overview = screen.getByRole('link', { name: 'Overview' })
     expect(overview).toHaveClass(
-      'teal-u-bg-primary/15',
+      'teal-u-bg-primary-container',
       'teal-u-ring-1',
       'teal-u-ring-inset',
       'teal-u-ring-primary/20',
@@ -187,14 +187,14 @@ describe('Sidebar rail mode', () => {
 
     const home = screen.getByRole('link', { name: 'Home' })
     expect(home).toHaveAttribute('aria-current', 'page')
-    expect(home).not.toHaveClass('teal-u-bg-primary/10')
-    expect(screen.getByTestId('home-icon').parentElement).toHaveClass('teal-u-rounded-full', 'teal-u-bg-primary/10')
+    expect(home).not.toHaveClass('teal-u-bg-primary-container')
+    expect(screen.getByTestId('home-icon').parentElement).toHaveClass('teal-u-rounded-full', 'teal-u-bg-primary-container')
   })
 
   it('renders the active background on the row in full mode', () => {
     renderRail({ mode: 'full' })
 
-    expect(screen.getByRole('link', { name: 'Home' })).toHaveClass('teal-u-bg-primary/15', 'teal-u-rounded-xl')
+    expect(screen.getByRole('link', { name: 'Home' })).toHaveClass('teal-u-bg-primary-container', 'teal-u-rounded-xl')
   })
 
   it('floats as a rounded glass panel', () => {
