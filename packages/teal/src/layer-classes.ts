@@ -5,6 +5,16 @@
  * with the component.
  */
 
+/** A bar docked to an edge while content scrolls under it. Add the side of its hairline, such as teal-u-border-t. */
+export const barClasses = 'teal-glass teal-glass-bar teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)]'
+
+/** A panel or toolbar that stays open over the page. */
+export const panelClasses = 'teal-glass teal-glass-thick teal-u-text-on-surface'
+
+/** The dark label that names a control. */
+export const tooltipClasses =
+  'teal-glass teal-glass-thick teal-glass-inverse teal-u-rounded-xl teal-u-px-3 teal-u-py-1.5 teal-u-text-xs teal-u-font-medium'
+
 /** A popup beside its trigger: menus, lists, pickers, popovers. */
 export const popupClasses =
   'teal-popper-content teal-glass teal-glass-thick teal-u-rounded-overlay teal-u-z-[var(--teal-z-popover)] teal-u-text-on-surface teal-u-outline-none'

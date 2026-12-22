@@ -1,5 +1,6 @@
 import { forwardRef, type ButtonHTMLAttributes, type HTMLAttributes, type ReactNode } from 'react'
 import { cn } from './cn'
+import { tooltipClasses } from './layer-classes'
 
 export interface DockProps extends HTMLAttributes<HTMLElement> {
   /** Accessible name for the dock landmark. */
@@ -15,7 +16,7 @@ export const Dock = forwardRef<HTMLElement, DockProps>(function Dock(
       ref={ref}
       aria-label={ariaLabel}
       className={cn(
-        'teal-u-inline-flex teal-u-items-end teal-u-gap-2 teal-u-rounded-3xl teal-u-border teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)] teal-u-bg-surface/70 teal-u-p-2 teal-u-shadow-overlay teal-u-backdrop-blur-xl',
+        'teal-glass teal-u-inline-flex teal-u-items-end teal-u-gap-2 teal-u-rounded-dialog teal-u-p-2',
         className,
       )}
       {...props}
@@ -53,7 +54,10 @@ export const DockItem = forwardRef<HTMLButtonElement, DockItemProps>(function Do
       </button>
       <span
         aria-hidden="true"
-        className="teal-u-pointer-events-none teal-u-absolute teal-u--top-9 teal-u-rounded-full teal-u-whitespace-nowrap teal-u-bg-inverse-surface teal-u-px-2.5 teal-u-py-1 teal-u-text-xs teal-u-font-medium teal-u-text-inverse-on-surface teal-u-opacity-0 teal-u-transition-opacity teal-u-duration-[var(--teal-motion-fast)] group-hover:teal-u-opacity-100 group-focus-within:teal-u-opacity-100 motion-reduce:teal-u-transition-none"
+        className={cn(
+          tooltipClasses,
+          'teal-u-pointer-events-none teal-u-absolute teal-u--top-12 teal-u-whitespace-nowrap teal-u-opacity-0 teal-u-transition-opacity teal-u-duration-[var(--teal-motion-fast)] group-hover:teal-u-opacity-100 group-focus-within:teal-u-opacity-100 motion-reduce:teal-u-transition-none',
+        )}
       >
         {label}
       </span>

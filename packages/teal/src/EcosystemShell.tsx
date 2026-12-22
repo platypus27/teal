@@ -43,7 +43,7 @@ export interface EcosystemShellProps {
 
 /**
  * The assembled ecosystem chrome shared by every Kryv product: the
- * EcosystemRail on the left (icon rail on desktop, a voxel-shadow drawer on
+ * EcosystemRail on the left (icon rail on desktop, a drawer on
  * mobile), an optional top bar slot, and the main content region. It is
  * purely presentational — callers supply hrefs, entitlements, and session
  * actions; nothing here routes or authenticates.
@@ -162,9 +162,8 @@ export const EcosystemShell = forwardRef<HTMLDivElement, EcosystemShellProps>(fu
         title={ariaLabel}
         closeLabel="Close ecosystem navigation"
         width="min(21rem, 92vw)"
-        className="teal-u-shadow-voxel"
       >
-        {rail('full', 'teal-u-h-full teal-u-border-0', true)}
+        {rail('full', 'teal-u-h-full', true)}
       </Dialog>
     </div>
   )

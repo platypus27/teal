@@ -2683,7 +2683,7 @@
     ]
   },
   {
-    "description": "The assembled ecosystem chrome shared by every Kryv product: the\nEcosystemRail on the left (icon rail on desktop, a voxel-shadow drawer on\nmobile), an optional top bar slot, and the main content region. It is\npurely presentational — callers supply hrefs, entitlements, and session\nactions; nothing here routes or authenticates.",
+    "description": "The assembled ecosystem chrome shared by every Kryv product: the\nEcosystemRail on the left (icon rail on desktop, a drawer on\nmobile), an optional top bar slot, and the main content region. It is\npurely presentational — callers supply hrefs, entitlements, and session\nactions; nothing here routes or authenticates.",
     "displayName": "EcosystemShell",
     "props": [
       {
@@ -6912,7 +6912,7 @@
       },
       {
         "defaultValue": "",
-        "description": "Save/discard/dirty-hint row rendered below the content behind a dashed divider.",
+        "description": "Save/discard/dirty-hint row rendered below the content under a divider.",
         "name": "saveBar",
         "required": false,
         "type": "ReactNode"

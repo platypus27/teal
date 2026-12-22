@@ -34,7 +34,7 @@ describe('StickyHeader', () => {
 
     const header = screen.getByTestId('header')
     expect(header.className).toContain('teal-u-sticky')
-    expect(header.className).not.toContain('teal-u-shadow-overlay')
+    expect(header.className).not.toContain('teal-glass')
     expect(header).toHaveAttribute('data-stuck', 'false')
     expect(header).toHaveTextContent('Title')
   })
@@ -50,11 +50,11 @@ describe('StickyHeader', () => {
 
     const header = screen.getByTestId('header')
     expect(header).toHaveAttribute('data-stuck', 'true')
-    expect(header.className).toContain('teal-u-shadow-overlay')
+    expect(header).toHaveClass('teal-glass', 'teal-glass-bar', 'teal-u-shadow-sm')
 
     act(() => observer.trigger(true))
     expect(header).toHaveAttribute('data-stuck', 'false')
-    expect(header.className).not.toContain('teal-u-shadow-overlay')
+    expect(header.className).not.toContain('teal-glass')
   })
 
   it('positions the sticky header at the given offset', () => {

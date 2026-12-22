@@ -248,7 +248,7 @@ const SidebarItemImpl = forwardRef<HTMLElement, SidebarItemProps>(function Sideb
             <span
               className={cn(
                 'teal-u-flex teal-u-size-11 teal-u-items-center teal-u-justify-center teal-u-rounded-full teal-u-transition-colors teal-u-duration-[var(--teal-motion-fast)] motion-reduce:teal-u-transition-none',
-                active ? 'teal-u-bg-primary-container teal-u-text-primary' : 'group-hover/item:teal-u-bg-surface-container-high',
+                active ? 'teal-u-bg-primary-container teal-u-text-primary' : 'group-hover/item:teal-u-bg-on-surface/[0.06]',
               )}
             >
               {icon}

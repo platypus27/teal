@@ -464,6 +464,8 @@
 /* The mobile drawer rail (rendered in the shell's Dialog portal) keeps its
    labels visible in full mode, so the wordmark stays revealed there too. */
 [role='dialog'] .ecosystem-brand__reveal {
+  /* Close the header's gap, so the mark and its tail read as one word. */
+  margin-inline-start: -0.5rem;
   width: 4.879rem;
   opacity: 1;
 }
@@ -474,6 +476,7 @@
    destinations into a shrinking scroll strip at large text. Fill the dialog
    width and let the rail grow past it so the whole rail scrolls instead. */
 [role='dialog'] nav[aria-label='Kryv ecosystem'] {
+  border: 0;
   width: 100%;
   height: auto;
   min-height: 100%;

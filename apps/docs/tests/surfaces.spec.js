@@ -48,10 +48,13 @@ function glassInk(page, scope) {
     const ink = token('on-surface')
     return Array.from(document.querySelectorAll(`${scope}, ${scope} *`)).flatMap((element) => {
       const icon = element.tagName === 'svg'
-      const text = Array.from(element.childNodes).some((node) => node.nodeType === Node.TEXT_NODE && node.data.trim())
-      if ((!icon && !text) || element.closest(':disabled, [aria-disabled="true"], [data-disabled]')) return []
+      const texts = Array.from(element.childNodes).filter((node) => node.nodeType === Node.TEXT_NODE && node.data.trim())
+      if ((!icon && !texts.length) || element.closest(':disabled, [aria-disabled="true"], [data-disabled]')) return []
       const range = document.createRange()
-      range.selectNodeContents(element)
+      if (!icon) {
+        range.setStartBefore(texts[0])
+        range.setEndAfter(texts.at(-1))
+      }
       const box = (icon ? element : range).getBoundingClientRect()
       // Only what shows: inside the window and inside every box that scrolls or clips.
       const clip = { left: Math.max(0, box.left), top: Math.max(0, box.top), right: Math.min(innerWidth, box.right), bottom: Math.min(innerHeight, box.bottom) }
@@ -67,7 +70,7 @@ function glassInk(page, scope) {
       const top = Math.ceil(clip.top)
       const width = Math.floor(clip.right) - left
       const height = Math.floor(clip.bottom) - top
-      if (width < 2 || height < 2 || getComputedStyle(element).visibility === 'hidden') return []
+      if (width < 2 || height < 2 || !element.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return []
       const colour = rgb(getComputedStyle(element).color)
       const own = element.closest('.teal-tint, button:not([role="menuitem"])')
       const kind = icon ? 'icon' : status.includes(colour.join()) ? 'status' : colour.join() === ink ? 'ink' : 'text'
@@ -173,8 +176,8 @@ async function expectSolid(locator) {
 const press = (role) => (page) => page.locator('#layer').getByRole(role).last().click()
 const opened = async () => {}
 
-/** Every popup, with how to open it. The scenes live in src/pages/SurfaceLayers.jsx. */
-const popups = {
+/** Every floating layer, with how to open it. The scenes live in src/pages/SurfaceLayers.jsx. */
+const floating = {
   menu: press('button'),
   'split-button': press('button'),
   menubar: press('menuitem'),
@@ -203,18 +206,26 @@ const popups = {
   },
   command: opened,
   tour: opened,
+  // Bars and floating tools
+  'bottom-nav': opened,
+  dock: opened,
+  'floating-toolbar': opened,
+  'floating-panel': opened,
+  'action-bar': opened,
+  'sticky-header': (page) => page.locator('[data-scroller]').evaluate((scroller) => { scroller.scrollTop = 95 }),
 }
 
 for (const theme of ['light', 'dark']) {
   test.describe(`${theme} layers`, () => {
     test.use({ colorScheme: theme, reducedMotion: 'reduce' })
-    for (const [layer, open] of Object.entries(popups)) {
+    for (const [layer, open] of Object.entries(floating)) {
       test(`${layer} is glass and readable over art`, async ({ page, browserName }) => {
         await openGlassScene(page, `scene=layer&layer=${layer}`, browserName)
         await open(page)
         // The colour picker holds swatches and a solid field, so it has no text on glass.
         const least = layer === 'color-picker' ? 0 : 1
-        const glass = page.locator('.teal-glass:visible')
+        // A dock's hidden labels are solid layers inside the glass.
+        const glass = page.locator('.teal-glass:not(.teal-glass .teal-glass):visible')
         await expect(glass).toHaveCount(1)
         if (browserName === 'chromium') expect(await filterOf(glass)).toContain('blur')
         await expectReadable(page, '.teal-glass', { where: 'voxel art', least })

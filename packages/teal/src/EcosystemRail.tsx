@@ -87,7 +87,7 @@ export const EcosystemRail = forwardRef<HTMLElement, EcosystemRailProps>(functio
               icon={destination.icon ?? catalogIcon(destination.id)}
               onClick={reportNavigation(destination.id)}
             >
-              <span className="teal-u-flex teal-u-min-w-0 teal-u-flex-1 teal-u-items-center teal-u-justify-between teal-u-gap-2">
+              <span className="teal-u-flex teal-u-min-w-0 teal-u-flex-1 teal-u-items-center teal-u-justify-between teal-u-gap-2 teal-u-pe-2">
                 <span className="teal-u-truncate">{destination.label}</span>
                 {destination.status ? (
                   <HealthIndicator className="teal-u-shrink-0" status={destination.status} />
