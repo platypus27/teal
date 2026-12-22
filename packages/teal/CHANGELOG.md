@@ -1,5 +1,11 @@
 # @kryv/teal
 
+## 1.5.0
+
+### Minor Changes
+
+- 1116d9c: Refresh the default colours with mist and forest in light mode and deeper green in dark mode. Info feedback now uses slate blue, and categorical charts use the five product accents. Token names and component APIs stay the same.
+
 ## 1.4.0
 
 ### Minor Changes
