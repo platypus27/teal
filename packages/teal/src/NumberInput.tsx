@@ -122,7 +122,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
 		const atMin = number !== undefined && min !== undefined && number <= min;
 
 		const stepperClasses =
-			"teal-focus-ring teal-focus-inset teal-u-flex teal-u-h-1/2 teal-u-w-7 teal-u-items-center teal-u-justify-center teal-u-text-on-surface-variant hover:teal-u-bg-on-surface/[0.06] hover:teal-u-text-on-surface disabled:teal-u-pointer-events-none disabled:teal-u-opacity-40 [&_svg]:teal-u-size-3";
+			"teal-focus-ring teal-focus-inset teal-u-flex teal-u-h-full teal-u-w-8 teal-u-items-center teal-u-justify-center teal-u-text-on-surface-variant hover:teal-u-bg-on-surface/[0.06] hover:teal-u-text-on-surface disabled:teal-u-pointer-events-none disabled:teal-u-opacity-40 [&_svg]:teal-u-size-[var(--teal-icon-xs)]";
 
 		return (
 			<div className={cn("teal-u-grid teal-u-gap-1.5", className)}>
@@ -156,11 +156,11 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
 						onBlur={handleBlur}
 						className={cn(
 							fieldVariants(),
-							"teal-u-min-h-12 teal-u-pe-9 [appearance:textfield] [&::-webkit-inner-spin-button]:teal-u-appearance-none [&::-webkit-outer-spin-button]:teal-u-appearance-none",
+							"teal-u-pe-20 [appearance:textfield] [&::-webkit-inner-spin-button]:teal-u-appearance-none [&::-webkit-outer-spin-button]:teal-u-appearance-none",
 						)}
 					/>
 					<div className={cn(
-							"teal-u-absolute teal-u-inset-y-0 teal-u-end-0 teal-u-flex teal-u-flex-col teal-u-overflow-hidden teal-u-rounded-e-xl teal-u-border-s teal-u-border-solid",
+							"teal-u-absolute teal-u-inset-y-0 teal-u-end-0 teal-u-flex teal-u-overflow-hidden teal-u-rounded-e-xl teal-u-border-s teal-u-border-solid",
 							disabled ? "teal-u-border-[color:var(--teal-border-subtle)]" : "teal-u-border-strong",
 						)}>
 						<button
@@ -170,7 +170,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
 							onClick={() => stepBy(1)}
 							className={cn(
 								stepperClasses,
-								"teal-u-border-b teal-u-border-solid teal-u-border-strong",
+								"teal-u-border-e teal-u-border-solid teal-u-border-[color:var(--teal-border-subtle)]",
 							)}
 						>
 							<ChevronUp aria-hidden="true" />

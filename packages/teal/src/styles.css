@@ -114,6 +114,7 @@
   }
 
   .teal-glass-modal {
+    --teal-glass-brightness: var(--teal-glass-brightness-modal);
     --teal-glass-depth: var(--teal-depth-4);
     border-radius: var(--teal-radius-xl);
   }

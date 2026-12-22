@@ -111,18 +111,18 @@ describe("NumberInput", () => {
 		expect(onValueChange).toHaveBeenLastCalledWith(3);
 	});
 
-	it("renders a compact joined stepper that fits the field height", () => {
+	it("puts the stepper buttons side by side, so the field keeps the height of other fields", () => {
 		render(<NumberInput label="Team size" defaultValue={3} />);
 
 		const increment = screen.getByRole("button", { name: "Increment" });
 		const decrement = screen.getByRole("button", { name: "Decrement" });
-		expect(increment).toHaveClass("teal-u-h-1/2", "teal-u-w-7");
-		expect(decrement).toHaveClass("teal-u-h-1/2", "teal-u-w-7");
-		expect(increment.className).toContain("teal-u-border-b");
+		expect(increment).toHaveClass("teal-u-h-full", "teal-u-w-8");
+		expect(decrement).toHaveClass("teal-u-h-full", "teal-u-w-8");
+		expect(screen.getByRole("spinbutton").className).not.toContain("teal-u-min-h-12");
 
 		const stepper = increment.parentElement;
 		expect(stepper?.className).toContain("teal-u-absolute");
 		expect(stepper?.className).toContain("teal-u-inset-y-0");
-		expect(stepper?.className).toContain("teal-u-flex-col");
+		expect(stepper?.className).not.toContain("teal-u-flex-col");
 	});
 });

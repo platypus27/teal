@@ -33,7 +33,7 @@ describe('modal layers (ADR-0015)', () => {
 
   it('ActionSheet is two glass groups: the actions, and cancel on its own', () => {
     render(<ActionSheet open title="Photo" actions={[{ label: 'Share' }, { label: 'Delete', destructive: true }]} />)
-    const layers = Array.from(document.querySelectorAll('.teal-glass-thick'))
+    const layers = Array.from(document.querySelectorAll('.teal-glass-modal'))
     expect(layers).toHaveLength(2)
     expect(layers[0]).toHaveTextContent('Share')
     expect(layers[1]).toBe(screen.getByRole('button', { name: 'Cancel' }))

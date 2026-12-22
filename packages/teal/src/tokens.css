@@ -98,6 +98,7 @@
   --teal-glass-saturation: 0.1;
   --teal-glass-brightness: 1.5;
   --teal-glass-brightness-content: 1.05;
+  --teal-glass-brightness-modal: 1.5;
   --teal-glass-edge: rgb(255 255 255 / 0.7);
   --teal-glass-inverse: var(--teal-color-inverse-surface);
   --teal-glass-inverse-ink: var(--teal-color-inverse-on-surface);
@@ -202,6 +203,7 @@ html.dark {
   --teal-glass-saturation: 1.3;
   --teal-glass-brightness: 0.76;
   --teal-glass-brightness-content: 0.76;
+  --teal-glass-brightness-modal: 0.76;
   --teal-glass-edge: rgb(255 255 255 / 0.12);
   --teal-glass-inverse: var(--teal-glass-solid);
   --teal-glass-inverse-ink: var(--teal-color-on-surface);

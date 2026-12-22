@@ -188,6 +188,9 @@ export const sharedTokens = {
      thick layers sit over pale content, which extra brightness would bleach. */
   '--teal-glass-brightness': { light: '1.5', dark: '0.76' },
   '--teal-glass-brightness-content': { light: '1.05', dark: '0.76' },
+  /* A modal sees the page through the scrim. By day this gives back the light the
+     scrim takes, so a dialog is as white as a menu. */
+  '--teal-glass-brightness-modal': { light: '1.5', dark: '0.76' },
   /* One even hairline, with no lit top edge or gradient: the glass is matte. */
   '--teal-glass-edge': { light: 'rgb(255 255 255 / 0.7)', dark: 'rgb(255 255 255 / 0.12)' },
   /* A tooltip is dark glass on a light page. By night a pale one would glare,
@@ -273,6 +276,7 @@ export const documentationVisualTokens = [
   { name: 'Glass saturation', token: '--teal-glass-saturation' },
   { name: 'Glass brightness', token: '--teal-glass-brightness' },
   { name: 'Glass brightness over content', token: '--teal-glass-brightness-content' },
+  { name: 'Glass brightness over a scrim', token: '--teal-glass-brightness-modal' },
   { name: 'Glass edge', token: '--teal-glass-edge' },
   { name: 'Dialog scrim', token: '--teal-scrim' },
   { name: 'Photo scrim', token: '--teal-scrim-media' },

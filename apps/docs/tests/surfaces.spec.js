@@ -138,6 +138,13 @@ function hueOf([r, g, b]) {
   }
 }
 
+/** CIELAB lightness, 0 to 100. */
+function lightnessOf(colour) {
+  const [r, g, b] = colour.map((channel) => (channel / 255 <= 0.04045 ? channel / 255 / 12.92 : ((channel / 255 + 0.055) / 1.055) ** 2.4))
+  const y = 0.2126729 * r + 0.7151522 * g + 0.072175 * b
+  return y > 216 / 24389 ? 116 * Math.cbrt(y) - 16 : (24389 / 27) * y
+}
+
 function expectNeutral(colour, where) {
   const { a, b } = hueOf(colour)
   expect(b, `b* ${where}, too blue below, too yellow above`).toBeGreaterThan(-2)
@@ -357,6 +364,35 @@ for (const theme of ['light', 'dark']) {
   })
 }
 
+test('by day a dialog is as white as a menu, although it sits on the scrim', async ({ page, browserName }) => {
+  await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' })
+  // The page, and the haze, sand and shade of Home's day scene.
+  const paints = ['rgb(237 244 245)', 'rgb(233 223 186)', 'rgb(165 138 84)', 'rgb(70 80 60)']
+  const over = async (layer, open, role) => {
+    const painted = await openGlassScene(page, `scene=layer&layer=${layer}`, browserName)
+    await open(page)
+    const box = await page.getByRole(role).boundingBox()
+    const colours = []
+    for (const paint of paints) {
+      await page.locator('[data-scene-art]').evaluate((element, paint) => { element.replaceChildren(); element.style.background = paint }, paint)
+      colours.push(await paintedColour(page, { x: box.x + 5, y: box.y + box.height / 2, width: 3, height: 10 }))
+    }
+    return { painted, colours }
+  }
+  const menu = await over('menu', press('button'), 'menu')
+  for (const [layer, role] of [['dialog', 'dialog'], ['drawer', 'dialog'], ['alert-dialog', 'alertdialog'], ['prompt-dialog', 'dialog']]) {
+    const modal = await over(layer, opened, role)
+    for (const [index, paint] of paints.entries()) {
+      const difference = lightnessOf(modal.colours[index]) - lightnessOf(menu.colours[index])
+      expect(Math.abs(difference), `${layer} against a menu, over ${paint}`).toBeLessThan(3)
+      const { b } = hueOf(modal.colours[index])
+      expect(Math.abs(b), `b* of ${layer} over ${paint}`).toBeLessThan(1.5)
+    }
+    // Still glass: shade behind it shows.
+    if (modal.painted) expect(lightnessOf(modal.colours[0]) - lightnessOf(modal.colours[3])).toBeGreaterThan(8)
+  }
+})
+
 test('glass blurs by default, but never inside glass or behind the dialog scrim', async ({ page }) => {
   await openScene(page, 'scene=art')
   const panel = page.locator('.teal-glass:visible').first()
@@ -451,6 +487,17 @@ test('the page wash is opt-in and ships in the package styles', async ({ page })
   expect(await paint()).toBe('none')
   await openScene(page, 'scene=dashboard&wash=1')
   expect(await paint()).toContain('radial-gradient')
+})
+
+test('a number field is as high as other fields, with stepper buttons that are easy to hit', async ({ page }) => {
+  await openScene(page, 'scene=layer&layer=form-fields')
+  const heightOf = async (field) => (await field.boundingBox()).height
+  const number = page.getByLabel('Copies to keep')
+  expect(await heightOf(number)).toBe(await heightOf(page.getByLabel('Card')))
+  for (const name of ['Increment', 'Decrement']) {
+    const { width, height } = await page.getByRole('button', { name }).first().boundingBox()
+    expect(Math.min(width, height), name).toBeGreaterThanOrEqual(24)
+  }
 })
 
 for (const theme of ['light', 'dark']) {

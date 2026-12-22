@@ -2,7 +2,7 @@ import { forwardRef, type ReactNode } from 'react'
 import { useControllableState } from './use-controllable-state'
 import * as DialogPrimitive from '@radix-ui/react-dialog'
 import { cn } from './cn'
-import { layerRuleClasses, panelClasses, scrimClasses } from './layer-classes'
+import { layerRuleClasses, modalGlassClasses, scrimClasses } from './layer-classes'
 
 export interface ActionSheetAction {
   /** Renders the action in the destructive (error) color. */
@@ -76,7 +76,7 @@ export const ActionSheet = forwardRef<HTMLDivElement, ActionSheetProps>(function
             className,
           )}
         >
-          <div className={cn(panelClasses, 'teal-u-overflow-hidden teal-u-rounded-2xl')}>
+          <div className={cn(modalGlassClasses, 'teal-u-overflow-hidden')}>
             {title || description ? (
               <div className="teal-u-px-4 teal-u-py-3 teal-u-text-center">
                 {title ? (
@@ -103,7 +103,7 @@ export const ActionSheet = forwardRef<HTMLDivElement, ActionSheetProps>(function
                 }}
                 className={cn(
                   layerRuleClasses,
-                  'teal-focus-ring teal-focus-inset first:teal-u-rounded-t-2xl last:teal-u-rounded-b-2xl teal-u-flex teal-u-w-full teal-u-items-center teal-u-justify-center teal-u-px-4 teal-u-py-3 teal-u-text-sm teal-u-font-medium hover:teal-u-bg-primary/10 disabled:teal-u-pointer-events-none disabled:teal-u-opacity-55',
+                  'teal-focus-ring teal-focus-inset teal-u-flex teal-u-w-full teal-u-items-center teal-u-justify-center teal-u-px-4 teal-u-py-3 teal-u-text-sm teal-u-font-medium hover:teal-u-bg-primary/10 disabled:teal-u-pointer-events-none disabled:teal-u-opacity-55',
                   (index > 0 || title || description) && 'teal-u-border-t',
                   action.destructive ? 'teal-u-text-error' : 'teal-u-text-on-surface',
                 )}
@@ -115,7 +115,7 @@ export const ActionSheet = forwardRef<HTMLDivElement, ActionSheetProps>(function
           <button
             type="button"
             onClick={handleCancel}
-            className={cn(panelClasses, 'teal-focus-ring teal-u-w-full teal-u-rounded-2xl teal-u-px-4 teal-u-py-3 teal-u-text-sm teal-u-font-bold')}
+            className={cn(modalGlassClasses, 'teal-focus-ring teal-u-w-full teal-u-px-4 teal-u-py-3 teal-u-text-sm teal-u-font-bold')}
           >
             {cancelLabel}
           </button>

@@ -231,6 +231,7 @@ describe('visual system tokens', () => {
     '--teal-glass-inverse-ink',
     '--teal-action-glow',
     '--teal-glass-brightness-content',
+    '--teal-glass-brightness-modal',
     '--teal-glass-clear',
     '--teal-glass-thick',
     '--teal-glass-muted',

@@ -207,6 +207,7 @@ Override these supported CSS properties at `:root` to tune Teal without rewritin
 - **Glass saturation** - `--teal-glass-saturation`
 - **Glass brightness** - `--teal-glass-brightness`
 - **Glass brightness over content** - `--teal-glass-brightness-content`
+- **Glass brightness over a scrim** - `--teal-glass-brightness-modal`
 - **Glass edge** - `--teal-glass-edge`
 - **Dialog scrim** - `--teal-scrim`
 - **Photo scrim** - `--teal-scrim-media`

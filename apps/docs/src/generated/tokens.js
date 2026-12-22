@@ -260,6 +260,10 @@ export default {
       "token": "--teal-glass-brightness-content"
     },
     {
+      "name": "Glass brightness over a scrim",
+      "token": "--teal-glass-brightness-modal"
+    },
+    {
       "name": "Glass edge",
       "token": "--teal-glass-edge"
     },

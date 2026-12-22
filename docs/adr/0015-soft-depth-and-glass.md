@@ -29,6 +29,8 @@ text readable over a backdrop we do not control, and must stay cheap to draw.
 - **Filters are set by measurement.** The backdrop is blurred, then lightened by
   day and darkened by night, which moves it away from the ink. By day, bars and
   thick layers use a lower brightness, because more would bleach pale content.
+  A modal looks at the page through the scrim, so by day its own brightness gives
+  back the light the scrim takes, and a dialog is as white as a menu.
 - **Light glass is neutral.** The tint is white with a trace of grey, and most of
   the backdrop's colour is taken out, so warm light does not turn the panel
   cream and a cool tint does not turn it blue. The cost is that a colourful

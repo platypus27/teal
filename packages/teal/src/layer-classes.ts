@@ -15,9 +15,12 @@ export const panelClasses = 'teal-glass teal-glass-thick teal-u-text-on-surface'
 export const scrimClasses =
   'teal-dialog-overlay teal-u-fixed teal-u-inset-0 teal-u-z-[var(--teal-z-overlay)] teal-u-bg-[color:var(--teal-scrim)]'
 
+/** The material of any layer over the scrim. It makes up for the light the scrim takes. */
+export const modalGlassClasses = 'teal-glass teal-glass-thick teal-glass-modal'
+
 /** A dialog, drawer or sheet over the scrim. */
 export const modalClasses =
-  'teal-glass teal-glass-thick teal-glass-modal teal-u-fixed teal-u-z-[var(--teal-z-dialog)] teal-u-text-on-surface teal-u-outline-none'
+  modalGlassClasses + ' teal-u-fixed teal-u-z-[var(--teal-z-dialog)] teal-u-text-on-surface teal-u-outline-none'
 
 /** Places a modal in the middle of the window and keeps it inside. Add its largest width. */
 export const centredClasses =
