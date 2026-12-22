@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import { modules } from '../src/data/module-meta.js'
+import { expectLayerSettled } from './settled-layer.js'
 
 const moduleIds = modules.map((module) => module.id)
 const moduleNames = new Map(modules.map((module) => [module.id, module.name]))
@@ -36,13 +37,9 @@ test.describe('module accessibility', () => {
         if (moduleId === 'menu') await page.getByRole('button', { name: 'Project actions' }).click()
         if (moduleId === 'popover') await page.locator('#examples').getByRole('button', { name: 'Filters' }).first().click()
         if (moduleId === 'toast') await page.getByRole('button', { name: 'Show toast' }).click()
-        await page.waitForTimeout(250)
         const layer = { tooltip: '[data-radix-popper-content-wrapper]', menu: '[role="menu"]', popover: '.teal-popper-content[role="dialog"]', toast: 'li[data-state="open"]' }[moduleId]
-        if (layer) {
-          await expect(page.locator(layer).first()).toBeVisible()
-          // A slow host can still be fading the layer in, and axe would measure half-faded text.
-          await expect.poll(() => page.locator(layer).first().evaluate((node) => node.getAnimations({ subtree: true }).filter((item) => item.playState === 'running' && item.effect?.getComputedTiming().iterations !== Infinity).length)).toBe(0)
-        }
+        if (layer) await expectLayerSettled(page.locator(layer).first())
+        else await page.waitForTimeout(250)
       }
 
       // Wait for the related-module cards' padded hit areas before axe measures them.
