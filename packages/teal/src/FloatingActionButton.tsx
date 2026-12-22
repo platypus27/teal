@@ -166,7 +166,7 @@ export const FloatingActionButton = forwardRef<HTMLButtonElement, FloatingAction
           onKeyDown={(event) => {
             if (event.key === 'Escape' && isOpen) setOpen(false)
           }}
-          className="teal-focus-ring teal-u-inline-flex teal-u-size-14 teal-u-shrink-0 teal-u-items-center teal-u-justify-center teal-u-rounded-full teal-action teal-u-bg-primary teal-u-text-on-primary hover:teal-u-bg-primary-hover active:teal-u-scale-95 motion-reduce:teal-u-transform-none"
+          className="teal-focus-ring teal-u-inline-flex teal-u-size-14 teal-u-shrink-0 teal-u-items-center teal-u-justify-center teal-u-rounded-full teal-action teal-u-bg-primary teal-u-text-on-primary hover:teal-u-bg-primary-hover active:teal-u-scale-95 motion-reduce:active:teal-u-scale-100"
         >
           {isOpen
             ? (openIcon ?? <X aria-hidden="true" className="teal-u-size-[var(--teal-icon-lg)]" />)
@@ -235,7 +235,7 @@ export const FloatingActionButton = forwardRef<HTMLButtonElement, FloatingAction
         type={type}
         aria-label={label}
         className={cn(
-          'teal-focus-ring teal-u-fixed teal-u-z-[var(--teal-z-fab,var(--teal-z-overlay))] teal-u-inline-flex teal-u-items-center teal-u-justify-center teal-u-gap-2 teal-action teal-u-bg-primary teal-u-text-on-primary hover:teal-u-bg-primary-hover active:teal-u-scale-95 motion-reduce:teal-u-transform-none',
+          'teal-focus-ring teal-u-fixed teal-u-z-[var(--teal-z-fab,var(--teal-z-overlay))] teal-u-inline-flex teal-u-items-center teal-u-justify-center teal-u-gap-2 teal-action teal-u-bg-primary teal-u-text-on-primary hover:teal-u-bg-primary-hover active:teal-u-scale-95 motion-reduce:active:teal-u-scale-100',
           extendedLabel ? 'teal-u-h-14 teal-u-rounded-2xl teal-u-px-5 teal-u-text-sm teal-u-font-bold' : 'teal-u-size-14 teal-u-rounded-full',
           positionClasses[position],
           className,

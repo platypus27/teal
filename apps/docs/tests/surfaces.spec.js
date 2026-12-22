@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import { expect, test } from '@playwright/test'
 
 // The surface rules (ADR-0015) in a real browser: text on glass keeps WCAG AA
@@ -122,6 +123,24 @@ async function paintedColour(page, clip) {
     context.drawImage(image, 0, 0, 1, 1)
     return Array.from(context.getImageData(0, 0, 1, 1).data.slice(0, 3))
   }, shot)
+}
+
+/** CIELAB lightness of 8px spots down a column of the page. */
+async function paintedColumn(page, { x, y, height }) {
+  const shot = (await page.screenshot({ scale: 'css', clip: { x, y, width: 8, height } })).toString('base64')
+  const colours = await page.evaluate(async (shot) => {
+    const image = new Image()
+    image.src = `data:image/png;base64,${shot}`
+    await image.decode()
+    const canvas = Object.assign(document.createElement('canvas'), { width: 8, height: image.height })
+    const context = canvas.getContext('2d', { willReadFrequently: true })
+    context.drawImage(image, 0, 0)
+    return Array.from({ length: Math.floor(image.height / 8) }, (_, row) => {
+      const { data } = context.getImageData(0, row * 8, 8, 8)
+      return [0, 1, 2].map((channel) => { let sum = 0; for (let i = channel; i < data.length; i += 4) sum += data[i]; return sum / 64 })
+    })
+  }, shot)
+  return colours.map(lightnessOf)
 }
 
 /** The greeting panel, read in its empty bottom padding. */
@@ -478,6 +497,101 @@ test('a focused field shows one ring, also when it is invalid or in a group', as
     await input.blur()
   }
 })
+
+/** Leaves only what an app without Tailwind gets: the package styles, with no reset and no utilities of its own. */
+async function withPackageStylesOnly(page) {
+  await page.evaluate(() => document.querySelectorAll('link[rel="stylesheet"], style').forEach((sheet) => sheet.remove()))
+  await page.addStyleTag({ path: fileURLToPath(new URL('../../../packages/teal/dist/styles.css', import.meta.url)) })
+  await page.addStyleTag({ content: STILL })
+}
+
+for (const [styles, reducedMotion] of [['with the docs styles', 'no-preference'], ['with only the package styles', 'no-preference'], ['with reduced motion', 'reduce']]) {
+  test(`controls inside a field sit in its middle, ${styles}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion })
+    await openScene(page, 'scene=layer&layer=field-controls')
+    if (styles.includes('only')) await withPackageStylesOnly(page)
+    const found = await page.locator('#layer input').evaluateAll((inputs) => inputs.map((input) => {
+      const control = Array.from(input.parentElement.querySelectorAll('*')).find((node) => getComputedStyle(node).position === 'absolute')
+      const middle = (node) => { const box = node.getBoundingClientRect(); return box.top + box.height / 2 }
+      return { name: input.getAttribute('aria-label') ?? 'Due', off: control ? Math.abs(middle(control) - middle(input)) : null }
+    }))
+    expect(found).toHaveLength(11)
+    for (const { name, off } of found) {
+      expect(off, `${name} has a control`).not.toBeNull()
+      expect(off, name).toBeLessThanOrEqual(0.5)
+    }
+  })
+}
+
+test('reduced motion stops the press effect of a button and leaves its place alone', async ({ page }) => {
+  const placed = async (reducedMotion) => {
+    await page.emulateMedia({ reducedMotion })
+    await openContent(page, 'content-text', 1280)
+    const arrow = page.getByRole('button', { name: 'Next slide' })
+    const before = await arrow.boundingBox()
+    await arrow.hover()
+    await page.mouse.down()
+    const pressed = await arrow.boundingBox()
+    await page.mouse.up()
+    return { before, pressed }
+  }
+  const moving = await placed('no-preference')
+  const still = await placed('reduce')
+  expect(still.before.y).toBeCloseTo(moving.before.y, 0)
+  expect(moving.pressed.width).toBeLessThan(moving.before.width)
+  expect(still.pressed.width).toBe(still.before.width)
+})
+
+test('a dialog opens in the middle of an app that has only the package styles', async ({ page }) => {
+  await openScene(page, 'scene=dialog')
+  await withPackageStylesOnly(page)
+  const box = await page.getByRole('dialog').boundingBox()
+  const { width, height } = await page.evaluate(() => ({ width: document.documentElement.clientWidth, height: window.innerHeight }))
+  expect(Math.abs(box.x + box.width / 2 - width / 2)).toBeLessThanOrEqual(1)
+  expect(Math.abs(box.y + box.height / 2 - height / 2)).toBeLessThanOrEqual(1)
+})
+
+test('a bar in the flow of the page is solid, and shows its parent inside glass', async ({ page }) => {
+  await openScene(page, 'scene=layer&layer=flow-bars')
+  for (const id of ['top-bar', 'sidebar', 'action-bar', 'sticky-header']) await expectSolid(page.getByTestId(id))
+  await expect(page.getByTestId('sidebar')).toHaveCSS('border-inline-end-width', '1px')
+  await openScene(page, 'scene=dashboard')
+  const nested = page.locator('header.teal-glass .teal-flow-bar')
+  expect(await alphaOf(nested)).toBe(0)
+})
+
+for (const theme of ['light', 'dark']) {
+  test(`a strong shape leaves no band behind a dialog, menu or popover, ${theme}`, async ({ page, browserName }) => {
+    await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' })
+    for (const layer of ['dialog', 'menu', 'popover']) {
+      const painted = await openGlassScene(page, `scene=layer&layer=${layer}`, browserName)
+      if (layer !== 'dialog') await press('button')(page)
+      const panel = page.locator('.teal-glass-thick').last()
+      const box = await panel.boundingBox()
+      const steps = {}
+      for (const behind of ['page', 'button', 'table']) {
+        await page.locator('[data-scene-art]').evaluate((art, { behind, box }) => {
+          const shapes = {
+            page: [],
+            button: [`left:${box.x - 40}px;width:${box.width + 80}px;top:${box.y + box.height / 2 - 22}px;height:44px;border-radius:11px;background:var(--teal-color-primary)`],
+            table: Array.from({ length: 20 }, (_, row) => `left:0;right:0;top:${row * 80}px;height:40px;background:var(--teal-color-surface-container-highest)`),
+          }
+          art.style.background = 'var(--teal-surface-page)'
+          art.innerHTML = shapes[behind].map((style) => `<div style="position:absolute;${style}"></div>`).join('')
+        }, { behind, box })
+        const hidden = await page.addStyleTag({ content: '#layer > *, .teal-glass-thick * { visibility: hidden !important; }' })
+        // A column of 8px spots down the middle, away from the edges.
+        const spots = await paintedColumn(page, { x: Math.round(box.x + box.width / 2), y: Math.round(box.y) + 8, height: Math.floor(Math.min(box.height, 900) - 16) })
+        await hidden.evaluate((node) => node.remove())
+        steps[behind] = Math.max(...spots.map((_, start) => { const near = spots.slice(start, start + 6); return Math.max(...near) - Math.min(...near) }))
+      }
+      if (painted) expect(steps.button, `${layer}: the button behind it reaches the panel`).toBeGreaterThan(steps.page)
+      // Largest change of CIELAB lightness over 40px. At 12px of blur it was 11 to 19.
+      expect(steps.button, `${layer} over a button`).toBeLessThanOrEqual(2)
+      expect(steps.table, `${layer} over a striped table`).toBeLessThanOrEqual(2)
+    }
+  })
+}
 
 test('the page wash is opt-in and ships in the package styles', async ({ page }) => {
   const paint = () => page.locator('h1').evaluate((element) => {

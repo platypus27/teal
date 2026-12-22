@@ -248,6 +248,10 @@ export default {
       "token": "--teal-glass-blur"
     },
     {
+      "name": "Glass blur, dialogs and popups",
+      "token": "--teal-glass-blur-wide"
+    },
+    {
       "name": "Glass saturation",
       "token": "--teal-glass-saturation"
     },

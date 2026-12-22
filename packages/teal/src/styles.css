@@ -1,5 +1,23 @@
 @import './tokens.css';
 
+/* Tailwind's transforms, rings and shadows read these variables. Here they stop inheriting, so a shifted
+   parent does not shift its children again. The registrations equal Tailwind 4's own,
+   because the last one on the page wins. scripts/variable-fallbacks.mjs gives each
+   read its default, so an app needs no Tailwind and one that has it keeps its values. */
+@property --tw-ring-color { syntax: "*"; inherits: false; }
+@property --tw-ring-inset { syntax: "*"; inherits: false; }
+@property --tw-ring-offset-color { syntax: "*"; inherits: false; initial-value: #fff; }
+@property --tw-ring-offset-shadow { syntax: "*"; inherits: false; initial-value: 0 0 #0000; }
+@property --tw-ring-offset-width { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --tw-ring-shadow { syntax: "*"; inherits: false; initial-value: 0 0 #0000; }
+@property --tw-rotate { syntax: "*"; inherits: false; }
+@property --tw-scale-x { syntax: "*"; inherits: false; initial-value: 1; }
+@property --tw-scale-y { syntax: "*"; inherits: false; initial-value: 1; }
+@property --tw-scroll-snap-strictness { syntax: "*"; inherits: false; initial-value: proximity; }
+@property --tw-shadow { syntax: "*"; inherits: false; initial-value: 0 0 #0000; }
+@property --tw-translate-x { syntax: "*"; inherits: false; initial-value: 0; }
+@property --tw-translate-y { syntax: "*"; inherits: false; initial-value: 0; }
+
 @tailwind components;
 @tailwind utilities;
 
@@ -67,6 +85,13 @@
     border-top: 1px solid color-mix(in srgb, var(--teal-color-on-surface) 8%, transparent);
   }
 
+  /* A bar in the flow of the page: solid, with a hairline on the side its component names. */
+  .teal-flow-bar {
+    background: var(--teal-color-surface);
+    border: 0 solid var(--teal-border-subtle);
+    box-sizing: border-box;
+  }
+
   /* Glass: the one material for layers that float over something (ADR-0015).
      Tint, blur, edge and depth all come from tokens. */
   .teal-glass {
@@ -117,6 +142,13 @@
   /* The second strength, for layers that hold dense text: menus and dialogs. */
   .teal-glass-thick {
     --teal-glass-clear: var(--teal-glass-thick);
+  }
+
+  /* Dialogs and popups open over whatever the page has there, so they blur it away.
+     Panels, toolbars and tooltips keep the narrow blur. */
+  .teal-glass-modal,
+  .teal-popper-content:not(.teal-glass-inverse) {
+    --teal-glass-blur: var(--teal-glass-blur-wide);
   }
 
   .teal-glass-modal {
@@ -189,7 +221,7 @@
 
 /* No glass on glass. Solid: a layer inside glass, a popup over an open dialog,
    a popup opened from a panel, and a popup opened from another popup. A bar
-   inside glass lets its parent show. */
+   inside glass lets its parent show, and so does a bar in the flow of a panel. */
 .teal-glass .teal-glass,
 :root:has(:is([role='dialog'], [role='alertdialog'])[data-state='open']:not(.teal-popper-content)) .teal-popper-content.teal-glass,
 :root:has(.teal-glass:not(.teal-glass-bar, .teal-popper-content) :is([aria-haspopup], [role='combobox'])[aria-expanded='true']) .teal-popper-content.teal-glass,
@@ -199,6 +231,7 @@
   background: var(--teal-glass-solid);
 }
 
+.teal-glass .teal-flow-bar,
 .teal-glass .teal-glass-bar.teal-glass-bar {
   background: none;
   box-shadow: none;

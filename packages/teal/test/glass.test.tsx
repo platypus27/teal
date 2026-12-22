@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { ActionBar } from '../src/ActionBar'
 import { Alert } from '../src/Alert'
 import { AppShell, AppShellHeader, AppShellMain } from '../src/AppShell'
 import { Button } from '../src/Button'
@@ -9,18 +10,19 @@ import { Menu } from '../src/Menu'
 import { NavRail, NavRailItem } from '../src/NavRail'
 import { Select } from '../src/Select'
 import { Sidebar, SidebarItem } from '../src/Sidebar'
+import { StickyHeader } from '../src/StickyHeader'
 import { Table } from '../src/Table'
 import { toast, Toaster } from '../src/Toast'
 import { TopBar } from '../src/TopBar'
 
 describe('glass is one shared material for layers that float', () => {
-  it('covers app chrome: app bar, shell header, sidebar and nav rail', () => {
+  it('covers app chrome that content scrolls under: app bar, shell header, floating sidebar and rails', () => {
     render(
       <AppShell>
         <AppShellHeader data-testid="shell-header" />
         <AppShellMain>
           <TopBar data-testid="top-bar" />
-          <Sidebar aria-label="Workspace" />
+          <Sidebar floating aria-label="Workspace" />
           <NavRail aria-label="Primary" />
         </AppShellMain>
       </AppShell>,
@@ -30,6 +32,21 @@ describe('glass is one shared material for layers that float', () => {
     expect(screen.getByTestId('top-bar')).toHaveClass('teal-glass')
     expect(screen.getByRole('navigation', { name: 'Workspace' })).toHaveClass('teal-glass')
     expect(screen.getByRole('navigation', { name: 'Primary' })).toHaveClass('teal-glass')
+  })
+
+  it('leaves bars in the flow of the page solid', () => {
+    render(
+      <>
+        <TopBar sticky={false} data-testid="top-bar" />
+        <Sidebar aria-label="Workspace" />
+        <ActionBar label="Row actions" />
+        <StickyHeader data-testid="header">Members</StickyHeader>
+      </>,
+    )
+    for (const bar of [screen.getByTestId('top-bar'), screen.getByRole('navigation', { name: 'Workspace' }), screen.getByRole('region', { name: 'Row actions' }), screen.getByTestId('header')]) {
+      expect(bar).not.toHaveClass('teal-glass')
+      expect(bar).toHaveClass('teal-flow-bar')
+    }
   })
 
   it('covers popups: menus and select lists', async () => {
@@ -101,7 +118,7 @@ describe('glass has two strengths', () => {
     render(
       <>
         <TopBar data-testid="top-bar" />
-        <Sidebar aria-label="Workspace" />
+        <Sidebar floating aria-label="Workspace" />
         <NavRail aria-label="Primary" />
         <Card variant="glass" data-testid="panel" />
         <Toaster />

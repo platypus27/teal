@@ -179,7 +179,7 @@ One translucent material, the `teal-glass` class, for layers that float.
 
 ### When to switch glass off
 
-- The browser draws without a GPU. Blur then costs about 2 milliseconds a frame for each small panel. Teal cannot see this by itself, so the application has to check.
+- The browser draws without a GPU. Blur then costs about 2 milliseconds a frame for each small panel, and about 19 for a dialog. Teal cannot see this by itself, so the application has to check.
 - The page needs more than four blurred surfaces over a moving scene.
 - Do not set it for dark mode, for small screens, or to fix contrast. Those already work, and a contrast problem deserves a bug report.
 
@@ -233,6 +233,7 @@ Override these supported CSS properties at `:root` to tune Teal without rewritin
 - **Glass muted ink** - `--teal-glass-muted`
 - **Glass solid fallback** - `--teal-glass-solid`
 - **Glass blur** - `--teal-glass-blur`
+- **Glass blur, dialogs and popups** - `--teal-glass-blur-wide`
 - **Glass saturation** - `--teal-glass-saturation`
 - **Glass brightness** - `--teal-glass-brightness`
 - **Glass brightness over content** - `--teal-glass-brightness-content`

@@ -1,6 +1,8 @@
 import { forwardRef, type ReactNode } from 'react'
 import { catalogIcon } from './catalog-icons'
+import { cn } from './cn'
 import { HealthIndicator, type HealthIndicatorStatus } from './HealthIndicator'
+import { barClasses } from './layer-classes'
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarItem, SidebarSection } from './Sidebar'
 
 export interface EcosystemRailHome {
@@ -62,7 +64,7 @@ export const EcosystemRail = forwardRef<HTMLElement, EcosystemRailProps>(functio
   }
 
   return (
-    <Sidebar ref={ref} aria-label={ariaLabel} className={className} mode={mode} side={side}>
+    <Sidebar ref={ref} aria-label={ariaLabel} className={cn(barClasses, className)} mode={mode} side={side}>
       {brand ? <SidebarHeader>{brand}</SidebarHeader> : null}
       <SidebarContent>
         <SidebarSection label="Ecosystem">
