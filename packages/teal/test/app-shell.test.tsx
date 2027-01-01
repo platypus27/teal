@@ -19,16 +19,18 @@ describe('AppShell', () => {
     const shell = screen.getByTestId('shell')
     expect(shell.className).toContain('teal-u-grid')
     expect(shell.className).toContain('teal-u-min-h-dvh')
-    expect(shell.style.gridTemplateAreas).toContain('"sidebar main"')
+    expect(shell).toHaveClass('teal-app-shell')
+    expect(shell.getAttribute('style')).toBeNull()
   })
 
   it('places each region in its named grid area', () => {
     renderShell()
 
-    expect(screen.getByText('Header').style.gridArea).toBe('header')
-    expect(screen.getByText('Sidebar').style.gridArea).toBe('sidebar')
-    expect(screen.getByText('Main').style.gridArea).toBe('main')
-    expect(screen.getByText('Footer').style.gridArea).toBe('footer')
+    expect(screen.getByText('Header')).toHaveClass('teal-app-shell-header')
+    expect(screen.getByText('Sidebar')).toHaveClass('teal-app-shell-sidebar')
+    expect(screen.getByText('Main')).toHaveClass('teal-app-shell-main')
+    expect(screen.getByText('Footer')).toHaveClass('teal-app-shell-footer')
+    for (const region of ['Header', 'Main', 'Footer']) expect(screen.getByText(region).style.gridArea, region).toBe('')
   })
 
   it('uses semantic landmarks for the regions', () => {
@@ -46,7 +48,8 @@ describe('AppShell', () => {
         <AppShellSidebar data-testid="sidebar">Sidebar</AppShellSidebar>
       </AppShell>,
     )
-    expect(screen.getByTestId('sidebar').style.width).toBe('256px')
+    expect(screen.getByTestId('sidebar').style.getPropertyValue('--teal-prop-width')).toBe('256px')
+    expect(screen.getByTestId('sidebar').style.width).toBe('')
 
     render(
       <AppShell>
@@ -55,7 +58,7 @@ describe('AppShell', () => {
         </AppShellSidebar>
       </AppShell>,
     )
-    expect(screen.getByTestId('wide').style.width).toBe('20rem')
+    expect(screen.getByTestId('wide').style.getPropertyValue('--teal-prop-width')).toBe('20rem')
   })
 
   it('keeps the main region shrinkable inside the grid', () => {

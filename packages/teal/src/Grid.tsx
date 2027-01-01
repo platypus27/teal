@@ -1,6 +1,7 @@
 import { forwardRef, type ElementType } from 'react'
 import { cn } from './cn'
 import type { PolymorphicComponent, PolymorphicProps } from './polymorphic'
+import { pixels, propStyle, spacing } from './prop-style'
 
 export interface GridOwnProps {
   /** Fixed column count, rendered as `repeat(n, minmax(0, 1fr))`. Ignored when `minChildWidth` is set. */
@@ -17,22 +18,19 @@ const GridImpl = forwardRef<HTMLElement, GridProps<ElementType>>(function Grid(
   { as: Component = 'div', className, columns, gap, minChildWidth, style, ...props },
   ref,
 ) {
-  const gridTemplateColumns = minChildWidth
-    ? `repeat(auto-fit, minmax(${typeof minChildWidth === 'number' ? `${minChildWidth}px` : minChildWidth}, 1fr))`
+  const template = minChildWidth
+    ? `repeat(auto-fit, minmax(${pixels(minChildWidth)}, 1fr))`
     : columns
       ? `repeat(${columns}, minmax(0, 1fr))`
       : undefined
+  const own = propStyle({ columns: template, gap: spacing(gap) }, style)
 
   return (
     <Component
       // ElementType does not model the per-element ref; the public type carries it.
       ref={ref as never}
-      className={cn('teal-u-grid', className)}
-      style={{
-        gridTemplateColumns,
-        gap: typeof gap === 'number' ? `${gap * 0.25}rem` : gap,
-        ...style,
-      }}
+      className={cn('teal-u-grid', own.className, className)}
+      style={own.style}
       {...props}
     />
   )

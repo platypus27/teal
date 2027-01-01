@@ -14,6 +14,7 @@ import {
   type RefAttributes,
 } from 'react'
 import { cn } from './cn'
+import { propStyle } from './prop-style'
 import { isRtl } from './is-rtl'
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value))
@@ -58,11 +59,12 @@ const ResizablePanelImpl = forwardRef<HTMLDivElement, InternalPanelProps>(functi
   delete props.defaultSize
   delete props.minSize
   delete props.maxSize
+  const own = propStyle({ 'flex-basis': `${_size ?? 0}%` }, style)
   return (
     <div
       ref={ref}
-      className={cn('teal-u-overflow-auto', className)}
-      style={{ flexGrow: 0, flexShrink: 0, flexBasis: `${_size ?? 0}%`, minWidth: 0, minHeight: 0, ...style }}
+      className={cn('teal-u-overflow-auto teal-u-grow-0 teal-u-shrink-0 teal-u-min-h-0 teal-u-min-w-0', own.className, className)}
+      style={own.style}
       {...props}
     />
   )

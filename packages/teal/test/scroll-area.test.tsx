@@ -28,8 +28,10 @@ describe("ScrollArea", () => {
 			</ScrollArea>,
 		);
 
-		// jsdom resolves rem in computed styles (12rem -> 192px), so assert the
-		// specified inline declaration rather than a computed value.
-		expect((container.firstChild as HTMLElement).style.maxHeight).toBe("12rem");
+		// A class reads the variable, so the app's class can change the height.
+		const root = container.firstChild as HTMLElement;
+		expect(root).toHaveClass("teal-prop-max-height");
+		expect(root.style.getPropertyValue("--teal-prop-max-height")).toBe("12rem");
+		expect(root.style.maxHeight).toBe("");
 	});
 });

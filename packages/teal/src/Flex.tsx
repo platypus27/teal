@@ -1,6 +1,7 @@
 import { forwardRef, type ElementType } from 'react'
 import { cn } from './cn'
 import type { PolymorphicComponent, PolymorphicProps } from './polymorphic'
+import { propStyle, spacing } from './prop-style'
 
 type FlexDirection = 'row' | 'row-reverse' | 'column' | 'column-reverse'
 type FlexAlign = 'start' | 'center' | 'end' | 'stretch' | 'baseline'
@@ -30,27 +31,30 @@ const directionClasses: Record<FlexDirection, string> = {
   'column-reverse': 'teal-u-flex-col-reverse',
 }
 
-const alignValues: Record<FlexAlign, string> = {
-  start: 'flex-start',
-  center: 'center',
-  end: 'flex-end',
-  stretch: 'stretch',
-  baseline: 'baseline',
+// Static class names so the Tailwind build can scan them.
+const alignClasses: Record<FlexAlign, string> = {
+  start: 'teal-u-items-start',
+  center: 'teal-u-items-center',
+  end: 'teal-u-items-end',
+  stretch: 'teal-u-items-stretch',
+  baseline: 'teal-u-items-baseline',
 }
 
-const justifyValues: Record<FlexJustify, string> = {
-  start: 'flex-start',
-  center: 'center',
-  end: 'flex-end',
-  between: 'space-between',
-  around: 'space-around',
-  evenly: 'space-evenly',
+const justifyClasses: Record<FlexJustify, string> = {
+  start: 'teal-u-justify-start',
+  center: 'teal-u-justify-center',
+  end: 'teal-u-justify-end',
+  between: 'teal-u-justify-between',
+  around: 'teal-u-justify-around',
+  evenly: 'teal-u-justify-evenly',
 }
 
 const FlexImpl = forwardRef<HTMLElement, FlexProps<ElementType>>(function Flex(
   { as: Component = 'div', align, className, direction = 'row', gap, inline = false, justify, style, wrap = false, ...props },
   ref,
 ) {
+  const own = propStyle({ gap: spacing(gap) }, style)
+
   return (
     <Component
       // ElementType does not model the per-element ref; the public type carries it.
@@ -58,15 +62,13 @@ const FlexImpl = forwardRef<HTMLElement, FlexProps<ElementType>>(function Flex(
       className={cn(
         inline ? 'teal-u-inline-flex' : 'teal-u-flex',
         directionClasses[direction as FlexDirection],
+        align && alignClasses[align as FlexAlign],
+        justify && justifyClasses[justify as FlexJustify],
         wrap && 'teal-u-flex-wrap',
+        own.className,
         className,
       )}
-      style={{
-        gap: typeof gap === 'number' ? `${gap * 0.25}rem` : gap,
-        alignItems: align ? alignValues[align as FlexAlign] : undefined,
-        justifyContent: justify ? justifyValues[justify as FlexJustify] : undefined,
-        ...style,
-      }}
+      style={own.style}
       {...props}
     />
   )

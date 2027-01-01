@@ -134,6 +134,9 @@ function DocsSidebar({ navOpen, setNavOpen }) {
             <SidebarItem as={NavLink} to="/foundations" active={active('/foundations')} onClick={() => setNavOpen(false)}>
               Foundations
             </SidebarItem>
+            <SidebarItem as={NavLink} to="/moving-from-1x" active={active('/moving-from-1x')} onClick={() => setNavOpen(false)}>
+              Moving from 1.x
+            </SidebarItem>
             <SidebarItem as={NavLink} to="/changelog" active={active('/changelog')} onClick={() => setNavOpen(false)}>
               Changelog
             </SidebarItem>

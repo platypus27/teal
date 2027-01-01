@@ -23,6 +23,13 @@ const staticEntries = [
     keywords: 'tokens color typography shape elevation motion dark mode theme',
   },
   {
+    to: '/moving-from-1x',
+    title: 'Moving from 1.x',
+    group: 'Start',
+    description: 'Put your resets in a lower layer and declare the order of your layers first.',
+    keywords: 'migrate upgrade 2.0 layers cascade layer reset preflight tailwind class wins specificity',
+  },
+  {
     to: '/changelog',
     title: 'Changelog',
     group: 'Start',
@@ -196,7 +203,7 @@ function PaletteBody({ onClose }) {
           onKeyDown={onKeyDown}
           placeholder="Search the docs..."
           aria-label="Search the docs"
-          className="h-full min-h-0 rounded-none border-transparent bg-transparent py-4 pl-12 pr-14 text-base shadow-none focus-visible:border-transparent focus-visible:ring-0"
+          className="h-full min-h-0 rounded-none border-transparent bg-transparent py-4 pl-12 pr-14 text-base shadow-none focus-visible:border-transparent focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-primary"
         />
       </div>
       <div className="max-h-[min(20rem,45vh)] overflow-y-auto p-2">

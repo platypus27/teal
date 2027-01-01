@@ -1,7 +1,6 @@
 import {
   forwardRef,
   useState,
-  type CSSProperties,
   type HTMLAttributes,
   type ReactElement,
   type ReactNode,
@@ -9,6 +8,7 @@ import {
   type UIEvent,
 } from 'react'
 import { cn } from './cn'
+import { pixels, propStyle } from './prop-style'
 
 export interface VirtualListProps<Item> extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
   /** Height of the scrollable viewport in pixels. */
@@ -41,6 +41,7 @@ function VirtualListRender<Item>(
   ref: Ref<HTMLDivElement>,
 ) {
   const [scrollTop, setScrollTop] = useState(0)
+  const own = propStyle({ height: pixels(height) }, style)
 
   const firstVisible = Math.floor(scrollTop / itemHeight)
   const startIndex = Math.max(0, firstVisible - overscan)
@@ -58,8 +59,8 @@ function VirtualListRender<Item>(
       aria-label={label}
       tabIndex={0}
       onScroll={handleScroll}
-      style={{ height, ...style } as CSSProperties}
-      className={cn('teal-focus-ring teal-u-overflow-y-auto teal-u-rounded-xl', className)}
+      style={own.style}
+      className={cn('teal-focus-ring teal-u-overflow-y-auto teal-u-rounded-xl', own.className, className)}
       {...props}
     >
       <div style={{ height: items.length * itemHeight, position: 'relative' }}>

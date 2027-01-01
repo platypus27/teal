@@ -52,6 +52,11 @@ libraries.
   are generated from them.
 - Every module ships TypeScript declarations, keyboard interaction support, and
   visible focus states; new modules must meet the same bar.
+- A class an app passes must win over Teal's own: the stylesheet is in `@layer teal`,
+  and a prop that sets a style property uses `propStyle` (`src/prop-style.ts`), not
+  an inline `style`. A new export needs a fixture in `apps/docs/src/fixtures`, and an
+  inline style that cannot be a class needs an entry, with a reason, in
+  `apps/docs/tests/support/app-class-wins-exemptions.js`.
 - Design decisions are recorded as ADRs in `docs/adr/`.
 - Commit messages follow `<action>: <description>` (for example
   `fix(docs): correct module count in README`).

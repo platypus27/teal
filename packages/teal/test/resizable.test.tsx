@@ -21,7 +21,7 @@ function renderGroup(props?: { direction?: 'horizontal' | 'vertical' }) {
 }
 
 function flexBasis(element: HTMLElement) {
-  return Number.parseFloat(element.style.flexBasis)
+  return Number.parseFloat(element.style.getPropertyValue('--teal-prop-flex-basis'))
 }
 
 describe('Resizable', () => {

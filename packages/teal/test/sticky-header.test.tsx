@@ -59,7 +59,10 @@ describe('StickyHeader', () => {
 
   it('positions the sticky header at the given offset', () => {
     render(<StickyHeader data-testid="header" offset={56} />)
-    expect(screen.getByTestId('header').style.top).toBe('56px')
+    const header = screen.getByTestId('header')
+    expect(header).toHaveClass('teal-prop-top')
+    expect(header.style.getPropertyValue('--teal-prop-top')).toBe('56px')
+    expect(header.style.top).toBe('')
   })
 
   it('accounts for the offset in the observer root margin', () => {

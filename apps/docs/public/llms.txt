@@ -6,6 +6,7 @@
 
 - [Getting started](/): installation, Tailwind preset, fonts, and theming.
 - [Foundations](/foundations): semantic color, typography, shape, and motion tokens.
+- [Moving from 1.x](/moving-from-1x): resets in a lower layer, and the order of your layers, for Teal 2.
 - [Changelog](/changelog): versioned changes to @kryv/teal.
 
 ## Modules

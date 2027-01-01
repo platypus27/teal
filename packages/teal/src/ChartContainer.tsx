@@ -1,5 +1,6 @@
 import { forwardRef, useContext, useState, type HTMLAttributes, type ReactNode, type SVGAttributes } from 'react'
 import { cn } from './cn'
+import { pixels, propStyle } from './prop-style'
 import { chartRule, chartText, NaturalWidthContext } from './chart-marks'
 import { hoverClasses, tableHeadClasses } from './content-classes'
 
@@ -92,11 +93,13 @@ export const ChartContainer = forwardRef<HTMLDivElement, ChartContainerProps>(fu
     onShowDataTableChange?.(!show)
   }
 
+  const own = propStyle({ 'max-width': pixels(naturalWidth) }, style)
+
   return (
     <div
       ref={ref}
-      className={cn('teal-u-relative teal-u-inline-block', naturalWidth ? 'teal-u-w-full' : 'teal-u-max-w-full', className)}
-      style={{ maxWidth: naturalWidth, ...style }}
+      className={cn('teal-u-relative teal-u-inline-block', naturalWidth ? 'teal-u-w-full' : 'teal-u-max-w-full', own.className, className)}
+      style={own.style}
       {...props}
     >
       <svg

@@ -69,6 +69,22 @@ doubling as test fixtures — any behavior change should update or add a demo
 so it is covered. Retries stay disabled: fix flakes at their cause rather
 than masking them.
 
+### A class an app passes always wins
+
+`apps/docs/tests/app-class-wins.spec.js` goes through every export of the
+package. The page `/cascade-fixtures?c=<Export>` renders the component in its
+variants with an app class on every prop that takes one, and the test reads the
+computed style in desktop and phone widths, light and dark, at rest, hover,
+active and keyboard focus, with the app stylesheet before and after Teal's. An
+export without a fixture in `apps/docs/src/fixtures` fails, so a new component
+cannot skip it. A declaration Teal writes into the `style` attribute, and
+that a class therefore cannot beat, fails too unless it is listed one by one,
+with a reason, in `apps/docs/tests/support/app-class-wins-exemptions.js`.
+The forced-colors and reduced-motion rules that stay `!important` are checked in
+`app-class-wins-accessibility.spec.js`; layered apps in
+`app-class-wins-layers.spec.js`, and token overrides in
+`app-class-wins-tokens.spec.js`.
+
 ## Generated output
 
 ```bash

@@ -7,6 +7,7 @@ const HomePage = lazy(() => import('./pages/HomePage.jsx').then((module) => ({ d
 const FoundationsPage = lazy(() =>
   import('./pages/FoundationsPage.jsx').then((module) => ({ default: module.FoundationsPage })),
 )
+const MovingPage = lazy(() => import('./pages/MovingPage.jsx').then((module) => ({ default: module.MovingPage })))
 const ChangelogPage = lazy(() =>
   import('./pages/ChangelogPage.jsx').then((module) => ({ default: module.ChangelogPage })),
 )
@@ -26,6 +27,9 @@ const OverlayLayeringPage = lazy(() =>
 )
 const SurfaceScenesPage = lazy(() =>
   import('./pages/SurfaceScenesPage.jsx').then((module) => ({ default: module.SurfaceScenesPage })),
+)
+const CascadeFixturesPage = lazy(() =>
+  import('./pages/CascadeFixturesPage.jsx').then((module) => ({ default: module.CascadeFixturesPage })),
 )
 
 function PageLoader() {
@@ -71,12 +75,28 @@ export default function App() {
           </Suspense>
         }
       />
+      <Route
+        path="cascade-fixtures"
+        element={
+          <Suspense fallback={<PageLoader />}>
+            <CascadeFixturesPage />
+          </Suspense>
+        }
+      />
       <Route element={<Layout />}>
         <Route
           index
           element={
             <Suspense fallback={<PageLoader />}>
               <HomePage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="moving-from-1x"
+          element={
+            <Suspense fallback={<PageLoader />}>
+              <MovingPage />
             </Suspense>
           }
         />

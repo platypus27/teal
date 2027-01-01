@@ -8,7 +8,9 @@ import process from 'node:process'
 const BUDGETS = {
   totalJs: 560_000,
   largestModule: 18_000,
-  stylesCss: 75_000,
+  // 75_000 before ADR-0016. The cascade layer adds about 0.2 KB, and the classes that replace
+  // inline styles (teal-prop-*, teal-app-shell*) and the utilities they use add about 1.6 KB.
+  stylesCss: 77_500,
 }
 
 const distDir = new URL('../dist', import.meta.url).pathname

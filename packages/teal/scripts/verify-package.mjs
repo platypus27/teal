@@ -4,6 +4,7 @@ import { createServer } from 'node:http'
 import { promisify } from 'node:util'
 import { resolve } from 'node:path'
 import { chromium } from 'playwright'
+import postcss from 'postcss'
 
 const exec = promisify(execFile)
 const root = resolve(import.meta.dirname, '..')
@@ -16,7 +17,17 @@ async function run(command, args, cwd = workspaceRoot) {
   if (stderr) process.stderr.write(stderr)
 }
 
-async function verifyCompiledConsumer(consumer) {
+/** The cascade layers of a stylesheet in the order they first appear at the top level, by statement or by block. */
+function layerOrder(css) {
+  const names = []
+  for (const node of postcss.parse(css).nodes) {
+    if (node.type !== 'atrule' || node.name !== 'layer') continue
+    for (const name of node.params.split(',').map((part) => part.trim()).filter(Boolean)) if (!names.includes(name)) names.push(name)
+  }
+  return names
+}
+
+async function verifyCompiledConsumer(consumer, layered) {
   const directory = resolve(consumer, 'dist')
   const server = createServer(async (request, response) => {
     const pathname = new URL(request.url ?? '/', 'http://localhost').pathname
@@ -88,6 +99,29 @@ async function verifyCompiledConsumer(consumer) {
     }
     if (new Set(styles.overrideBackgrounds).size !== styles.overrideBackgrounds.length) {
       throw new Error(`Complete CSS color formats did not produce distinct colors: ${JSON.stringify(styles.overrideBackgrounds)}`)
+    }
+
+    // An app's class beats Teal's own for the same property, with its sheet before or after Teal's.
+    const appClasses = await page.evaluate(() => {
+      const read = (id) => {
+        const style = getComputedStyle(document.getElementById(id))
+        return { padding: `${style.paddingTop} ${style.paddingLeft}`, background: style.backgroundColor, radius: style.borderTopLeftRadius }
+      }
+      return { before: read('app-before-button'), after: read('app-after-button'), field: read('app-before-input'), plain: read('consumer-button') }
+    })
+    const wants = {
+      before: { padding: '13px 13px', background: 'rgb(1, 2, 3)', radius: '3px' },
+      after: { padding: '17px 17px', background: 'rgb(4, 5, 6)', radius: '5px' },
+      field: { padding: '13px 13px', background: 'rgb(1, 2, 3)', radius: '3px' },
+    }
+    for (const [name, want] of Object.entries(wants)) {
+      if (JSON.stringify(appClasses[name]) !== JSON.stringify(want)) {
+        throw new Error(`An app class did not win over Teal (${name}${layered ? ', layered app' : ''}): ${JSON.stringify(appClasses[name])}, wanted ${JSON.stringify(want)}`)
+      }
+    }
+    // The reset layer of a layered app sits below Teal's, so Teal's padding still holds on a button without an app class.
+    if (appClasses.plain.padding.startsWith('0px')) {
+      throw new Error(`A reset layer of the app beat Teal's own padding: ${JSON.stringify(appClasses.plain)}`)
     }
 
     await page.locator('#consumer-button').focus()
@@ -331,6 +365,8 @@ try {
 import { createRoot } from 'react-dom/client'
 import { useEffect, useState } from 'react'
 import { Alert, Avatar, Badge, Button, Card, Field, Input, Select, Switch, Table, Tabs } from '@kryv/teal'
+import './layers.css'
+import './before.css'
 import '@kryv/teal/styles.css'
 import './app.css'
 
@@ -369,6 +405,9 @@ function Harness() {
     ),
     React.createElement(Tabs, { 'aria-label': 'Consumer tabs', defaultValue: 'overview', items: [{ value: 'overview', label: 'Overview', content: 'Overview' }] }),
     React.createElement(Button, { id: 'consumer-button', variant: 'secondary' }, 'Continue'),
+    React.createElement(Button, { id: 'app-before-button', className: 'app-before' }, 'App class, sheet before Teal'),
+    React.createElement(Button, { id: 'app-after-button', className: 'app-after' }, 'App class, sheet after Teal'),
+    React.createElement(Input, { id: 'app-before-input', 'aria-label': 'App class on a field', className: 'app-before' }),
     React.createElement(Button, { id: 'consumer-disabled-button', disabled: true }, 'Unavailable'),
     React.createElement(Button, { asChild: true, id: 'consumer-anchor' },
       React.createElement('a', { href: '/anchor-target' }, 'Anchor action')),
@@ -400,7 +439,14 @@ function Harness() {
 }
 createRoot(document.getElementById('root')).render(React.createElement(Harness))
 `)
-    await writeFile(resolve(consumer, 'app.css'), '.bg-primary { background-color: rgb(255 0 255); }')
+    // The React 19 consumer is a layered app, the React 18 one is not. Both put a sheet of their own before
+    // and a sheet after Teal's, and both must see their class win. The layered one has a reset layer that
+    // must lose to Teal, and declares the order first, as the docs tell it to.
+    const layered = reactVersion === '19'
+    await writeFile(resolve(consumer, 'layers.css'), layered ? '@layer app-reset, teal-base, teal;\n' : '')
+    const reset = layered ? '@layer app-reset { button, input { padding: 0; border-width: 0; background: none; } }\n' : ''
+    await writeFile(resolve(consumer, 'before.css'), `${reset}.app-before { padding: 13px; background-color: rgb(1, 2, 3); border-radius: 3px; }\n`)
+    await writeFile(resolve(consumer, 'app.css'), '.bg-primary { background-color: rgb(255 0 255); }\n.app-after { padding: 17px; background-color: rgb(4, 5, 6); border-radius: 5px; }\n')
     await writeFile(resolve(consumer, 'tailwind-input.css'), '@tailwind utilities;')
     await writeFile(resolve(consumer, 'tailwind-content.html'), '<div class="bg-primary bg-teal-primary text-teal-on-primary"></div>')
     await writeFile(resolve(consumer, 'tailwind.config.js'), `import tealPreset from '@kryv/teal/tailwind-preset'
@@ -427,10 +473,18 @@ export default {
     for (const expected of ['--teal-radius-control', '--teal-color-primary', '.teal-focus-ring', '.teal-u-bg-primary']) {
       if (!builtCss.includes(expected)) throw new Error(`Packed consumer stylesheet is missing ${expected}`)
     }
+    // The bundler and the minifier may merge the order statement into the layer blocks, as Vite does, so the
+    // order is read as what the browser sees: the layers in the order they first appear at the top level.
+    // A reset layer of the app must come before Teal's, and Teal's base layer before its component layer.
+    const layers = layerOrder(builtCss)
+    const expectedLayers = reactVersion === '19' ? ['app-reset', 'teal-base', 'teal'] : ['teal-base', 'teal']
+    if (JSON.stringify(layers) !== JSON.stringify(expectedLayers)) {
+      throw new Error(`The built consumer stylesheet has the layers ${JSON.stringify(layers)}, wanted ${JSON.stringify(expectedLayers)}`)
+    }
     if (builtCss.includes('.bg-primary{--tw-bg-opacity')) {
       throw new Error('Packed component CSS leaked the legacy unnamespaced primary utility')
     }
-    await verifyCompiledConsumer(consumer)
+    await verifyCompiledConsumer(consumer, layered)
     await run(process.execPath, ['-e', "Promise.all([import('@kryv/teal/tailwind-preset'), import('@kryv/teal/styles.css', { with: { type: 'css' } }).catch(() => undefined)])"], consumer)
     const installedPackage = resolve(consumer, 'node_modules/@kryv/teal')
     await access(resolve(installedPackage, 'src/Button.tsx'))

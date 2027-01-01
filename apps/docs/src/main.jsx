@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import ReactDOM from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
+import './layers.css'
 import '@kryv/teal/styles.css'
 import '@kryv/teal/base.css'
 import '@fontsource/manrope/latin-400.css'

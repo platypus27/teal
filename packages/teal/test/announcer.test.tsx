@@ -8,7 +8,9 @@ describe('Announcer', () => {
     const status = screen.getByRole('status')
     expect(status).toHaveAttribute('aria-live', 'polite')
     expect(status).toHaveAttribute('aria-atomic', 'true')
-    expect(status).toHaveStyle({ position: 'absolute', width: '1px', height: '1px' })
+    // A class, not inline styles, so an app class can still change it.
+    expect(status).toHaveClass('teal-u-sr-only')
+    expect(status.getAttribute('style')).toBeNull()
     await waitFor(() => expect(status).toHaveTextContent('Profile saved'))
   })
 

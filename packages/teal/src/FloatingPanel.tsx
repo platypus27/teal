@@ -4,6 +4,7 @@ import { X } from 'lucide-react'
 import { IconButton } from './Button'
 import { cn } from './cn'
 import { layerRuleClasses, panelClasses } from './layer-classes'
+import { propStyle } from './prop-style'
 
 const anchorClasses = {
   'top-left': 'teal-u-start-4 teal-u-top-4',
@@ -66,6 +67,8 @@ export const FloatingPanel = forwardRef<HTMLDivElement, FloatingPanelProps>(func
 
   if (!isOpen) return null
 
+  const own = propStyle({ width })
+
   // Non-modal panel: the page stays interactive and focus is not trapped.
   return (
     <div
@@ -74,9 +77,10 @@ export const FloatingPanel = forwardRef<HTMLDivElement, FloatingPanelProps>(func
       aria-labelledby={titleId}
       data-anchor={anchor}
       onKeyDown={handleKeyDown}
-      style={{ width }}
+      style={own.style}
       className={cn(
         panelClasses,
+        own.className,
         'teal-u-fixed teal-u-z-[var(--teal-z-overlay)] teal-u-flex teal-u-max-h-[calc(100dvh-2rem)] teal-u-flex-col teal-u-rounded-2xl',
         anchorClasses[anchor],
         className,

@@ -4807,7 +4807,7 @@
       },
       {
         "defaultValue": "4",
-        "description": "Gap between columns and stacked items. Numbers follow the Tailwind spacing scale (n × 0.25rem); strings are used as-is.",
+        "description": "Gap between columns and stacked items. Numbers follow the Tailwind spacing scale (n × 0.25rem); strings are used as-is. A class that sets `column-gap` changes the columns only; the space between stacked items follows this prop.",
         "name": "gap",
         "required": false,
         "type": "string | number"

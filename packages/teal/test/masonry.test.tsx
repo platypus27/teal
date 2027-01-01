@@ -2,47 +2,59 @@ import { render, screen } from '@testing-library/react'
 import { Masonry } from '../src/Masonry'
 
 describe('Masonry', () => {
-  it('lays children out in two CSS columns by default', () => {
+  it('flows children into two columns by default, each wrapped to stay out of column breaks', () => {
     render(
       <Masonry data-testid="masonry">
-        <span>First</span>
-        <span>Second</span>
+        <p>One</p>
+        <p>Two</p>
       </Masonry>,
     )
-
     const masonry = screen.getByTestId('masonry')
-    expect(masonry.style.columnCount).toBe('2')
-    expect(masonry.style.columnGap).toBe('1rem')
-    expect(masonry).toContainElement(screen.getByText('First'))
+    expect(masonry).toHaveClass('teal-prop-column-count', 'teal-prop-column-gap')
+    expect(masonry.style.getPropertyValue('--teal-prop-column-count')).toBe('2')
+    expect(masonry.style.getPropertyValue('--teal-prop-column-gap')).toBe('1rem')
+    expect(screen.getByText('One').parentElement).toHaveClass('teal-u-break-inside-avoid')
   })
 
-  it('respects a fixed column count', () => {
-    render(<Masonry data-testid="masonry" columns={4} />)
-    expect(screen.getByTestId('masonry').style.columnCount).toBe('4')
-  })
-
-  it('switches to a minimum column width for responsive filling', () => {
-    render(<Masonry data-testid="masonry" minColumnWidth={240} columns={4} />)
+  it('counts columns, or sizes them when a minimum width is given', () => {
+    const { rerender } = render(<Masonry data-testid="masonry" columns={3} />)
+    expect(screen.getByTestId('masonry').style.getPropertyValue('--teal-prop-column-count')).toBe('3')
+    rerender(<Masonry data-testid="masonry" columns={3} minColumnWidth={240} />)
     const masonry = screen.getByTestId('masonry')
-    expect(masonry.style.columnWidth).toBe('240px')
-    expect(masonry.style.columnCount).toBe('')
+    expect(masonry).not.toHaveClass('teal-prop-column-count')
+    expect(masonry).toHaveClass('teal-prop-column-width')
+    expect(masonry.style.getPropertyValue('--teal-prop-column-width')).toBe('240px')
+    rerender(<Masonry data-testid="masonry" minColumnWidth="16rem" />)
+    expect(screen.getByTestId('masonry').style.getPropertyValue('--teal-prop-column-width')).toBe('16rem')
   })
 
-  it('wraps each child so items avoid column breaks and keep the gap', () => {
+  it('maps a numeric gap to the spacing scale and passes a string through', () => {
+    const { rerender } = render(<Masonry data-testid="masonry" gap={2} />)
+    expect(screen.getByTestId('masonry').style.getPropertyValue('--teal-prop-column-gap')).toBe('0.5rem')
+    rerender(<Masonry data-testid="masonry" gap="var(--custom-gap)" />)
+    expect(screen.getByTestId('masonry').style.getPropertyValue('--teal-prop-column-gap')).toBe('var(--custom-gap)')
+  })
+
+  // An inline declaration beats every class, so a prop may not write one: the app's class has to be able to win.
+  it('writes no style property of its own, and the wrappers read the gap from a class', () => {
     render(
-      <Masonry data-testid="masonry" gap={2}>
-        <p>Card</p>
+      <Masonry data-testid="masonry" columns={3} gap={4}>
+        <p>One</p>
       </Masonry>,
     )
-
-    const wrapper = screen.getByText('Card').parentElement as HTMLElement
-    expect(wrapper.className).toContain('teal-u-break-inside-avoid')
-    expect(wrapper.style.marginBottom).toBe('0.5rem')
-    expect(screen.getByTestId('masonry').style.columnGap).toBe('0.5rem')
+    const masonry = screen.getByTestId('masonry')
+    expect(masonry.style.columnCount).toBe('')
+    expect(masonry.style.columnGap).toBe('')
+    const wrapper = screen.getByText('One').parentElement as HTMLElement
+    expect(wrapper.style.marginBottom).toBe('')
+    expect(wrapper).toHaveClass('teal-prop-row-gap')
   })
 
-  it('renders as a different element via the as prop', () => {
-    render(<Masonry data-testid="masonry" as="ul" />)
-    expect(screen.getByTestId('masonry').tagName).toBe('UL')
+  it('renders as another element and merges a caller class and style', () => {
+    render(<Masonry data-testid="masonry" as="ul" className="app-masonry" style={{ opacity: 0.5 }} />)
+    const masonry = screen.getByTestId('masonry')
+    expect(masonry.tagName).toBe('UL')
+    expect(masonry).toHaveClass('app-masonry')
+    expect(masonry.style.opacity).toBe('0.5')
   })
 })

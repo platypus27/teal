@@ -1,4 +1,6 @@
-@tailwind base;
+@layer tw-base {
+  @tailwind base;
+}
 @tailwind components;
 @tailwind utilities;
 
@@ -17,7 +19,7 @@ body {
   background-size: 24px 24px;
 }
 
-:focus-visible {
+:where(:focus-visible) {
   scroll-margin: 6rem;
 }
 

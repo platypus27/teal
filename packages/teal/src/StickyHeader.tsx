@@ -1,5 +1,6 @@
 import { forwardRef, useEffect, useRef, useState, type HTMLAttributes } from 'react'
 import { cn } from './cn'
+import { propStyle } from './prop-style'
 import { barClasses, flowBarClasses } from './layer-classes'
 
 export interface StickyHeaderProps extends HTMLAttributes<HTMLDivElement> {
@@ -32,20 +33,23 @@ export const StickyHeader = forwardRef<HTMLDivElement, StickyHeaderProps>(functi
     return () => observer.disconnect()
   }, [offset])
 
+  const own = propStyle({ top: `${offset}px` }, style)
+
   // The sentinel and the header are siblings so the header sticks
   // within the consumer's own scrolling container.
   return (
     <>
-      <div ref={sentinelRef} aria-hidden="true" style={{ height: 0 }} />
+      <div ref={sentinelRef} aria-hidden="true" className="teal-u-h-0" />
       <div
         ref={ref}
         data-stuck={stuck}
         className={cn(
           'teal-u-sticky teal-u-z-30',
           stuck ? cn(barClasses, 'teal-u-shadow-sm') : flowBarClasses,
+          own.className,
           className,
         )}
-        style={{ top: offset, ...style }}
+        style={own.style}
         {...props}
       >
         {children}
