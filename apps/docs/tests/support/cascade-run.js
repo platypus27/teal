@@ -42,14 +42,18 @@ export async function collectLosses(page, { states, applyState, clearState, cont
   for (const slot of slots) expect(elements.some((element) => element.slot === slot), `the class passed as ${slot} must reach the DOM`).toBe(true)
 
   const found = new Map()
+  // What held while each case was measured: `hover` and `focusVisible`, true when some marked element matched it.
+  const heldStates = new Map()
+  found.heldStates = heldStates
   for (const context of contextList) {
     await page.setViewportSize({ width: context.width, height: context.height })
     await page.evaluate((dark) => document.documentElement.classList.toggle('dark', dark), context.dark)
     for (const state of states) {
       await applyState(state, elements)
       for (const order of orderList) {
-        await page.evaluate((o) => window.__tc.place(o), order)
-        for (const loss of await page.evaluate(() => window.__tc.measure())) {
+        const { losses, held } = await page.evaluate((o) => window.__tc.measure(o), order)
+        heldStates.set(`${context.label}, ${state.label}, app sheet ${order} Teal`, held)
+        for (const loss of losses) {
           const element = elements[loss.index]
           const key = `${element.slot} ${element.label} ${loss.name}${loss.inline ? ' (inline style)' : ''}`
           const entry = found.get(key) ?? { where: new Set(), got: loss.got, want: loss.want, inline: loss.inline, property: loss.name }

@@ -127,8 +127,13 @@ export function installProbe() {
     },
 
     /** Measure every marked element, with the app class declaring set 0 and then set 1. */
-    measure() {
+    measure(order) {
+      // Placed in the same task as the measurement, so that no frame is drawn with the sentinel values while a test
+      // holds the pointer over an element or a key focus on it (an element that is not displayed loses both).
+      tc.place(order)
       document.documentElement.style.display = 'none' // computed values, not used ones
+      // Whether the state the test asked for is there while it is measured, for a test that really hovers and focuses.
+      const held = { hover: tc.elements.some((element) => element.matches(':hover')), focusVisible: tc.elements.some((element) => element.matches(':focus-visible')) }
       const losses = []
       for (const [index, element] of tc.elements.entries()) {
         for (const s of [0, 1]) {
@@ -148,7 +153,8 @@ export function installProbe() {
         element.classList.add('tc-p0')
       }
       document.documentElement.style.display = ''
-      return losses
+      tc.sheet.remove()
+      return { losses, held }
     },
   }
   window.__tc = tc
