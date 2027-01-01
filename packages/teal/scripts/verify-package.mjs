@@ -119,8 +119,9 @@ async function verifyCompiledConsumer(consumer, layered) {
         throw new Error(`An app class did not win over Teal (${name}${layered ? ', layered app' : ''}): ${JSON.stringify(appClasses[name])}, wanted ${JSON.stringify(want)}`)
       }
     }
-    // The reset layer of a layered app sits below Teal's, so Teal's padding still holds on a button without an app class.
-    if (appClasses.plain.padding.startsWith('0px')) {
+    // The reset layer of a layered app sits below Teal's, so Teal's padding still holds on a button without an app class
+    // (16px at the sides: the reset says 0).
+    if (appClasses.plain.padding.split(' ')[1] !== '16px') {
       throw new Error(`A reset layer of the app beat Teal's own padding: ${JSON.stringify(appClasses.plain)}`)
     }
 
@@ -135,8 +136,10 @@ async function verifyCompiledConsumer(consumer, layered) {
 
     const activeState = await page.locator('#consumer-button').evaluate((element) => {
       const className = element.getAttribute('class') ?? ''
-      const packagedRules = Array.from(document.styleSheets)
-        .flatMap((sheet) => Array.from(sheet.cssRules))
+      // Teal's rules sit inside an `@layer` block, so walk into grouping rules (layer, media) to find the style rules.
+      // A style rule has a (mostly empty) cssRules list of its own in current browsers: keep the rule, then add its children.
+      const flatten = (rules) => Array.from(rules).flatMap((rule) => [rule, ...(rule.cssRules ? flatten(rule.cssRules) : [])])
+      const packagedRules = Array.from(document.styleSheets).flatMap((sheet) => flatten(sheet.cssRules))
       return {
         hasClass: className.includes('[&:not(:disabled)]:active:teal-u-scale-[0.98]'),
         hasRule: packagedRules.some(
@@ -281,8 +284,9 @@ async function verifyCompiledConsumer(consumer, layered) {
     if (forcedStates.onTrack.backgroundColor !== forcedExpected.onTrackBackground) {
       const diag = await page.evaluate(() => {
         const root = document.getElementById('consumer-switch-on')
+        const flatten = (list) => Array.from(list).flatMap((rule) => (rule.cssRules ? [rule, ...flatten(rule.cssRules)] : [rule]))
         const rules = Array.from(document.styleSheets).flatMap((sheet) => {
-          try { return Array.from(sheet.cssRules) } catch { return [] }
+          try { return flatten(sheet.cssRules) } catch { return [] }
         })
         const hc = rules.filter((rule) => rule.cssText?.includes('forced-colors'))
         return {
