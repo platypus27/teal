@@ -1,6 +1,6 @@
 # 0016. An app's class always wins
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2027-01-01
 - Builds on [ADR 0015](0015-soft-depth-and-glass.md), whose note about a first try in a cascade layer this replaces
 
