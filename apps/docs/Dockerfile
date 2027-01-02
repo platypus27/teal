@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4 AS build
+FROM node:24-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f AS build
 WORKDIR /app
 
 COPY package.json package-lock.json ./
@@ -19,7 +19,7 @@ RUN npm run build --workspace @kryv/teal \
     && mv apps/docs/dist/* /opt/docs-dist/"$DOCS_VERSION"/ \
     && printf '%s' "$DOCS_VERSION" > /opt/docs-dist/version.txt
 
-FROM nginx:stable-alpine@sha256:f0727776f9401cbf050049551a438f4a5343b007220b14c9432af54a0bb9a849 AS serve
+FROM nginx:stable-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce AS serve
 # Keep BusyBox and its companion packages at or above the reviewed Alpine
 # revision. The live package index replaces superseded revisions.
 RUN apk add --no-cache --upgrade \
