@@ -1,16 +1,5 @@
-import { forwardRef, useEffect, useState, type CSSProperties, type HTMLAttributes } from 'react'
-
-const visuallyHidden: CSSProperties = {
-  border: 0,
-  clip: 'rect(0 0 0 0)',
-  height: '1px',
-  margin: '-1px',
-  overflow: 'hidden',
-  padding: 0,
-  position: 'absolute',
-  whiteSpace: 'nowrap',
-  width: '1px',
-}
+import { forwardRef, useEffect, useState, type HTMLAttributes } from 'react'
+import { cn } from './cn'
 
 export interface AnnouncerProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
   /** Text announced to screen readers; re-announced whenever it changes. */
@@ -20,7 +9,7 @@ export interface AnnouncerProps extends Omit<HTMLAttributes<HTMLDivElement>, 'ch
 }
 
 export const Announcer = forwardRef<HTMLDivElement, AnnouncerProps>(function Announcer(
-  { message, politeness = 'polite', style, ...props },
+  { className, message, politeness = 'polite', ...props },
   ref,
 ) {
   const [announced, setAnnounced] = useState('')
@@ -46,7 +35,7 @@ export const Announcer = forwardRef<HTMLDivElement, AnnouncerProps>(function Ann
       role="status"
       aria-live={politeness}
       aria-atomic="true"
-      style={{ ...visuallyHidden, ...style }}
+      className={cn('teal-u-sr-only', className)}
       {...props}
     >
       {announced}

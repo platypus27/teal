@@ -1,9 +1,7 @@
 import { forwardRef, type ElementType } from 'react'
+import { cn } from './cn'
 import type { PolymorphicComponent, PolymorphicProps } from './polymorphic'
-
-function spacingValue(value: number | string | undefined) {
-  return typeof value === 'number' ? `${value * 0.25}rem` : value
-}
+import { propStyle, spacing } from './prop-style'
 
 export interface BoxOwnProps {
   /** Margin on all sides. Numbers follow the Tailwind spacing scale (n × 0.25rem); strings are used as-is. */
@@ -23,22 +21,21 @@ export interface BoxOwnProps {
 export type BoxProps<C extends ElementType = 'div'> = PolymorphicProps<C, BoxOwnProps>
 
 const BoxImpl = forwardRef<HTMLElement, BoxProps<ElementType>>(function Box(
-  { as: Component = 'div', m, mx, my, p, px, py, style, ...props },
+  { as: Component = 'div', className, m, mx, my, p, px, py, style, ...props },
   ref,
 ) {
+  // The classes are declared in this order in styles.css, so an axis overrides the all-sides value.
+  const own = propStyle(
+    { m: spacing(m), mx: spacing(mx), my: spacing(my), p: spacing(p), px: spacing(px), py: spacing(py) },
+    style,
+  )
+
   return (
     <Component
       // ElementType does not model the per-element ref; the public type carries it.
       ref={ref as never}
-      style={{
-        margin: spacingValue(m),
-        marginInline: spacingValue(mx),
-        marginBlock: spacingValue(my),
-        padding: spacingValue(p),
-        paddingInline: spacingValue(px),
-        paddingBlock: spacingValue(py),
-        ...style,
-      }}
+      className={cn(own.className, className) || undefined}
+      style={own.style}
       {...props}
     />
   )

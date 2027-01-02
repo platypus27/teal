@@ -259,9 +259,9 @@ export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(function 
       aria-invalid={invalid ?? (semantics.invalid || undefined)}
       aria-describedby={mergeDescriptionIds(describedBy, semantics.descriptionId, semantics.errorId)}
       onChange={handleChange}
-      style={{ resize: 'none', ...style }}
+      style={style}
       value={value}
-      className={cn(fieldVariants({ size }), 'teal-u-box-border teal-u-leading-relaxed', className)}
+      className={cn(fieldVariants({ size }), 'teal-u-box-border teal-u-resize-none teal-u-leading-relaxed', className)}
       {...props}
     />
   ) : (

@@ -4,7 +4,7 @@ import postcss, { type Root, type Rule } from 'postcss'
 import selectorParser from 'postcss-selector-parser'
 import tailwindcss from 'tailwindcss'
 import ts from 'typescript'
-import { variableFallbacks } from '../scripts/variable-fallbacks.mjs'
+import { lastSteps } from '../scripts/stylesheet-steps.mjs'
 
 const root = join(import.meta.dirname, '..')
 const source = join(root, 'src')
@@ -28,7 +28,7 @@ function classesIn(file: string) {
 /** The stylesheet, made from the same input, config and last step as the package build. */
 async function builtCss() {
   const input = join(source, 'styles.css')
-  return (await postcss([tailwindcss(join(root, 'tailwind.internal.js')), variableFallbacks]).process(readFileSync(input, 'utf8'), { from: input })).root
+  return (await postcss([tailwindcss(join(root, 'tailwind.internal.js')), ...lastSteps]).process(readFileSync(input, 'utf8'), { from: input })).root
 }
 
 let css: Root
@@ -124,4 +124,60 @@ test('a border on one side resets the other sides', () => {
     .filter((names) => names.includes('teal-u-border-solid') && names.some((name) => oneSided.test(name)) && !names.some((name) => resets.includes(name)))
     .map((names) => `${file}: ${names.join(' ')}`))
   expect(open).toEqual([])
+})
+
+/** The prop classes prop-style.ts knows, written out there so the Tailwind build keeps their rules. */
+function propClassMap() {
+  const map = new Map<string, string>()
+  const visit = (node: ts.Node) => {
+    if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.name.text === 'propClasses' && node.initializer) {
+      const object = ts.isAsExpression(node.initializer) ? node.initializer.expression : node.initializer
+      if (ts.isObjectLiteralExpression(object)) {
+        for (const property of object.properties) {
+          if (ts.isPropertyAssignment(property) && (ts.isIdentifier(property.name) || ts.isStringLiteral(property.name)) && ts.isStringLiteralLike(property.initializer)) {
+            map.set(property.name.text, property.initializer.text)
+          }
+        }
+      }
+    }
+    ts.forEachChild(node, visit)
+  }
+  visit(ts.createSourceFile('prop-style.ts', readFileSync(join(source, 'prop-style.ts'), 'utf8'), ts.ScriptTarget.Latest, false, ts.ScriptKind.TS))
+  return map
+}
+
+// A prop writes a variable and a class reads it (prop-style.ts). Without its rule in the built
+// stylesheet the prop would set a variable nothing reads and silently do nothing. Tailwind drops a
+// components rule whose class it never sees written out, which is why the names are literal.
+test('every prop class has a rule in the built CSS that reads the variable of the same name', () => {
+  const classes = propClassMap()
+  expect(classes.size).toBeGreaterThan(10)
+  const declared = new Map<string, string[]>()
+  css.walkRules((rule) => {
+    if (!/^\.teal-prop-[\w-]+$/.test(rule.selector)) return
+    const values: string[] = []
+    rule.walkDecls((declaration) => { values.push(declaration.value) })
+    declared.set(rule.selector.slice(1), values)
+  })
+  const broken = [...classes].filter(([name, className]) => className !== `teal-prop-${name}` || !(declared.get(className) ?? []).includes(`var(--teal-prop-${name})`)).map(([name]) => name)
+  expect(broken).toEqual([])
+})
+
+test('a teal-prop class written in a component has a rule', () => {
+  const known = classesWithRules()
+  const written = files.flatMap((file) => stringsIn(file).flatMap((text) => text.split(/\s+/)).filter((word) => /^teal-(prop|app-shell)-/.test(word)).map((word) => `${file}: ${word}`))
+  expect(written.length).toBeGreaterThan(10)
+  expect(written.filter((entry) => !known.has(entry.split(': ')[1] ?? ''))).toEqual([])
+})
+
+test('no rule reads a teal-prop variable for a class that has none of its own, except the rows below a Masonry', () => {
+  const foreign: string[] = []
+  css.walkRules((rule) => {
+    if (!/^\.teal-prop-[\w-]+$/.test(rule.selector)) return
+    const own = `--${rule.selector.slice(1)}`
+    rule.walkDecls((declaration) => {
+      for (const [, name] of declaration.value.matchAll(/var\((--teal-prop-[\w-]+)/g)) if (name !== own) foreign.push(`${rule.selector} reads ${name}`)
+    })
+  })
+  expect(foreign).toEqual(['.teal-prop-row-gap reads --teal-prop-column-gap'])
 })

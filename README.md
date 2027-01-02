@@ -34,6 +34,25 @@ and scrollbar defaults:
 import '@kryv/teal/base.css'
 ```
 
+### Your classes win
+
+Teal's CSS is in one cascade layer, `teal`. A class your app passes to a Teal
+module (`className`, or a slot class such as `headerClassName`) beats Teal's own
+class for the same property, whatever the specificity, the order of the
+stylesheets, the breakpoint, or the state. Your own unlayered CSS beats Teal too,
+so a reset such as `button { padding: 0 }` has to go in a lower layer. If your app
+uses cascade layers, declare the order before Teal's stylesheet is imported:
+
+```css
+/* Tailwind 3: the preflight goes in a layer below Teal */
+@layer tw-base, teal-base, teal;
+@layer tw-base { @tailwind base; }
+```
+
+Forced-colors and reduced-motion rules are the exception: they stay important,
+because they are the user's settings. See [Moving from 1.x](https://teal.kryvlabs.com/moving-from-1x)
+and [ADR 0016](docs/adr/0016-an-app-class-always-wins.md).
+
 Use modules from the package root:
 
 ```jsx

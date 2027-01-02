@@ -4,7 +4,8 @@ import { resolve } from 'node:path'
 import { spawn } from 'node:child_process'
 import postcss from 'postcss'
 import { build as viteBuild } from 'vite'
-import { variableFallbacks } from './variable-fallbacks.mjs'
+import { BASE_LAYER, LAYER, layerFile } from './cascade-layer.mjs'
+import { lastSteps } from './stylesheet-steps.mjs'
 
 const require = createRequire(import.meta.url)
 const root = resolve(import.meta.dirname, '..')
@@ -38,12 +39,14 @@ await runNode(require.resolve('tailwindcss/lib/cli.js'), [
   '--minify',
 ])
 const stylesheet = resolve(dist, 'styles.css')
-const { css } = await postcss([variableFallbacks]).process(await readFile(stylesheet, 'utf8'), { from: stylesheet })
+const { css } = await postcss(lastSteps).process(await readFile(stylesheet, 'utf8'), { from: stylesheet })
 await writeFile(stylesheet, css)
 
 await mkdir(dist, { recursive: true })
+// The two files that ship beside the stylesheet go into the same layers as its rules.
+const layered = async (name, layer) => writeFile(resolve(dist, name), layerFile(await readFile(resolve(root, 'src', name), 'utf8'), layer))
 await Promise.all([
-  copyFile(resolve(root, 'src/tokens.css'), resolve(dist, 'tokens.css')),
-  copyFile(resolve(root, 'src/base.css'), resolve(dist, 'base.css')),
+  layered('tokens.css', LAYER),
+  layered('base.css', BASE_LAYER),
   copyFile(resolve(root, 'tailwind.preset.js'), resolve(dist, 'tailwind.preset.js')),
 ])

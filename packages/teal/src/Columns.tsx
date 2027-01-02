@@ -1,6 +1,7 @@
 import { forwardRef, type ElementType } from 'react'
 import { cn } from './cn'
 import type { PolymorphicComponent, PolymorphicProps } from './polymorphic'
+import { propStyle, spacing } from './prop-style'
 
 type ColumnCount = 1 | 2 | 3 | 4 | 5 | 6
 
@@ -27,15 +28,14 @@ const ColumnsImpl = forwardRef<HTMLElement, ColumnsProps<ElementType>>(function 
   { as: Component = 'div', className, columns = 3, gap, style, ...props },
   ref,
 ) {
+  const own = propStyle({ gap: spacing(gap) }, style)
+
   return (
     <Component
       // ElementType does not model the per-element ref; the public type carries it.
       ref={ref as never}
-      className={cn('teal-u-grid', columnsClasses[columns as ColumnCount], className)}
-      style={{
-        gap: typeof gap === 'number' ? `${gap * 0.25}rem` : gap,
-        ...style,
-      }}
+      className={cn('teal-u-grid', columnsClasses[columns as ColumnCount], own.className, className)}
+      style={own.style}
       {...props}
     />
   )

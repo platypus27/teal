@@ -1,0 +1,4 @@
+/* The order of the cascade layers, declared before any stylesheet that uses them (the docs build checks
+   this is still the first statement). Tailwind's preflight is the lowest, so Teal's own resets beat it, and
+   everything unlayered, our utility classes included, beats Teal. See docs/adr/0016. */
+@layer tw-base, teal-base, teal;

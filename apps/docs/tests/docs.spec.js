@@ -112,6 +112,17 @@ test('foundations documents the supported visual theming hooks', async ({ page }
   await expect(page.getByText('--teal-shadow-overlay', { exact: true })).toBeVisible()
 })
 
+test('moving from 1.x tells how to order layers and where resets go, and has no accessibility violations', async ({ page }) => {
+  await page.goto('/moving-from-1x')
+  await expect(page.getByRole('heading', { level: 1, name: 'Moving from 1.x' })).toBeVisible()
+  for (const id of ['order', 'tailwind-3', 'tailwind-4', 'resets', 'tokens']) await expect(page.locator(`#${id}`)).toBeVisible()
+  await expect(page.getByRole('region', { name: 'layers.css code' })).toContainText('@layer tw-base, teal-base, teal;')
+  await expect(page.getByRole('region', { name: 'index.css code' }).first()).toContainText('@layer tw-base')
+  await expect(page.getByRole('navigation', { name: 'Documentation' }).getByRole('link', { name: 'Moving from 1.x' })).toBeVisible()
+  const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()
+  expect(results.violations, 'Accessibility violations on moving-from-1x').toEqual([])
+})
+
 test('visual QA typography is locally served and ready before capture', async ({ page }) => {
   await page.goto('/visual-qa')
   await expect(page.getByRole('heading', { level: 1, name: 'Visual QA' })).toBeVisible()
@@ -478,7 +489,7 @@ test('rendered demos contain no placeholder external links', async ({ page }) =>
   }
 })
 
-test('toasts dismiss with a pointer swipe', async ({ page, browserName, isMobile }) => {
+test('toasts dismiss with a pointer swipe', async ({ page, browserName }) => {
   test.skip(browserName !== 'webkit', 'Swipe behavior is browser-level; exercise it outside the chromium visual project')
   // This toast never expires, so only the swipe can dismiss it. Match the toast
   // itself: role=status is Radix's hidden announcement, which removes itself

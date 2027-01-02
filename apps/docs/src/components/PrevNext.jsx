@@ -5,6 +5,7 @@ import { catalogGroups } from '../data/docs-module-registry.js'
 const pageOrder = [
   { to: '/', label: 'Getting started' },
   { to: '/foundations', label: 'Foundations' },
+  { to: '/moving-from-1x', label: 'Moving from 1.x' },
   { to: '/changelog', label: 'Changelog' },
   ...catalogGroups.flatMap((group) =>
     group.modules.map((module) => ({ to: `/modules/${module.id}`, label: module.name })),

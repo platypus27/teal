@@ -24,20 +24,40 @@ describe('Stack', () => {
 
   it('maps a numeric gap to the Tailwind spacing scale', () => {
     render(<Stack data-testid="stack" gap={4} />)
-    expect(screen.getByTestId('stack').style.gap).toBe('1rem')
+    const stack = screen.getByTestId('stack')
+    expect(stack).toHaveClass('teal-prop-gap')
+    expect(stack.style.getPropertyValue('--teal-prop-gap')).toBe('1rem')
   })
 
   it('passes a string gap through untouched', () => {
     render(<Stack data-testid="stack" gap="var(--custom-gap)" />)
-    expect(screen.getByTestId('stack').style.gap).toBe('var(--custom-gap)')
+    expect(screen.getByTestId('stack').style.getPropertyValue('--teal-prop-gap')).toBe('var(--custom-gap)')
   })
 
-  it('applies alignment, distribution and wrapping', () => {
+  it('applies alignment, distribution and wrapping through classes', () => {
     render(<Stack data-testid="stack" align="center" justify="between" wrap />)
+    expect(screen.getByTestId('stack')).toHaveClass('teal-u-items-center', 'teal-u-justify-between', 'teal-u-flex-wrap')
+  })
+
+  // An inline declaration beats every class, so a prop may not write one: the app's class has to be able to win.
+  it('writes no style property of its own, only a variable a class reads', () => {
+    render(<Stack data-testid="stack" gap={4} align="end" justify="evenly" />)
     const stack = screen.getByTestId('stack')
-    expect(stack.style.alignItems).toBe('center')
-    expect(stack.style.justifyContent).toBe('space-between')
-    expect(stack.className).toContain('teal-u-flex-wrap')
+    expect(stack.style.gap).toBe('')
+    expect(stack.style.alignItems).toBe('')
+    expect(stack.style.justifyContent).toBe('')
+    expect(stack.getAttribute('style')).toBe('--teal-prop-gap: 1rem;')
+  })
+
+  it('a nested Stack without a gap does not take its parent gap', () => {
+    render(
+      <Stack data-testid="outer" gap={6}>
+        <Stack data-testid="inner" />
+      </Stack>,
+    )
+    const inner = screen.getByTestId('inner')
+    expect(inner).not.toHaveClass('teal-prop-gap')
+    expect(inner.style.getPropertyValue('--teal-prop-gap')).toBe('')
   })
 
   it('renders as a different element via the as prop', () => {

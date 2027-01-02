@@ -4,6 +4,7 @@ import * as ProgressPrimitive from '@radix-ui/react-progress'
 import { cn } from './cn'
 import { cardClasses } from './content-classes'
 import { trackClasses } from './control-classes'
+import { pixels, propStyle } from './prop-style'
 
 export interface SpinnerProps extends HTMLAttributes<HTMLSpanElement> {
   /** Accessible label announced by screen readers. */
@@ -83,7 +84,7 @@ export interface ProgressProps extends React.ComponentPropsWithoutRef<typeof Pro
 }
 
 export const Progress = forwardRef<React.ElementRef<typeof ProgressPrimitive.Root>, ProgressProps>(function Progress(
-  { className, label, max = 100, value, shape = 'bar', size = 48, strokeWidth = 5, ...props },
+  { className, label, max = 100, value, shape = 'bar', size = 48, strokeWidth = 5, style, ...props },
   ref,
 ) {
   if (shape === 'circle') {
@@ -91,6 +92,7 @@ export const Progress = forwardRef<React.ElementRef<typeof ProgressPrimitive.Roo
     const clamped = determinate ? Math.min(100, Math.max(0, value)) : undefined
     const radius = (size - strokeWidth) / 2
     const circumference = 2 * Math.PI * radius
+    const own = propStyle({ width: pixels(size), height: pixels(size) }, style)
 
     return (
       <div
@@ -100,8 +102,8 @@ export const Progress = forwardRef<React.ElementRef<typeof ProgressPrimitive.Roo
         {...(clamped !== undefined
           ? { 'aria-valuenow': Math.round(clamped), 'aria-valuemin': 0, 'aria-valuemax': 100 }
           : {})}
-        className={cn('teal-u-relative teal-u-inline-flex teal-u-items-center teal-u-justify-center', className)}
-        style={{ width: size, height: size }}
+        className={cn('teal-u-relative teal-u-inline-flex teal-u-items-center teal-u-justify-center', own.className, className)}
+        style={own.style}
         {...props}
       >
         <svg
@@ -157,6 +159,7 @@ export const Progress = forwardRef<React.ElementRef<typeof ProgressPrimitive.Roo
       value={value ?? 0}
       // The bar fills from the side where reading starts.
       className={cn('teal-flip teal-u-relative teal-u-h-2 teal-u-w-full teal-u-overflow-hidden teal-u-rounded-full', trackClasses, className)}
+      style={style}
       {...props}
     >
       <ProgressPrimitive.Indicator

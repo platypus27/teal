@@ -1,6 +1,7 @@
 import { forwardRef, type ReactNode } from "react";
 import * as ScrollAreaPrimitive from "@radix-ui/react-scroll-area";
 import { cn } from "./cn";
+import { pixels, propStyle } from "./prop-style";
 
 export interface ScrollAreaProps {
 	/** Content rendered inside the scrollable viewport. */
@@ -12,12 +13,13 @@ export interface ScrollAreaProps {
 
 export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(
 	function ScrollArea({ children, className, maxHeight }, ref) {
+		const own = propStyle({ "max-height": pixels(maxHeight) });
 		return (
 			<ScrollAreaPrimitive.Root
 				ref={ref}
 				type="auto"
-				className={cn("teal-u-overflow-hidden", className)}
-				style={maxHeight !== undefined ? { maxHeight } : undefined}
+				className={cn("teal-u-overflow-hidden", own.className, className)}
+				style={own.style}
 			>
 				<ScrollAreaPrimitive.Viewport
 					tabIndex={0}

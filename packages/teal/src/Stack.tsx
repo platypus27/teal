@@ -1,6 +1,7 @@
 import { forwardRef, type ElementType } from 'react'
 import { cn } from './cn'
 import type { PolymorphicComponent, PolymorphicProps } from './polymorphic'
+import { propStyle, spacing } from './prop-style'
 
 type StackAlign = 'start' | 'center' | 'end' | 'stretch' | 'baseline'
 type StackJustify = 'start' | 'center' | 'end' | 'between' | 'around' | 'evenly'
@@ -20,27 +21,30 @@ export interface StackOwnProps {
 
 export type StackProps<C extends ElementType = 'div'> = PolymorphicProps<C, StackOwnProps>
 
-const alignValues: Record<StackAlign, string> = {
-  start: 'flex-start',
-  center: 'center',
-  end: 'flex-end',
-  stretch: 'stretch',
-  baseline: 'baseline',
+// Static class names so the Tailwind build can scan them.
+const alignClasses: Record<StackAlign, string> = {
+  start: 'teal-u-items-start',
+  center: 'teal-u-items-center',
+  end: 'teal-u-items-end',
+  stretch: 'teal-u-items-stretch',
+  baseline: 'teal-u-items-baseline',
 }
 
-const justifyValues: Record<StackJustify, string> = {
-  start: 'flex-start',
-  center: 'center',
-  end: 'flex-end',
-  between: 'space-between',
-  around: 'space-around',
-  evenly: 'space-evenly',
+const justifyClasses: Record<StackJustify, string> = {
+  start: 'teal-u-justify-start',
+  center: 'teal-u-justify-center',
+  end: 'teal-u-justify-end',
+  between: 'teal-u-justify-between',
+  around: 'teal-u-justify-around',
+  evenly: 'teal-u-justify-evenly',
 }
 
 const StackImpl = forwardRef<HTMLElement, StackProps<ElementType>>(function Stack(
   { as: Component = 'div', align, className, direction = 'column', gap, justify, style, wrap = false, ...props },
   ref,
 ) {
+  const own = propStyle({ gap: spacing(gap) }, style)
+
   return (
     <Component
       // ElementType does not model the per-element ref; the public type carries it.
@@ -48,15 +52,13 @@ const StackImpl = forwardRef<HTMLElement, StackProps<ElementType>>(function Stac
       className={cn(
         'teal-u-flex',
         direction === 'column' ? 'teal-u-flex-col' : 'teal-u-flex-row',
+        align && alignClasses[align as StackAlign],
+        justify && justifyClasses[justify as StackJustify],
         wrap && 'teal-u-flex-wrap',
+        own.className,
         className,
       )}
-      style={{
-        gap: typeof gap === 'number' ? `${gap * 0.25}rem` : gap,
-        alignItems: align ? alignValues[align as StackAlign] : undefined,
-        justifyContent: justify ? justifyValues[justify as StackJustify] : undefined,
-        ...style,
-      }}
+      style={own.style}
       {...props}
     />
   )

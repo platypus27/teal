@@ -8,6 +8,7 @@ import { accessibility } from '../data/accessibility.js'
 import { colorTokens, contentRules, depthLevels, glassExample, glassOffExample, glassOffNotes, glassRules, shapeNotes, typeNotes, typeTokens, visualTokens } from '../data/foundations.js'
 import { installSteps, packageManagers, principles } from '../data/getting-started.js'
 import { moduleIndexGroups } from '../data/module-index.js'
+import { movingIntro, movingNotes, movingSteps } from '../data/moving-from-1x.js'
 import { mergePropDocs } from '../data/prop-docs.js'
 import { promotionRule } from '../data/recipes.js'
 
@@ -142,6 +143,17 @@ export function gettingStartedMarkdown() {
       lines.push(fence(step.code, step.lang))
     }
   })
+  return collapse(lines)
+}
+
+export function movingMarkdown() {
+  const lines = ['# Moving from 1.x', '', movingIntro]
+  movingSteps.forEach((step, index) => {
+    lines.push('', `## ${index + 1}. ${step.title}`, '', step.text, '', fence(step.code, step.lang))
+    if (step.extra) lines.push('', fence(step.extra.code, step.extra.lang))
+  })
+  lines.push('', '## Also changed', '')
+  for (const note of movingNotes) lines.push(`- ${note}`)
   return collapse(lines)
 }
 

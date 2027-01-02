@@ -47,6 +47,43 @@
     box-sizing: border-box;
   }
 
+  /*
+   * A prop that sets a style property sets a variable, and one of these classes reads it (see
+   * prop-style.ts). Nothing is written inline, so an app's class can change the property. The class
+   * is on the element only while the prop is given, so a nested element never reads its parent's.
+   * Each rule is declared in the order the inline styles were, so the later one still wins when two apply.
+   */
+  .teal-prop-gap { gap: var(--teal-prop-gap); }
+  .teal-prop-columns { grid-template-columns: var(--teal-prop-columns); }
+  .teal-prop-column-count { column-count: var(--teal-prop-column-count); }
+  .teal-prop-column-width { column-width: var(--teal-prop-column-width); }
+  .teal-prop-column-gap { column-gap: var(--teal-prop-column-gap); }
+  /* Below a Masonry, which always sets its column gap. */
+  .teal-prop-row-gap { margin-bottom: var(--teal-prop-column-gap); }
+  .teal-prop-m { margin: var(--teal-prop-m); }
+  .teal-prop-mx { margin-inline: var(--teal-prop-mx); }
+  .teal-prop-my { margin-block: var(--teal-prop-my); }
+  .teal-prop-p { padding: var(--teal-prop-p); }
+  .teal-prop-px { padding-inline: var(--teal-prop-px); }
+  .teal-prop-py { padding-block: var(--teal-prop-py); }
+  .teal-prop-width { width: var(--teal-prop-width); }
+  .teal-prop-height { height: var(--teal-prop-height); }
+  .teal-prop-max-width { max-width: var(--teal-prop-max-width); }
+  .teal-prop-max-height { max-height: var(--teal-prop-max-height); }
+  .teal-prop-top { top: var(--teal-prop-top); }
+  .teal-prop-flex-basis { flex-basis: var(--teal-prop-flex-basis); }
+
+  /* The frame of an AppShell. Regions name their grid area here, not inline, so an app's class can move them. */
+  .teal-app-shell {
+    grid-template-areas: "header header" "sidebar main" "footer footer";
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  .teal-app-shell-header { grid-area: header; }
+  .teal-app-shell-sidebar { grid-area: sidebar; }
+  .teal-app-shell-main { grid-area: main; }
+  .teal-app-shell-footer { grid-area: footer; }
+
   /* A card inside a card or column. */
   .teal-card-sm {
     border-radius: var(--teal-radius-control);
@@ -610,11 +647,13 @@
     --teal-color-product-twinkle: CanvasText;
   }
 
+  /* Not important: nothing of Teal's outranks this, so the system colours hold without it, and an
+     app class can still change a disabled button. */
   .teal-button.teal-button:disabled,
   .teal-icon-button.teal-icon-button:disabled {
     forced-color-adjust: none;
-    background-color: Canvas !important;
-    border-color: GrayText !important;
-    color: GrayText !important;
+    background-color: Canvas;
+    border-color: GrayText;
+    color: GrayText;
   }
 }

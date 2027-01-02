@@ -82,7 +82,7 @@ export const installSteps = [
   {
     title: 'Import the styles',
     description:
-      'Import the compiled component styles once at your app entry. Teal modules do not require Tailwind in the consuming application.',
+      'Import the compiled component styles once at your app entry. Teal modules do not require Tailwind in the consuming application. The styles are in a cascade layer, so your own classes always win; if you add resets of your own, see Moving from 1.x.',
     code: stylesImport,
     lang: 'js',
     label: 'main.jsx',

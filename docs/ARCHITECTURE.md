@@ -26,6 +26,11 @@ system and the documentation site that renders it.
 - Styles compile to `dist/styles.css` (required), `dist/base.css` (optional
   document defaults), and `dist/tokens.css`. A `tailwind-preset` export lets
   Tailwind 3 applications map Teal's semantic tokens to utility classes.
+- The whole of `dist/styles.css` is in one cascade layer, `teal` (`dist/base.css`
+  in `teal-base`), added as the last build step by `scripts/cascade-layer.mjs`;
+  see [ADR 0016](adr/0016-an-app-class-always-wins.md). A prop that sets a style
+  property sets a variable and a `teal-prop-*` class (`src/prop-style.ts`), never
+  an inline declaration, so that an app's class can change it.
 - Design tokens are generated from source data by
   `scripts/generate-tokens.mjs` (`npm run generate:tokens`).
 - Radix primitives provide complex interaction behavior (dialogs, menus,

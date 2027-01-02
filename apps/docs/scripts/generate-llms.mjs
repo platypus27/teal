@@ -12,6 +12,7 @@ import { recipes } from '../src/data/recipes.js'
 import {
   changelogMarkdown,
   foundationsMarkdown,
+  movingMarkdown,
   gettingStartedMarkdown,
   moduleMarkdown,
   recipesMarkdown,
@@ -57,6 +58,7 @@ const indexLines = [
   '',
   '- [Getting started](/): installation, Tailwind preset, fonts, and theming.',
   '- [Foundations](/foundations): semantic color, typography, shape, and motion tokens.',
+  '- [Moving from 1.x](/moving-from-1x): resets in a lower layer, and the order of your layers, for Teal 2.',
   '- [Changelog](/changelog): versioned changes to @kryv/teal.',
   '',
   '## Modules',
@@ -85,6 +87,7 @@ const fullSections = [
   `# Teal design system - full documentation\n\nVersion: v${changelog.version}`,
   gettingStartedMarkdown(),
   foundationsMarkdown(),
+  movingMarkdown(),
   ...modulePages.map((module) => moduleMarkdown(module, api)),
   recipesMarkdown(recipePages),
   changelogMarkdown(changelog),

@@ -41,7 +41,7 @@ bun add @kryv/teal
 
 ### 2. Import the styles
 
-Import the compiled component styles once at your app entry. Teal modules do not require Tailwind in the consuming application.
+Import the compiled component styles once at your app entry. Teal modules do not require Tailwind in the consuming application. The styles are in a cascade layer, so your own classes always win; if you add resets of your own, see Moving from 1.x.
 
 ```js
 import '@kryv/teal/styles.css'
@@ -252,6 +252,88 @@ Override these supported CSS properties at `:root` to tune Teal without rewritin
 - **Medium motion** - `--teal-motion-med`
 - **Slow motion** - `--teal-motion-slow`
 - **Voxel ease** - `--teal-motion-ease`
+
+---
+
+# Moving from 1.x
+
+Teal 2 puts every rule in one cascade layer, so a class you pass to a module (className, or a slot class such as headerClassName) always beats Teal's own class for the same property: at any width, in any state, whichever stylesheet comes first. The price is that your own unlayered CSS beats Teal too, resets included. Two things to do: put your resets in a lower layer, and declare the order of your layers before Teal's stylesheet.
+
+## 1. Declare the order of your layers first
+
+A layer sits where it is first named. Teal names teal-base and teal when its stylesheet loads, so a layer you name after it ends up above it, and a reset in that layer would beat Teal. Name yours before the import. If your app has no layers of its own, you can skip this step and only move your resets.
+
+```css
+/* layers.css - import this before @kryv/teal/styles.css */
+@layer tw-base, teal-base, teal;
+```
+
+## 2. Tailwind 3: the preflight goes in a lower layer
+
+The preflight resets buttons, inputs, headings and borders with element selectors. Unlayered, it would now beat Teal's classes. Wrap it in the layer below Teal. Your own utilities stay unlayered, and win.
+
+```css
+/* index.css */
+@layer tw-base {
+  @tailwind base;
+}
+@tailwind components;
+@tailwind utilities;
+```
+
+```js
+import './layers.css'
+import '@kryv/teal/styles.css'
+import './index.css'
+```
+
+## 3. Tailwind 4
+
+Tailwind 4 already puts its preflight in the base layer and its utilities in the utilities layer. Name the layers in the order you want before you import it: base below Teal, utilities above.
+
+```css
+/* One statement, before anything that names a layer: resets below Teal, utilities above it. */
+@layer theme, base, teal-base, teal, components, utilities;
+@import 'tailwindcss';
+@import '@kryv/teal/styles.css';
+```
+
+## 4. Your own resets
+
+A rule like button { padding: 0 } or *, ::before { border-width: 0 } used to lose to Teal's classes and now wins. If you meant it as a default, put it in a reset layer below Teal. If you meant it to override Teal, leave it where it is: it does that now.
+
+```css
+/* Your reset goes in a layer that Teal's layers sit above. */
+@layer reset, teal-base, teal;
+
+@layer reset {
+  button {
+    padding: 0;
+  }
+}
+```
+
+## 5. Token overrides
+
+Your :root { --teal-... } now also applies in dark mode and the palettes, because it beats Teal's html.dark block. Write the dark value under html.dark, or keep the light value out of dark mode.
+
+```css
+/* A token you set on :root now wins in dark mode too. */
+:root { --teal-color-primary: #0a6; }
+
+/* Give dark mode its own value under html.dark ... */
+html.dark { --teal-color-primary: #4dd; }
+
+/* ... or keep the light value out of dark mode. */
+:root:not(.dark) { --teal-color-primary: #0a6; }
+```
+
+## Also changed
+
+- Props that set spacing, gap, columns or sizes (Flex, Stack, Grid, Columns, Box, Masonry, FloatingPanel, LazyImage, ScrollArea, StickyHeader, Resizable) no longer write inline styles. A class of yours can change them, and your own style prop still comes last.
+- The focus ring is a box shadow. A class that sets box-shadow (shadow-none, hover:shadow-lg) now replaces it, so keep a visible focus style when you set one.
+- Forced-colors and reduced-motion rules stay important: a user's settings are not the app's to override. A disabled Button under forced colors is no longer one of them, and a class can change its rule (a browser may still paint a native disabled button in system colours).
+- base.css is in its own layer, teal-base, below teal. It has no effect on your own layers.
 
 ---
 
@@ -14330,7 +14412,7 @@ export function TooltipDemo({ exampleIndex = 0 }) {
             onKeyDown={(event) => {
               if (event.key === 'Escape') setOpen(false)
             }}
-            className="h-10 min-h-0 flex-1 rounded-none border-transparent bg-transparent px-2 py-0 text-sm shadow-none focus-visible:border-transparent focus-visible:ring-0"
+            className="h-10 min-h-0 flex-1 rounded-none border-transparent bg-transparent px-2 py-0 text-sm shadow-none focus-visible:border-transparent focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-primary"
           />
           <IconButton label="Close search" size="sm" onClick={() => setOpen(false)}>
             <X />
@@ -14406,7 +14488,7 @@ export function TooltipDemo({ exampleIndex = 0 }) {
             onKeyDown={(event) => {
               if (event.key === 'Escape') setOpen(false)
             }}
-            className="h-10 min-h-0 flex-1 rounded-none border-transparent bg-transparent px-2 py-0 text-sm shadow-none focus-visible:border-transparent focus-visible:ring-0"
+            className="h-10 min-h-0 flex-1 rounded-none border-transparent bg-transparent px-2 py-0 text-sm shadow-none focus-visible:border-transparent focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-primary"
           />
           <IconButton label="Close search" size="sm" onClick={() => setOpen(false)}>
             <X />
@@ -35476,7 +35558,7 @@ export function MasonryDemo({ exampleIndex = 0 }) {
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
 | `columns` | `number` | `2` | Fixed column count; defaults to 2. Ignored when `minColumnWidth` is set. |
-| `gap` | `string \| number` | `4` | Gap between columns and stacked items. Numbers follow the Tailwind spacing scale (n × 0.25rem); strings are used as-is. |
+| `gap` | `string \| number` | `4` | Gap between columns and stacked items. Numbers follow the Tailwind spacing scale (n × 0.25rem); strings are used as-is. A class that sets `column-gap` changes the columns only; the space between stacked items follows this prop. |
 | `minColumnWidth` | `string \| number` | - | Minimum column width (e.g. '16rem' or 256 for pixels); enables responsive auto-filling columns. |
 | `as` | `ElementType` | `div` | - |
 
@@ -39513,7 +39595,7 @@ export function DisclosedSearchRecipe() {
   return open ? (
     <div className="flex w-full max-w-sm items-center gap-2 rounded-xl border border-teal-outline-variant/40 bg-teal-surface px-3">
       <Search aria-hidden="true" className="size-4 text-teal-on-surface-variant" />
-      <Input ref={inputRef} aria-label="Search projects" placeholder="Search projects" className="min-h-10 flex-1 rounded-none border-0 bg-transparent px-0 shadow-none focus-visible:ring-0" onKeyDown={(event) => { if (event.key === 'Escape') setOpen(false) }} />
+      <Input ref={inputRef} aria-label="Search projects" placeholder="Search projects" className="min-h-10 flex-1 rounded-none border-0 bg-transparent px-0 shadow-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-primary" onKeyDown={(event) => { if (event.key === 'Escape') setOpen(false) }} />
       <IconButton label="Close search" size="sm" onClick={() => setOpen(false)}><X /></IconButton>
     </div>
   ) : <IconButton label="Open project search" onClick={() => setOpen(true)}><Search /></IconButton>

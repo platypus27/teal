@@ -3,12 +3,12 @@ import {
   useEffect,
   useRef,
   useState,
-  type CSSProperties,
   type HTMLAttributes,
   type ReactNode,
   type Ref,
 } from 'react'
 import { cn } from './cn'
+import { pixels, propStyle } from './prop-style'
 
 function assignRef<T>(ref: Ref<T> | undefined, value: T | null) {
   if (typeof ref === 'function') ref(value)
@@ -67,6 +67,7 @@ export const LazyImage = forwardRef<HTMLDivElement, LazyImageProps>(function Laz
   }, [rootMargin, threshold])
 
   const state = loaded ? 'loaded' : load ? 'loading' : 'idle'
+  const own = propStyle({ width: pixels(width), height: pixels(height) }, style)
 
   return (
     <div
@@ -75,8 +76,8 @@ export const LazyImage = forwardRef<HTMLDivElement, LazyImageProps>(function Laz
         assignRef(ref, node)
       }}
       data-state={state}
-      style={{ height, width, ...style } as CSSProperties}
-      className={cn('teal-u-relative teal-u-inline-block teal-u-overflow-hidden', className)}
+      style={own.style}
+      className={cn('teal-u-relative teal-u-inline-block teal-u-overflow-hidden', own.className, className)}
       {...props}
     >
       {!loaded

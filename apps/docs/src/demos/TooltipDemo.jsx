@@ -51,7 +51,7 @@ export function TooltipDemo({ exampleIndex = 0 }) {
             onKeyDown={(event) => {
               if (event.key === 'Escape') setOpen(false)
             }}
-            className="h-10 min-h-0 flex-1 rounded-none border-transparent bg-transparent px-2 py-0 text-sm shadow-none focus-visible:border-transparent focus-visible:ring-0"
+            className="h-10 min-h-0 flex-1 rounded-none border-transparent bg-transparent px-2 py-0 text-sm shadow-none focus-visible:border-transparent focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-primary"
           />
           <IconButton label="Close search" size="sm" onClick={() => setOpen(false)}>
             <X />
